@@ -40,10 +40,66 @@ function unique(arr){return [...new Set(arr)]}
 function namesForCategory(category){return unique(catalog.filter(r=>r.category===category).map(r=>r.name)).sort((a,b)=>a.localeCompare(b))}
 function rowsForName(){return catalog.filter(r=>r.category===activeCategory && r.name===entry.name)}
 function variantsForName(){return unique(rowsForName().map(r=>r.variant)).sort((a,b)=>a.localeCompare(b))}
-function validRowsForSelection(){return rowsForName().filter(r=>r.variant===entry.variant)}
+function validRowsForSelection(){
+ const rows=rowsForName();
+ // An empty input is not an invalid variant: the remaining choices may resolve
+ // one exact FoodKeeper record without a variant selection.
+ return entry.variant===null?rows:rows.filter(r=>r.variant===entry.variant);
+}
 function locationsForSelection(){return unique(validRowsForSelection().map(r=>r.location)).sort((a,b)=>a.localeCompare(b))}
 function contextsForSelection(){return unique(validRowsForSelection().filter(r=>r.location===entry.location).map(r=>r.context))}
-function selectedRecord(){return validRowsForSelection().find(r=>r.location===entry.location&&r.context===entry.context)||null}
+function applicableRecords(){return validRowsForSelection().filter(r=>r.location===entry.location&&r.context===entry.context)}
+function selectedRecord(){if(entry.variant===null&&entry.variantQuery.trim())return null;const matches=applicableRecords();if(matches.length!==1)return null;/* A source record that specifically says lactose-free, boneless, etc. must not be silently applied to a generic name. */if(entry.variant===null&&matches[0].variant!=='')return null;return matches[0]}
+function variantsForConditions(){return unique(applicableRecords().map(r=>r.variant))}
+function featuredNames(category){
+ const preferred={
+  'Dairy Products & Eggs':['Milk','Cheese','Butter','Yogurt','Eggs','Cream'],
+  'Poultry':['Chicken','Chicken parts','Turkey','Duck'],
+  'Meat':['Beef','Bacon','Ham','Pork','Lamb','Sausage'],
+  'Produce':['Apples','Lettuce','Carrots','Eggplant','Tomatoes','Bananas'],
+  'Seafood':['Salmon','Shrimp','Fish','Tuna','Oysters'],
+  'Grains, Beans & Pasta':['Rice','Pasta','Beans','Lentils'],
+  'Beverages':['Juice','Water','Coffee','Tea'],
+  'Baked Goods':['Bread','Bagels','Cake','Cookies']
+ };
+ const actual=namesForCategory(category);
+ const out=(preferred[category]||[]).map(x=>actual.find(n=>norm(n)===norm(x))).filter(Boolean);
+ return unique([...out,...actual]).slice(0,8);
+}
+function foodHelperHtml(){return `<div class="helper-caption">Not sure what belongs here? Try a FoodKeeper food:</div><div class="helper-chips" aria-label="Food name examples">${featuredNames(activeCategory).map(n=>`<button type="button" class="helper-chip" data-action="food-helper" data-value="${escapeHtml(n)}">${escapeHtml(n)}</button>`).join('')}</div>`}
+function variantHelperHtml(){
+ if(!entry.name)return '<div class="form-hint">Select a food name to see available variants.</div>';
+ const vars=variantsForName();
+ return `<div class="helper-caption">Available FoodKeeper variants for ${escapeHtml(entry.name)}:</div><div class="helper-chips" aria-label="Food variant examples">${vars.slice(0,15).map(v=>`<button type="button" class="helper-chip" data-action="variant-helper" data-value="${escapeHtml(v)}">${escapeHtml(v||'No specific variant')}</button>`).join('')}</div>${vars.length>15?`<div class="form-hint">${vars.length-15} more variants: type a description to search them.</div>`:''}`;
+}
+function variantDecisionHtml(){
+ if(!entry.name)return '';
+ if(entry.variant!==null)return '';
+ if(entry.variantQuery.trim())return '<div class="variant-needed">Please confirm a MiniLM variant suggestion or clear the variant search before continuing.</div>';
+ if(!entry.location||!entry.context)return '<div class="form-hint">The variant field can remain blank. Storage choices are available as soon as you confirm a food.</div>';
+ const rows=applicableRecords();
+ if(rows.length===1&&rows[0].variant==='')return `<div class="selection-note">✓ FoodKeeper has a general entry for this food. No variant input is required.</div>`;
+ if(rows.length===1)return `<div class="variant-needed"><b>Confirm the food type</b><p>The only record for these storage conditions is specifically <b>${escapeHtml(rows[0].variant)}</b>. Select it only if your food matches; we will not treat this variant as a general food.</p><div class="helper-chips"><button type="button" class="helper-chip" data-action="variant-helper" data-value="${escapeHtml(rows[0].variant)}">${escapeHtml(rows[0].variant)}</button></div></div>`;
+ if(rows.length>1)return `<div class="variant-needed"><b>Which type of ${escapeHtml(entry.name)}?</b><p>These storage choices apply to multiple variants. Choose the one you actually have; the app will not guess a storage duration.</p><div class="helper-chips">${unique(rows.map(r=>r.variant)).map(v=>`<button type="button" class="helper-chip" data-action="variant-helper" data-value="${escapeHtml(v)}">${escapeHtml(v||'No specific variant')}</button>`).join('')}</div></div>`;
+ return '';
+}
+function syncStorageFields(){
+ if(!entry.name){entry.location='';entry.context=''}
+ let loc=entry.name?locationsForSelection():[];
+ if(!loc.includes(entry.location)){entry.location='';entry.context=''}
+ let contexts=entry.location?contextsForSelection():[];
+ if(!contexts.includes(entry.context))entry.context='';
+ const locEl=$('#storageLocation');
+ if(locEl){locEl.disabled=!loc.length;locEl.innerHTML=option('','Select location',!entry.location)+loc.map(v=>option(v,v,entry.location===v)).join('')}
+ const ctxEl=$('#storageContext');
+ if(ctxEl){ctxEl.disabled=!contexts.length;ctxEl.innerHTML=option('','Select context',!entry.context)+contexts.map(v=>option(v,v==='General / start unspecified'?'Leave unspecified':v,entry.context===v)).join('')}
+ const preview=$('#storagePreview');if(preview)preview.innerHTML=previewHtml(selectedRecord());
+ const button=$('[data-action="add-food"]');if(button){button.disabled=!selectedRecord();button.textContent=(entry.location==='Freezer'?'Add to freezer':'Add to fridge')+' →'}
+ const clarify=$('#variantDecision');if(clarify)clarify.innerHTML=variantDecisionHtml();
+ const hint=$('#dateHint');if(hint)hint.textContent=sourceDateDescription(entry.context)+' Date added to the app is recorded separately.';
+ const dateLabel=$('label[for="startDate"]');if(dateLabel)dateLabel.textContent=entryDateLabel(entry.context);
+}
+
 function sourceDateDescription(ctx){return ({'After opening':'Enter the date you opened the package.','After thawing':'Enter the date the food was thawed.','From date of purchase':'Enter the date you purchased the food.','General / start unspecified':'FoodKeeper does not specify a start event for this record. Your chosen date is a tracking assumption, not a verified expiration date.'})[ctx]||'Choose the date relevant to the selected storage condition.'}
 function entryDateLabel(ctx){return ({'After opening':'Opening date','After thawing':'Thawing date','From date of purchase':'Purchase date','General / start unspecified':'Documented storage start date'})[ctx]||'Start date'}
 function option(value,label=value,selected=false){return `<option value="${escapeHtml(value)}" ${selected?'selected':''}>${escapeHtml(label)}</option>`}
@@ -51,9 +107,30 @@ function layout(body,navActive='fridge'){
  return `<div class="app-shell"><div class="topbar"><div><div class="brandline">KULKAS VIRTUAL</div><h1>${page==='fridge'?'My little fridge':page==='categories'?'Food library':'Add a food'}</h1></div><button class="iconbtn" aria-label="About the app" data-action="about">ⓘ</button></div><main class="content">${body}</main><nav class="nav-bottom" aria-label="Main navigation"><button class="navbtn ${navActive==='fridge'?'active':''}" data-action="home"><span class="navicon">▤</span>My fridge</button><button class="addbtn" data-action="browse" aria-label="Add food">+</button><button class="navbtn ${navActive==='categories'?'active':''}" data-action="browse"><span class="navicon">▦</span>Categories</button></nav></div>`;
 }
 function splashView(){return `<div class="app-shell splash-shell"><div class="splash"><div class="eyebrow">A happier way to keep track</div><div class="hero-fridge"><div class="hero-freezer">❄️</div><div class="hero-cool">🥬</div><div class="hero-handle"></div></div><h1>Meet your<br>little fridge.</h1><p>Keep track of foods you love, find FoodKeeper storage guidance, and see what to use first.</p><button class="primary" data-action="home">Open my fridge &nbsp;→</button><div class="tiny-disclaimer">Recommended storage dates are estimates, not food-safety guarantees.</div></div></div>`}
-function tileView(item){const icon=catIcons[item.category]||'🍽️';const label=escapeHtml(item.name), status=statusClass(item);return `<button type="button" draggable="true" class="food-tile" data-food-id="${escapeHtml(item.uid)}" data-action="detail" title="${label}: Best Before ${asDate(item.bestBefore)}"><span class="dot ${status}"></span><span class="food-emoji" aria-hidden="true">${icon}</span><div class="food-name">${label}</div><div class="food-date">${asDate(item.bestBefore)}</div><span class="food-tooltip">${label}<br>Best Before: ${asDate(item.bestBefore)}</span></button>`}
-function zoneContents(items,location){const sorted=items.filter(x=>x.location===location).sort((a,b)=>a.bestBefore.localeCompare(b.bestBefore)); if(!sorted.length)return `<div class="shelf-row"><div class="empty-zone">${location==='Freezer'?'Your freezer is empty':'Add foods to fill this shelf'}<br><span style="font-size:10px">Tap + to begin</span></div></div>`;let sections=[];for(let i=0;i<sorted.length;i+=3){sections.push(`<div class="shelf-row">${sorted.slice(i,i+3).map(tileView).join('')}</div>`)}return sections.join('')}
-function fridgeView(){const soon=inventory.filter(x=>daysBetween(x.bestBefore)<=3).length;return layout(`<div class="stats-strip"><div><div class="stats-number">${inventory.length} <span style="font-size:12px;font-weight:650">food${inventory.length!==1?'s':''}</span></div><div class="stats-label">Your saved inventory</div></div><span class="pill">${soon?`${soon} to use soon`:'All caught up'}</span></div><div class="fridge-cabinet"><section class="storage-zone freezer" data-drop-zone="Freezer"><div class="zone-label"><div class="zone-title">❄ FREEZER</div><span class="zone-sub">Frozen shelf</span></div>${zoneContents(inventory,'Freezer')}</section><section class="storage-zone refrigerator" data-drop-zone="Refrigerator"><div class="zone-label"><div class="zone-title">♧ FRIDGE</div><span class="zone-sub">Chilled shelves</span></div>${zoneContents(inventory,'Refrigerator')}</section></div><p class="hint-under">Tap a food for details. Move it between sections using its Move button, or drag it to another compartment.</p>`, 'fridge')}
+function tileView(item){
+ const icon=catIcons[item.category]||'🍽️';const label=escapeHtml(item.name),status=statusClass(item);
+ return `<button type="button" draggable="true" class="food-tile" data-food-id="${escapeHtml(item.uid)}" data-action="detail" title="${label}: Best Before ${asDate(item.bestBefore)}"><span class="dot ${status}"></span><span class="food-emoji" aria-hidden="true">${icon}</span><div class="food-name">${label}</div><span class="food-tooltip">${label}<br>Best Before: ${asDate(item.bestBefore)}</span></button>`;
+}
+function zoneContents(items,location){
+ const sorted=items.filter(x=>x.location===location).sort((a,b)=>a.bestBefore.localeCompare(b.bestBefore));
+ const fixedShelves=location==='Freezer'?1:4;
+ const count=Math.max(fixedShelves,Math.ceil(sorted.length/3));
+ return Array.from({length:count},(_,i)=>{
+   const here=sorted.slice(i*3,i*3+3);
+   return `<div class="shelf-row shelf-level-${i+1}">${here.map(tileView).join('')}${!here.length&&i===0?`<span class="shelf-placeholder">${location==='Freezer'?'Space for frozen foods':'Your foods live here'}</span>`:''}</div>`;
+ }).join('');
+}
+function fridgeView(){
+ const soon=inventory.filter(x=>daysBetween(x.bestBefore)<=3).length;
+ return layout(`<div class="fridge-summary"><span>${inventory.length} food${inventory.length===1?'':'s'} saved</span><span>${soon?`${soon} use soon`:'All caught up'}</span></div>
+ <div class="fridge-showcase"><div class="cabinet-top"></div><div class="fridge-cabinet">
+ <section class="storage-zone freezer" data-drop-zone="Freezer" aria-label="Freezer compartment"><div class="zone-label"><div class="zone-title">❄ FREEZER</div><span class="zone-sub">Frozen section</span></div>${zoneContents(inventory,'Freezer')}</section>
+ <div class="compartment-divider" aria-hidden="true"></div>
+ <section class="storage-zone refrigerator" data-drop-zone="Refrigerator" aria-label="Refrigerator compartment"><div class="zone-label"><div class="zone-title">FRIDGE</div><span class="zone-sub">Chilled shelves</span></div>${zoneContents(inventory,'Refrigerator')}</section>
+ </div><div class="cabinet-feet" aria-hidden="true"><span></span><span></span></div></div>
+ <p class="hint-under">Tap a food for details · Drag items between freezer and fridge shelves, or use Move.</p>`, 'fridge');
+}
+
 function aiStatus(){return `<span class="ai-status ready">✦ MiniLM required · active</span>`}
 function aiControl(){return `<div class="ai-runtime-status" aria-live="polite">${aiStatus()}</div>`}
 function bootView(){
@@ -74,9 +151,30 @@ function categoriesView(){const cats=categories.filter(c=>norm(c).includes(norm(
 return layout(`<div class="page-head"><p>Choose a category first. Food suggestions stay inside that category.</p></div><label class="screen-reader-only" for="categorySearch">Search categories</label><div class="searchfield"><span class="magnify">⌕</span><input id="categorySearch" placeholder="Search 14 food categories" value="${escapeHtml(catQuery)}" autocomplete="off"></div>${aiControl()}${rec.length?`<div class="section-title">Recent categories</div><div class="recent-row">${rec.map(c=>`<button class="recent-chip" data-action="category" data-category="${escapeHtml(c)}"><span>${catIcons[c]}</span>${escapeHtml(c)}</button>`).join('')}</div>`:''}<div class="section-title">${catQuery?'Matching categories':'Food categories'}</div><div class="cat-grid" id="category-grid">${cats.map(catCard).join('')}</div>${!catQuery?`<div class="section-title">Popular categories</div><div class="recent-row">${popularity.map(c=>`<button class="recent-chip" data-action="category" data-category="${escapeHtml(c)}"><span>${catIcons[c]}</span>${escapeHtml(c)}</button>`).join('')}</div>`:''}<div class="padbelow"></div>`,'categories')}
 function selectedNameMark(){return entry.name?`<span class="selection-pill">✓ ${escapeHtml(entry.name)}</span>`:''}
 function selectedVariantMark(){return entry.variant!==null?`<span class="selection-pill">✓ ${entry.variant?escapeHtml(entry.variant):'No specific variant'}</span>`:''}
-function entryView(){const variants=entry.name?variantsForName():[];const loc=entry.name&&entry.variant!==null?locationsForSelection():[];const contexts=entry.location?contextsForSelection():[];const r=selectedRecord();return layout(`<div class="page-head"><button class="secondary small" data-action="browse">← Categories</button><h2 style="font-size:22px;margin:14px 0 6px">${catIcons[activeCategory]||'🍽️'} ${escapeHtml(activeCategory)}</h2><p>Find your food, then choose the storage conditions.</p></div><div class="form-card"><div class="stephead">01 · Food identification</div><label class="form-label" for="foodQuery">Food name</label><input class="form-control" id="foodQuery" autocomplete="off" placeholder="e.g. boneless chicken breast" value="${escapeHtml(entry.foodQuery)}"><div id="nameMatchResults" class="match-results"></div><span id="chosenName">${selectedNameMark()}</span><div class="form-hint">Choose a suggested FoodKeeper name and confirm it. Similar names are not always the same food.</div><div style="height:14px"></div><label class="form-label" for="variantQuery">Food variant <span style="font-weight:500;color:var(--muted)">(optional when unspecified)</span></label><input class="form-control" id="variantQuery" autocomplete="off" placeholder="e.g. breast halves, boneless" value="${escapeHtml(entry.variantQuery)}" ${entry.name?'':'disabled'}><div id="variantMatchResults" class="match-results"></div><span id="chosenVariant">${selectedVariantMark()}</span><div class="form-hint">Variant suggestions are limited to the selected food. If FoodKeeper lists multiple specific variants, choose the correct one.</div></div>
-<div class="form-card"><div class="stephead">02 · Storage conditions</div><div class="form-row"><div><label class="form-label" for="storageLocation">Storage location</label><select class="form-control" id="storageLocation" ${loc.length?'':'disabled'}>${option('','Select location',!entry.location)}${loc.map(v=>option(v,v,entry.location===v)).join('')}</select></div><div><label class="form-label" for="storageContext">Storage context</label><select class="form-control" id="storageContext" ${contexts.length?'':'disabled'}>${option('','Select context',!entry.context)}${contexts.map(v=>option(v,v==='General / start unspecified'?'Leave unspecified':v,entry.context===v)).join('')}</select></div></div><div style="height:16px"></div><label class="form-label" for="startDate">${entryDateLabel(entry.context)}</label><input class="form-control" type="date" id="startDate" value="${escapeHtml(entry.startDate)}" max="${todayIso()}"><div class="form-hint" id="dateHint">${escapeHtml(sourceDateDescription(entry.context))} Date added to the app is recorded separately.</div></div><div id="storagePreview">${previewHtml(r)}</div><div class="footer-actions"><button class="secondary" data-action="browse">Cancel</button><button class="primary" data-action="add-food" ${r?'':'disabled'}>${entry.location==='Freezer'?'Add to freezer':'Add to fridge'} →</button></div><div class="padbelow"></div>`,'categories')}
-function previewHtml(r){if(!r)return `<div class="form-hint" style="text-align:center;margin:17px 5px">Select an exact food, variant, location and context to retrieve FoodKeeper guidance.</div>`;if(!validDateString(entry.startDate))return `<div class="no-match">Select a valid starting date.</div>`;let min=plusDays(entry.startDate,r.minDays),max=plusDays(entry.startDate,r.maxDays);return `<div class="preview-card"><div class="date-label">Best Before (earliest guidance date)</div><div class="date-big">${asDate(min)}</div><div style="margin-top:9px;font-size:12px">FoodKeeper range: <b>${r.minDays}–${r.maxDays} days</b><br>Calculated endpoints: ${asDate(min)} – ${asDate(max)}</div><div class="fineprint" style="margin-top:9px">Not a guaranteed expiration or food-safety date. Follow packaging instructions and discard spoiled foods.</div></div>`}
+function entryView(){
+ const loc=entry.name?locationsForSelection():[];const contexts=entry.location?contextsForSelection():[];const r=selectedRecord();
+ return layout(`<div class="page-head"><button class="secondary small" data-action="browse">← Categories</button><h2 style="font-size:22px;margin:14px 0 6px">${catIcons[activeCategory]||'🍽️'} ${escapeHtml(activeCategory)}</h2><p>Find your food, then choose storage conditions.</p></div>
+ <div class="form-card"><div class="stephead">01 · Food identification</div>
+ <label class="form-label" for="foodQuery">Food name</label><input class="form-control" id="foodQuery" autocomplete="off" placeholder="Search food names" value="${escapeHtml(entry.foodQuery)}">
+ <div id="nameMatchResults" class="match-results"></div><span id="chosenName">${selectedNameMark()}</span>
+ <div class="form-hint">Choose and confirm a FoodKeeper result. MiniLM searches only this category.</div>
+ ${foodHelperHtml()}
+ <div style="height:18px"></div>
+ <label class="form-label" for="variantQuery">Food variant <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
+ <input class="form-control" id="variantQuery" autocomplete="off" placeholder="Leave blank or search a variant" value="${escapeHtml(entry.variantQuery)}" ${entry.name?'':'disabled'}>
+ <div id="variantMatchResults" class="match-results"></div><span id="chosenVariant">${selectedVariantMark()}</span>
+ <div id="variantAssist">${variantHelperHtml()}</div>
+ <button class="small-button-link" type="button" data-action="clear-variant" ${entry.name?'':'disabled'}>Leave variant blank / clear selection</button>
+ </div>
+ <div class="form-card"><div class="stephead">02 · Storage conditions</div>
+ <div class="form-row"><div><label class="form-label" for="storageLocation">Storage location</label><select class="form-control" id="storageLocation" ${loc.length?'':'disabled'}>${option('','Select location',!entry.location)}${loc.map(v=>option(v,v,entry.location===v)).join('')}</select></div><div><label class="form-label" for="storageContext">Storage context</label><select class="form-control" id="storageContext" ${contexts.length?'':'disabled'}>${option('','Select context',!entry.context)}${contexts.map(v=>option(v,v==='General / start unspecified'?'Leave unspecified':v,entry.context===v)).join('')}</select></div></div>
+ <div id="variantDecision">${variantDecisionHtml()}</div>
+ <div style="height:16px"></div><label class="form-label" for="startDate">${entryDateLabel(entry.context)}</label><input class="form-control" type="date" id="startDate" value="${escapeHtml(entry.startDate)}" max="${todayIso()}">
+ <div class="form-hint" id="dateHint">${escapeHtml(sourceDateDescription(entry.context))} Date added to the app is recorded separately.</div></div>
+ <div id="storagePreview">${previewHtml(r)}</div><div class="footer-actions"><button class="secondary" data-action="browse">Cancel</button><button class="primary" data-action="add-food" ${r?'':'disabled'}>${entry.location==='Freezer'?'Add to freezer':'Add to fridge'} →</button></div><div class="padbelow"></div>`, 'categories');
+}
+
+function previewHtml(r){if(!r)return `<div class="form-hint" style="text-align:center;margin:17px 5px">${!entry.name?'Confirm a food name to see its storage options.':!entry.location||!entry.context?'Choose its storage location and context.':entry.variantQuery.trim()?'Confirm a suggested variant or clear the field above.':'Confirm the specific FoodKeeper variant above to show its storage recommendation.'}</div>`;if(!validDateString(entry.startDate))return `<div class="no-match">Select a valid starting date.</div>`;let min=plusDays(entry.startDate,r.minDays),max=plusDays(entry.startDate,r.maxDays);return `<div class="preview-card"><div class="date-label">Best Before (earliest guidance date)</div><div class="date-big">${asDate(min)}</div><div style="margin-top:9px;font-size:12px">FoodKeeper range: <b>${r.minDays}–${r.maxDays} days</b><br>Calculated endpoints: ${asDate(min)} – ${asDate(max)}</div><div class="fineprint" style="margin-top:9px">Not a guaranteed expiration or food-safety date. Follow packaging instructions and discard spoiled foods.</div></div>`}
 function render(){
  if(ai.status!=='ready'){$('#app').innerHTML=bootView();return;}
  const html=page==='splash'?splashView():page==='fridge'?fridgeView():page==='categories'?categoriesView():entryView();
@@ -87,7 +185,25 @@ function enterPage(p){if(ai.status!=='ready')return;page=p;window.scrollTo(0,0);
 function chooseCategory(c){if(!categories.includes(c))return;searchSequences.name++;searchSequences.variant++;activeCategory=c;entry=freshEntry();recents=[c,...recents.filter(x=>x!==c)].slice(0,6);persist();enterPage('entry')}
 function searchCandidates(kind){if(kind==='name')return namesForCategory(activeCategory);if(!entry.name)return [];return variantsForName().filter(v=>v.length>0)}
 function searchThreshold(kind){return kind==='name'?.35:.33}
-function formatSuggestions(results,kind){let query=kind==='name'?entry.foodQuery:entry.variantQuery;const id=kind==='name'?'nameMatchResults':'variantMatchResults';const target=$('#'+id);if(!target)return;if(kind==='name'&&entry.name&&norm(entry.foodQuery)===norm(entry.name)){target.innerHTML='';return}if(kind==='variant'&&entry.variant!==null&&norm(entry.variantQuery)===norm(entry.variant)){target.innerHTML='';return}if(!query.trim()){if(kind==='variant'&&entry.name){const vars=variantsForName();if(vars.length===1&&vars[0]===''){target.innerHTML='<div class="form-hint">This food has no specific variant in FoodKeeper.</div>';return}target.innerHTML=`${vars.includes('')?`<button class="match-btn" data-action="choose-variant" data-value=""><span><span class="main">No specific variant</span><span class="desc" style="display:block">Available in the source catalog</span></span><span class="chevron">›</span></button>`:''}<div class="form-hint">Enter a description to see matching variants.</div>`;return}target.innerHTML='';return}const best=results[0]?.score||0;if(best<searchThreshold(kind)){target.innerHTML=`<div class="no-match">No suitable match found in ${kind==='name'?escapeHtml(activeCategory):'the selected food variants'}. Check your spelling or category.</div>`;return}let shown=results.filter(x=>x.score>=searchThreshold(kind)).slice(0,3);const action=kind==='name'?'choose-name':'choose-variant';target.innerHTML=shown.map(x=>`<button class="match-btn" data-action="${action}" data-value="${escapeHtml(x.label)}"><span><span class="main">${escapeHtml(x.label)}</span><span class="desc" style="display:block">MiniLM semantic suggestion · Tap to confirm</span></span><span class="chevron">›</span></button>`).join('') + (kind==='variant'&&variantsForName().includes('')?`<button class="match-btn" data-action="choose-variant" data-value=""><span><span class="main">No specific variant</span><span class="desc" style="display:block">Only if applicable to your food</span></span><span class="chevron">›</span></button>`:'');}
+function formatSuggestions(results,kind){
+ const query=kind==='name'?entry.foodQuery:entry.variantQuery;
+ const target=$('#'+(kind==='name'?'nameMatchResults':'variantMatchResults'));
+ if(!target)return;
+ if(kind==='name'&&entry.name&&norm(entry.foodQuery)===norm(entry.name)){target.innerHTML='';return;}
+ if(kind==='variant'&&entry.variant!==null&&norm(entry.variantQuery)===norm(entry.variant)){target.innerHTML='';return;}
+ if(!query.trim()){
+   target.innerHTML=kind==='variant'&&entry.name?'<div class="form-hint">Variant is optional. You can pick an available suggestion below or leave the field empty.</div>':'';
+   return;
+ }
+ if((results[0]?.score||0)<searchThreshold(kind)){
+   target.innerHTML=`<div class="no-match">No suitable match found in ${kind==='name'?escapeHtml(activeCategory):"this food's listed variants"}. Try a suggestion below.</div>`;
+   return;
+ }
+ const shown=results.filter(x=>x.score>=searchThreshold(kind)).slice(0,3);
+ const action=kind==='name'?'choose-name':'choose-variant';
+ target.innerHTML=shown.map(x=>`<button class="match-btn" data-action="${action}" data-value="${escapeHtml(x.label)}"><span><span class="main">${escapeHtml(x.label)}</span><span class="desc" style="display:block">MiniLM suggestion · Tap to confirm</span></span><span class="chevron">›</span></button>`).join('');
+}
+
 let searchTimers={name:null,variant:null};
 function refreshSearchDisplay(kind){
  const q=kind==='name'?entry.foodQuery:entry.variantQuery;
@@ -122,9 +238,20 @@ function refreshSearchDisplay(kind){
  },350);
 }
 function resetRelatedSelection(){entry.variant=null;entry.variantQuery='';entry.location='';entry.context=''}
-function confirmMatch(kind,value){const isName=kind==='name';const text=value||'No specific variant';const message=isName?`Our closest catalog match is “${text}” under “${activeCategory}”. Is this the food you mean?`:`Use “${text}” as the variant for “${entry.name}”?`;showDialog('Confirm the food match',`<p class="modal-copy">${escapeHtml(message)}</p>`,[{label:'No, choose another',secondary:true,do:()=>{}},{label:'Yes, continue',do:()=>{if(isName){entry.name=value;entry.foodQuery=value;resetRelatedSelection();const vars=variantsForName();if(vars.length===1)entry.variant=vars[0],entry.variantQuery=vars[0];}else{entry.variant=value;entry.variantQuery=value;entry.location='';entry.context='';}const loc=locationsForSelection();if(loc.length===1)entry.location=loc[0];let cs=contextsForSelection();if(cs.length===1)entry.context=cs[0];render();}}]);}
-function validateEntry(){const r=selectedRecord();if(!r)return {error:'Select a valid food, variant, storage location, and storage context.'};if(!validDateString(entry.startDate)||entry.startDate>todayIso())return {error:'Use a valid start date that is not in the future.'};return {record:r}}
-function addFood(){const v=validateEntry();if(v.error){toast(v.error);return}const r=v.record;const min=plusDays(entry.startDate,r.minDays),max=plusDays(entry.startDate,r.maxDays);inventory.push({uid:'food-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),rid:r.rid,productId:r.productId,category:r.category,name:r.name,variant:r.variant,location:r.location,context:r.context,sourceDateBasis:r.dateBasis, startDate:entry.startDate,bestBefore:min,lastSuggestedDate:max,minDays:r.minDays,maxDays:r.maxDays,addedAt:new Date().toISOString()});persist();enterPage('fridge');toast(`${r.name} added to ${r.location==='Freezer'?'freezer':'fridge'}.`)}
+function confirmMatch(kind,value){
+ const isName=kind==='name';const text=value||'No specific variant';
+ const message=isName?`Our catalog match is “${text}” under “${activeCategory}”. Is this the food you mean?`:`Use “${text}” as the variant for “${entry.name}”?`;
+ showDialog('Confirm the food match',`<p class="modal-copy">${escapeHtml(message)}</p>`,[{label:'No, choose another',secondary:true,do:()=>{}},{label:'Yes, continue',do:()=>{
+  if(isName){entry.name=value;entry.foodQuery=value;resetRelatedSelection();}
+  else{entry.variant=value;entry.variantQuery=value;}
+  const loc=locationsForSelection();if(!loc.includes(entry.location))entry.location=loc.length===1?loc[0]:'';
+  const ctxs=contextsForSelection();if(!ctxs.includes(entry.context))entry.context=ctxs.length===1?ctxs[0]:'';
+  render();
+ }}]);
+}
+
+function validateEntry(){const r=selectedRecord();if(!r)return {error:'Confirm a food and choose its valid storage conditions. If multiple variants remain, select the correct variant.'};if(!validDateString(entry.startDate)||entry.startDate>todayIso())return {error:'Use a valid start date that is not in the future.'};return {record:r}}
+function addFood(){const v=validateEntry();if(v.error){toast(v.error);return}const r=v.record;const min=plusDays(entry.startDate,r.minDays),max=plusDays(entry.startDate,r.maxDays);inventory.push({uid:'food-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),rid:r.rid,productId:r.productId,category:r.category,name:r.name,variant:r.variant,location:r.location,context:r.context,sourceDateBasis:r.dateBasis, startDate:entry.startDate,bestBefore:min,lastSuggestedDate:max,minDays:r.minDays,maxDays:r.maxDays,addedAt:new Date().toISOString()});persist();enterPage('fridge');const tile=document.querySelector(`[data-food-id=\"${inventory[inventory.length-1].uid}\"]`);if(tile)tile.classList.add('just-added');toast(`${r.name} added to ${r.location==='Freezer'?'freezer':'fridge'}.`)}
 function showDialog(title,body,actions){const root=$('#modal-root');root.innerHTML=`<div class="modal-overlay" role="presentation"><section role="dialog" aria-modal="true" aria-label="${escapeHtml(title)}" class="modal-sheet"><div class="modal-handle"></div><div class="modal-title">${escapeHtml(title)}</div>${body}<div class="modal-actions">${actions.map((a,i)=>`<button data-modal-index="${i}" class="${a.secondary?'secondary':'primary'}">${escapeHtml(a.label)}</button>`).join('')}</div></section></div>`;root.querySelectorAll('[data-modal-index]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.modalIndex);const fn=actions[i].do;root.innerHTML='';fn?.();});root.querySelector('.modal-overlay').addEventListener('click',e=>{if(e.target.classList.contains('modal-overlay'))root.innerHTML=''});}
 function closeModal(){$('#modal-root').innerHTML=''}
 function toast(text){const div=document.createElement('div');div.textContent=text;Object.assign(div.style,{position:'fixed',zIndex:'120',left:'50%',bottom:'95px',transform:'translateX(-50%)',borderRadius:'13px',padding:'12px 16px',background:'#243e35',color:'white',fontSize:'12px',fontWeight:'750',maxWidth:'90vw',boxShadow:'0 10px 30px #173b3044',textAlign:'center'});document.body.append(div);setTimeout(()=>div.remove(),3300)}
@@ -188,10 +315,55 @@ async function initializeRequiredAI(){
 }
 async function embedTexts(texts){if(ai.status!=='ready'||!ai.extractor)throw new Error('MiniLM is required for search.');const out=await ai.extractor(texts,{pooling:'mean',normalize:true});let values=out.tolist();return values.map(v=>Array.isArray(v[0])?v[0]:v)}
 async function semanticRank(q,candidates,key){if(!candidates.length)return [];let vectors=ai.embeddingCache.get(key);if(!vectors||vectors.labels.join('\x01')!==candidates.join('\x01')){vectors={labels:candidates.slice(),emb:await embedTexts(candidates)};ai.embeddingCache.set(key,vectors);}const qVec=(await embedTexts([q]))[0];return candidates.map((label,i)=>{const a=vectors.emb[i];let sim=0;for(let j=0;j<Math.min(a.length,qVec.length);j++)sim+=a[j]*qVec[j];return {label,score:Math.max(0,sim),method:'ai'}}).sort((a,b)=>b.score-a.score);}
-function handleAction(el){const act=el.dataset.action;if(!act)return;if(act==='home')return enterPage('fridge');if(act==='browse')return enterPage('categories');if(act==='category')return chooseCategory(el.dataset.category);if(act==='about')return about();if(act==='add-food')return addFood();if(act==='detail'){if(Date.now()<suppressClickUntil)return;return showDetails(el.dataset.foodId)}if(act==='choose-name'||act==='choose-variant')return confirmMatch(act==='choose-name'?'name':'variant',el.dataset.value||'');if(act==='retry-ai')return initializeRequiredAI()}
+function handleAction(el){const act=el.dataset.action;if(!act)return;if(act==='home')return enterPage('fridge');if(act==='browse')return enterPage('categories');if(act==='category')return chooseCategory(el.dataset.category);if(act==='about')return about();if(act==='add-food')return addFood();if(act==='detail'){if(Date.now()<suppressClickUntil)return;return showDetails(el.dataset.foodId)}if(act==='choose-name'||act==='choose-variant')return confirmMatch(act==='choose-name'?'name':'variant',el.dataset.value||'');if(act==='food-helper')return confirmMatch('name',el.dataset.value||'');if(act==='variant-helper')return confirmMatch('variant',el.dataset.value||'');if(act==='clear-variant'){entry.variant=null;entry.variantQuery='';searchSequences.variant++;const v=$('#variantQuery');if(v)v.value='';const chosen=$('#chosenVariant');if(chosen)chosen.innerHTML='';formatSuggestions([],'variant');syncStorageFields();return;}if(act==='retry-ai')return initializeRequiredAI()}
 document.addEventListener('click',e=>{const action=e.target.closest('[data-action]');if(action)handleAction(action)});
-document.addEventListener('input',e=>{if(e.target.id==='categorySearch'){catQuery=e.target.value;const cats=categories.filter(c=>norm(c).includes(norm(catQuery)));const stats=Object.fromEntries(categories.map(c=>[c,namesForCategory(c).length]));$('#category-grid').innerHTML=cats.map(c=>`<button class="cat-card" data-action="category" data-category="${escapeHtml(c)}"><span class="cat-emoji">${catIcons[c]}</span><span class="cat-name">${escapeHtml(c)}</span><span class="cat-count">${stats[c]} foods</span></button>`).join('')||'<div class="no-match" style="grid-column:1/4">No categories found.</div>';return}if(e.target.id==='foodQuery'){entry.foodQuery=e.target.value;if(entry.name&&norm(entry.name)!==norm(entry.foodQuery)){entry.name=null;resetRelatedSelection();const vi=$('#variantQuery');if(vi){vi.disabled=true;vi.value=''}const vb=$('#variantMatchResults');if(vb)vb.innerHTML='';const nm=$('#chosenName');if(nm)nm.innerHTML='';const vm=$('#chosenVariant');if(vm)vm.innerHTML='';const lo=$('#storageLocation');if(lo)lo.innerHTML='<option value="">Select location</option>',lo.disabled=true;const cx=$('#storageContext');if(cx)cx.innerHTML='<option value="">Select context</option>',cx.disabled=true;const button=$('[data-action="add-food"]');if(button)button.disabled=true;const preview=$('#storagePreview');if(preview)preview.innerHTML=previewHtml(null);}refreshSearchDisplay('name');return}if(e.target.id==='variantQuery'){entry.variantQuery=e.target.value;if(entry.variant!==null&&norm(entry.variant)!==norm(entry.variantQuery)){entry.variant=null;entry.location='';entry.context='';const vm=$('#chosenVariant');if(vm)vm.innerHTML='';const lo=$('#storageLocation');if(lo)lo.innerHTML='<option value="">Select location</option>',lo.disabled=true;const cx=$('#storageContext');if(cx)cx.innerHTML='<option value="">Select context</option>',cx.disabled=true;const button=$('[data-action="add-food"]');if(button)button.disabled=true;const preview=$('#storagePreview');if(preview)preview.innerHTML=previewHtml(null);}refreshSearchDisplay('variant');return}if(e.target.id==='startDate'){entry.startDate=e.target.value;$('#storagePreview').innerHTML=previewHtml(selectedRecord());}});
-document.addEventListener('change',e=>{if(e.target.id==='storageLocation'){entry.location=e.target.value;entry.context='';const contexts=contextsForSelection();if(contexts.length===1)entry.context=contexts[0];render();}if(e.target.id==='storageContext'){entry.context=e.target.value;render();}});
+document.addEventListener('input',e=>{
+ if(e.target.id==='categorySearch'){
+   catQuery=e.target.value;
+   const cats=categories.filter(c=>norm(c).includes(norm(catQuery)));
+   const stats=Object.fromEntries(categories.map(c=>[c,namesForCategory(c).length]));
+   $('#category-grid').innerHTML=cats.map(c=>`<button class="cat-card" data-action="category" data-category="${escapeHtml(c)}"><span class="cat-emoji">${catIcons[c]}</span><span class="cat-name">${escapeHtml(c)}</span><span class="cat-count">${stats[c]} foods</span></button>`).join('')||'<div class="no-match" style="grid-column:1/4">No categories found.</div>';
+   return;
+ }
+ if(e.target.id==='foodQuery'){
+   entry.foodQuery=e.target.value;
+   if(entry.name&&norm(entry.name)!==norm(entry.foodQuery)){
+     entry.name=null;resetRelatedSelection();
+     const vi=$('#variantQuery');if(vi){vi.disabled=true;vi.value='';}
+     const assist=$('#variantAssist');if(assist)assist.innerHTML=variantHelperHtml();
+     const nm=$('#chosenName');if(nm)nm.innerHTML='';
+     const vm=$('#chosenVariant');if(vm)vm.innerHTML='';
+     const result=$('#variantMatchResults');if(result)result.innerHTML='';
+     const skip=$('[data-action="clear-variant"]');if(skip)skip.disabled=true;
+     syncStorageFields();
+   }
+   refreshSearchDisplay('name');return;
+ }
+ if(e.target.id==='variantQuery'){
+   entry.variantQuery=e.target.value;
+   if(entry.variant!==null&&norm(entry.variant)!==norm(entry.variantQuery)){
+     entry.variant=null;
+     const chosen=$('#chosenVariant');if(chosen)chosen.innerHTML='';
+   }
+   // Blank input is accepted: other fields remain available.
+   syncStorageFields();refreshSearchDisplay('variant');return;
+ }
+ if(e.target.id==='startDate'){
+   entry.startDate=e.target.value;
+   const preview=$('#storagePreview');if(preview)preview.innerHTML=previewHtml(selectedRecord());
+ }
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='storageLocation'){
+   entry.location=e.target.value;entry.context='';
+   const contexts=contextsForSelection();if(contexts.length===1)entry.context=contexts[0];
+   syncStorageFields();
+ }
+ if(e.target.id==='storageContext'){
+   entry.context=e.target.value;syncStorageFields();
+ }
+});
+
 /* Desktop drag and drop, with a touch gesture for supported browsers. Move always requires date confirmation. */
 let draggedId=null;
 document.addEventListener('dragstart',e=>{const el=e.target.closest('[data-food-id]');if(!el)return;draggedId=el.dataset.foodId;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',draggedId)});

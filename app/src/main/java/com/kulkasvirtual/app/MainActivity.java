@@ -19,7 +19,7 @@ import androidx.webkit.WebViewFeature;
 /** Simple native shell: all food records are packaged with the APK and stay local. */
 public class MainActivity extends Activity {
     private WebView browser;
-    private static final String HOME = "https://appassets.androidplatform.net/assets/index.html?kv=2-required-minilm";
+    private static final String HOME = "https://appassets.androidplatform.net/assets/index.html?kv=3-ux-update";
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().setStatusBarColor(Color.rgb(247,246,241));

@@ -1,4 +1,4 @@
-# Kulkas Virtual — MiniLM-required Android prototype (v0.2)
+# Kulkas Virtual — MiniLM-required Android prototype (v0.3)
 
 The **English `all-MiniLM-L6-v2` model is required** for the app to open. The earlier optional-AI toggle and the automatic fuzzy-search fallback are removed. This project includes source and build instructions, **not a precompiled APK**.
 
@@ -15,9 +15,9 @@ If any step fails or the device has no connectivity on its first installation, t
 
 ## Main interface
 
-- Distinct freezer section and refrigerator shelves.
+- Taller, sketch-inspired open fridge with four refrigerator shelves and a separate freezer above; draggable food-category tiles and soft spring motion.
 - `+` opens 14 food categories and recent categories.
-- Two searches: required Food Name and optional Food Variant. Food searches are English-only and constrained to the chosen FoodKeeper category; variants are limited to the selected food.
+- Food Name is required, Food Variant is optional. Once a food is confirmed, the location/context dropdowns unlock even when the variant field is blank. If a specific variant is needed to identify an accurate FoodKeeper record, the user must confirm one of the source-listed variants; there is no silent assumption. Category-scoped food-name example chips and food-specific variant suggestions are shown. English MiniLM continues to rank free-text suggestions.
 - Shows up to three MiniLM-ranked candidates; user must confirm a match before adding food.
 - Storage Location, Storage Context and relevant Start Date fields are dropdown/date inputs.
 - Retrieves recorded `Min_Days` / `Max_Days` only after a matching FoodKeeper entry and storage-condition combination is chosen.
