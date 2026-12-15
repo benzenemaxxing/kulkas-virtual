@@ -1,23 +1,25 @@
-# Kulkas Virtual — Free deployment guide
+# Deploy Kulkas Virtual for free
 
-This package places the Android project at the repository ROOT. Do not upload the containing folder or the ZIP itself as an application. Extract and upload the **contents**.
+## Existing GitHub repository (recommended)
 
-## Free Android APK build (public GitHub repository)
-1. Create a **public** repository named `kulkas-virtual` on github.com (GitHub Free).
-2. Extract this ZIP; upload the extracted *contents* to the root of the repository (not inside an extra `KulkasVirtual...` folder). Upload via **Add file > Upload files** or Git push.
-3. Confirm these files are at the repository root: `settings.gradle`, `build.gradle`, `app/build.gradle`, and `app/src/main/assets/index.html`.
-4. Confirm `.github/workflows/build-apk.yml` is present. If uploading hidden directories via browser failed, use **Add file > Create new file**, name it `.github/workflows/build-apk.yml`, and paste the content in the distributed `build-apk.yml` file (also in this package).
-5. Go to **Actions > Build Android debug APK > Run workflow**. After a successful run, open the run and download the artifact `KulkasVirtual-debug-apk` under **Artifacts**; extract to get `app-debug.apk`.
-6. Install the debug APK on an Android device after reviewing the install permission warning. This is a debug build, not a Play Store release.
+The free **GitHub Desktop** application offers the least confusing way to apply an update to files that already exist on GitHub.
 
-## Free public browser deployment (same repository)
-1. Verify `.github/workflows/deploy-browser.yml` exists. If not, create it as above from the included file.
-2. Go to **Settings > Pages > Build and deployment > Source**, choose **GitHub Actions**.
-3. Go to **Actions > Deploy browser prototype to GitHub Pages > Run workflow**.
-4. The site will be at `https://YOUR-USERNAME.github.io/kulkas-virtual/` when published.
+1. Download and extract the **full updated Android source ZIP**.
+2. Install GitHub Desktop (free) from https://desktop.github.com/. Sign in to the same GitHub account.
+3. In GitHub Desktop choose **File → Clone repository**, select `benzenemaxxing/kulkas-virtual`, and choose a folder.
+4. Open that local cloned folder (Repository → Show in Explorer). Copy the **contents** of the extracted v0.4 source folder into the clone, replacing files of the same names. Keep all nested folders intact (including `.github`).
+5. Return to GitHub Desktop. Review changes; use summary `Update fridge, priority, trash and shelf layout`.
+6. Click **Commit to main → Push origin**. GitHub Actions should start building automatically.
+7. On GitHub open **Actions → Build Android debug APK**. A green run has an artifact called `KulkasVirtual-debug-apk`, containing `app-debug.apk`.
 
-## Important limitations
-- Model: the app **requires** pretrained `Xenova/all-MiniLM-L6-v2` to download and pass inference before loading; there is no fuzzy-search fallback. The model and runtime are fetched online on initial launch; these downloads require internet and device storage, but do not require a paid API.
-- This source has not been compiled in Android or tested with actual MiniLM inference on an Android device in this environment. A successful GitHub build is not proof the model will run on your phone.
-- GitHub Pages serves a public website; no private data server or login is included. Data is stored locally on each device/browser. Public repository code is visible to others.
-- Public GitHub-hosted standard runners and GitHub Pages for public repositories are free under currently published plans, subject to providers' policies and availability. Do not enable paid runners or paid add-ons.
+All of these tools are free for a public repository. The website can be deployed via **Actions → Deploy browser prototype to GitHub Pages** when Pages is enabled in repository settings.
+
+**Caution:** debug APK signing keys may change between GitHub Actions runs. Android may reject an in-place upgrade to an existing APK unless both versions use the same signing key. Uninstalling deletes locally saved inventory. Keep your data safe before trying to uninstall. This prototype currently has no dedicated backup/export function.
+
+## Manual web upload
+
+GitHub's **Add file → Upload files** is suitable for a new repository or new files, but replacing many existing files through the browser can be awkward. If uploads with existing names fail, use GitHub Desktop rather than creating duplicate nested folders.
+
+## Cost
+
+GitHub public repo, GitHub Pages, standard public-repo GitHub Actions runners, Android Studio, pretrained MiniLM and FoodKeeper are free. This workflow does not require Google Play publication or paid AI API access.

@@ -1,6 +1,6 @@
 /* Kulkas Virtual: cache model/runtime resources only after successful network fetch.
    First-party shell assets use network-first to prevent stale code bypassing AI gate. */
-const SHELL_CACHE='kulkas-shell-v3-ux-update';
+const SHELL_CACHE='kulkas-shell-v4-fridge-priority';
 const AI_CACHE='kulkas-minilm-assets-v3';
 const SHELL=['./','./index.html','./style.css?v=3-ux-update',
   './app.js?v=3-ux-update','./catalog.json',

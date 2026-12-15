@@ -15,8 +15,8 @@ let catalog = [];
 let categories = [];
 let inventory = safeJson(kvStorage.getItem('kv-inventory'), []);
 let recents = safeJson(kvStorage.getItem('kv-recents'), []);
+let trash = safeJson(kvStorage.getItem('kv-trash'), []);
 let page = 'splash';
-let catQuery = '';
 let activeCategory = '';
 let entry = freshEntry();
 let suppressClickUntil = 0;
@@ -28,13 +28,14 @@ const ai = { status: 'loading', extractor: null, embeddingCache: new Map(),
   reason: '', stage: 'Preparing Kulkas Virtual…', progress: null };
 function safeJson(raw, fallback){ try{ const v=JSON.parse(raw);return Array.isArray(v)?v:fallback }catch{return fallback} }
 function freshEntry(){ return {name:null, variant:null, foodQuery:'', variantQuery:'', location:'', context:'', startDate:todayIso()}; }
+let helperSuggestions=[];
 function todayIso(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function validDateString(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T00:00:00'))}
 function plusDays(iso,delta){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+Number(delta));return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function asDate(iso){ if(!validDateString(iso))return '—';const [y,m,d]=iso.split('-');return `${d}/${m}/${y}`; }
 function daysBetween(iso){if(!validDateString(iso))return 0;return Math.round((new Date(iso+'T12:00:00').getTime()-new Date(todayIso()+'T12:00:00').getTime())/86400000)}
 function statusClass(item){const days=daysBetween(item.bestBefore);return days<0?'past':days<=3?'soon':'ok';}
-function persist(){kvStorage.setItem('kv-inventory',JSON.stringify(inventory));kvStorage.setItem('kv-recents',JSON.stringify(recents));}
+function persist(){kvStorage.setItem('kv-inventory',JSON.stringify(inventory));kvStorage.setItem('kv-recents',JSON.stringify(recents));kvStorage.setItem('kv-trash',JSON.stringify(trash));}
 function norm(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
 function unique(arr){return [...new Set(arr)]}
 function namesForCategory(category){return unique(catalog.filter(r=>r.category===category).map(r=>r.name)).sort((a,b)=>a.localeCompare(b))}
@@ -51,22 +52,14 @@ function contextsForSelection(){return unique(validRowsForSelection().filter(r=>
 function applicableRecords(){return validRowsForSelection().filter(r=>r.location===entry.location&&r.context===entry.context)}
 function selectedRecord(){if(entry.variant===null&&entry.variantQuery.trim())return null;const matches=applicableRecords();if(matches.length!==1)return null;/* A source record that specifically says lactose-free, boneless, etc. must not be silently applied to a generic name. */if(entry.variant===null&&matches[0].variant!=='')return null;return matches[0]}
 function variantsForConditions(){return unique(applicableRecords().map(r=>r.variant))}
-function featuredNames(category){
- const preferred={
-  'Dairy Products & Eggs':['Milk','Cheese','Butter','Yogurt','Eggs','Cream'],
-  'Poultry':['Chicken','Chicken parts','Turkey','Duck'],
-  'Meat':['Beef','Bacon','Ham','Pork','Lamb','Sausage'],
-  'Produce':['Apples','Lettuce','Carrots','Eggplant','Tomatoes','Bananas'],
-  'Seafood':['Salmon','Shrimp','Fish','Tuna','Oysters'],
-  'Grains, Beans & Pasta':['Rice','Pasta','Beans','Lentils'],
-  'Beverages':['Juice','Water','Coffee','Tea'],
-  'Baked Goods':['Bread','Bagels','Cake','Cookies']
- };
- const actual=namesForCategory(category);
- const out=(preferred[category]||[]).map(x=>actual.find(n=>norm(n)===norm(x))).filter(Boolean);
- return unique([...out,...actual]).slice(0,8);
+function featuredNames(category, count=7){
+ // Each entry opens with newly shuffled category-specific FoodKeeper names.
+ const pool=namesForCategory(category).slice();
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ return pool.slice(0,Math.min(count,pool.length));
 }
-function foodHelperHtml(){return `<div class="helper-caption">Not sure what belongs here? Try a FoodKeeper food:</div><div class="helper-chips" aria-label="Food name examples">${featuredNames(activeCategory).map(n=>`<button type="button" class="helper-chip" data-action="food-helper" data-value="${escapeHtml(n)}">${escapeHtml(n)}</button>`).join('')}</div>`}
+function newHelperSuggestions(){helperSuggestions=featuredNames(activeCategory);}
+function foodHelperHtml(){return `<div class="helper-caption">Not sure what to search? These foods are in ${escapeHtml(activeCategory)}:</div><div class="helper-chips" aria-label="Random food name examples">${helperSuggestions.map(n=>`<button type="button" class="helper-chip" data-action="food-helper" data-value="${escapeHtml(n)}">${escapeHtml(n)}</button>`).join('')}</div><button type="button" class="shuffle-helper" data-action="shuffle-helpers">↻ Show different foods</button>`}
 function variantHelperHtml(){
  if(!entry.name)return '<div class="form-hint">Select a food name to see available variants.</div>';
  const vars=variantsForName();
@@ -103,34 +96,82 @@ function syncStorageFields(){
 function sourceDateDescription(ctx){return ({'After opening':'Enter the date you opened the package.','After thawing':'Enter the date the food was thawed.','From date of purchase':'Enter the date you purchased the food.','General / start unspecified':'FoodKeeper does not specify a start event for this record. Your chosen date is a tracking assumption, not a verified expiration date.'})[ctx]||'Choose the date relevant to the selected storage condition.'}
 function entryDateLabel(ctx){return ({'After opening':'Opening date','After thawing':'Thawing date','From date of purchase':'Purchase date','General / start unspecified':'Documented storage start date'})[ctx]||'Start date'}
 function option(value,label=value,selected=false){return `<option value="${escapeHtml(value)}" ${selected?'selected':''}>${escapeHtml(label)}</option>`}
-function layout(body,navActive='fridge'){
- return `<div class="app-shell"><div class="topbar"><div><div class="brandline">KULKAS VIRTUAL</div><h1>${page==='fridge'?'My little fridge':page==='categories'?'Food library':'Add a food'}</h1></div><button class="iconbtn" aria-label="About the app" data-action="about">ⓘ</button></div><main class="content">${body}</main><nav class="nav-bottom" aria-label="Main navigation"><button class="navbtn ${navActive==='fridge'?'active':''}" data-action="home"><span class="navicon">▤</span>My fridge</button><button class="addbtn" data-action="browse" aria-label="Add food">+</button><button class="navbtn ${navActive==='categories'?'active':''}" data-action="browse"><span class="navicon">▦</span>Categories</button></nav></div>`;
+function layout(body){
+ const titles={fridge:'Fridge',categories:'Food categories',entry:'Add food',priority:'Priority',trash:'Trash'};
+ const canExit=page!=='fridge';
+ return `<div class="app-shell"><div class="topbar"><div><div class="brandline">KULKAS VIRTUAL</div><h1>${titles[page]||'Fridge'}</h1></div><div class="top-actions">${canExit?'<button class="iconbtn exitbtn" data-action="home" aria-label="Close and return to fridge">✕</button>':''}<button class="iconbtn" aria-label="About the app" data-action="about">ⓘ</button></div></div><main class="content">${body}</main><nav class="nav-bottom" aria-label="Main navigation"><button class="navbtn ${page==='trash'?'active':''}" data-action="trash" data-drop-trash="true" aria-label="Open trash or drag food here"><span class="navicon">🗑</span>Trash${trash.length?` <span class="nav-count">${trash.length}</span>`:''}</button><button class="addbtn" data-action="browse" aria-label="Add food and browse categories">+</button><button class="navbtn ${page==='priority'?'active':''}" data-action="priority" aria-label="Open priority list"><span class="navicon">◷</span>Priority</button></nav></div>`;
 }
-function splashView(){return `<div class="app-shell splash-shell"><div class="splash"><div class="eyebrow">A happier way to keep track</div><div class="hero-fridge"><div class="hero-freezer">❄️</div><div class="hero-cool">🥬</div><div class="hero-handle"></div></div><h1>Meet your<br>little fridge.</h1><p>Keep track of foods you love, find FoodKeeper storage guidance, and see what to use first.</p><button class="primary" data-action="home">Open my fridge &nbsp;→</button><div class="tiny-disclaimer">Recommended storage dates are estimates, not food-safety guarantees.</div></div></div>`}
+function splashView(){return `<div class="app-shell splash-shell"><div class="splash"><div class="eyebrow">A happier way to keep track</div><div class="hero-fridge"><div class="hero-freezer">❄️</div><div class="hero-cool">🥬</div><div class="hero-handle"></div></div><h1>Fridge.</h1><p>Track food, find USDA FoodKeeper storage guidance, and see what to use first.</p><button class="primary" data-action="home">Open fridge &nbsp;→</button><div class="tiny-disclaimer">Recommended storage dates are estimates, not food-safety guarantees.</div></div></div>`}
+const SHELF_COUNTS={Freezer:1,Refrigerator:4};
+function shelfCount(location){return SHELF_COUNTS[location]||4;}
+function ensureShelfPositions(){
+ for(const location of ['Freezer','Refrigerator']){
+  const items=inventory.filter(x=>x.location===location);
+  items.forEach((item,i)=>{
+   if(!Number.isInteger(item.shelf)||item.shelf<0)item.shelf=Math.floor(i/3)%shelfCount(location);
+   if(!Number.isFinite(item.order))item.order=i;
+  });
+ }
+}
+function defaultShelfFor(location){
+ const counts=Array.from({length:shelfCount(location)},(_,i)=>inventory.filter(x=>x.location===location&&x.shelf===i).length);
+ const fewest=Math.min(...counts);return counts.indexOf(fewest);
+}
 function tileView(item){
  const icon=catIcons[item.category]||'🍽️';const label=escapeHtml(item.name),status=statusClass(item);
- return `<button type="button" draggable="true" class="food-tile" data-food-id="${escapeHtml(item.uid)}" data-action="detail" title="${label}: Best Before ${asDate(item.bestBefore)}"><span class="dot ${status}"></span><span class="food-emoji" aria-hidden="true">${icon}</span><div class="food-name">${label}</div><span class="food-tooltip">${label}<br>Best Before: ${asDate(item.bestBefore)}</span></button>`;
+ return `<button type="button" draggable="true" class="food-tile" data-food-id="${escapeHtml(item.uid)}" data-action="detail" title="${label}: Best Before ${asDate(item.bestBefore)}" aria-label="${label}, Best Before ${asDate(item.bestBefore)}. Hold and drag to move."><span class="dot ${status}"></span><span class="food-emoji" aria-hidden="true">${icon}</span><div class="food-name">${label}</div><span class="food-tooltip">${label}<br>Best Before: ${asDate(item.bestBefore)}</span></button>`;
 }
 function zoneContents(items,location){
- const sorted=items.filter(x=>x.location===location).sort((a,b)=>a.bestBefore.localeCompare(b.bestBefore));
- const fixedShelves=location==='Freezer'?1:4;
- const count=Math.max(fixedShelves,Math.ceil(sorted.length/3));
+ const all=items.filter(x=>x.location===location);
+ const count=Math.max(shelfCount(location),1+Math.max(-1,...all.map(x=>x.shelf||0)));
  return Array.from({length:count},(_,i)=>{
-   const here=sorted.slice(i*3,i*3+3);
-   return `<div class="shelf-row shelf-level-${i+1}">${here.map(tileView).join('')}${!here.length&&i===0?`<span class="shelf-placeholder">${location==='Freezer'?'Space for frozen foods':'Your foods live here'}</span>`:''}</div>`;
+  const here=all.filter(x=>(x.shelf||0)===i).sort((a,b)=>(a.order||0)-(b.order||0));
+  return `<div class="shelf-row shelf-level-${i+1}" data-drop-zone="${location}" data-drop-shelf="${i}" aria-label="${location} shelf ${i+1}">${here.map(tileView).join('')}${!here.length?`<span class="shelf-placeholder">${location==='Freezer'?'Frozen shelf':'Shelf '+(i+1)+' · drag food here'}</span>`:''}</div>`;
  }).join('');
 }
 function fridgeView(){
+ ensureShelfPositions();
  const soon=inventory.filter(x=>daysBetween(x.bestBefore)<=3).length;
- return layout(`<div class="fridge-summary"><span>${inventory.length} food${inventory.length===1?'':'s'} saved</span><span>${soon?`${soon} use soon`:'All caught up'}</span></div>
- <div class="fridge-showcase"><div class="cabinet-top"></div><div class="fridge-cabinet">
+ return layout(`<div class="fridge-summary"><span>${inventory.length} food${inventory.length===1?'':'s'} saved</span><span>${soon?`${soon} to check soon`:'No urgent items'}</span></div>
+ <div class="fridge-showcase"><div class="fridge-cabinet">
  <section class="storage-zone freezer" data-drop-zone="Freezer" aria-label="Freezer compartment"><div class="zone-label"><div class="zone-title">❄ FREEZER</div><span class="zone-sub">Frozen section</span></div>${zoneContents(inventory,'Freezer')}</section>
  <div class="compartment-divider" aria-hidden="true"></div>
  <section class="storage-zone refrigerator" data-drop-zone="Refrigerator" aria-label="Refrigerator compartment"><div class="zone-label"><div class="zone-title">FRIDGE</div><span class="zone-sub">Chilled shelves</span></div>${zoneContents(inventory,'Refrigerator')}</section>
  </div><div class="cabinet-feet" aria-hidden="true"><span></span><span></span></div></div>
- <p class="hint-under">Tap a food for details · Drag items between freezer and fridge shelves, or use Move.</p>`, 'fridge');
+ <p class="hint-under">Hold and drag food to any shelf · Tap to view details · Move between fridge/freezer with date confirmation.</p>`, 'fridge');
 }
-
+function priorityLabel(item){const n=daysBetween(item.bestBefore);return n<0?'Past earliest guidance date':n===0?'Due today':n===1?'Tomorrow':`${n} days remaining`}
+function priorityCard(item){return `<button class="priority-card" data-action="detail" data-food-id="${escapeHtml(item.uid)}"><span class="priority-emoji">${catIcons[item.category]||'🍽️'}</span><span class="priority-description"><b>${escapeHtml(item.name)}${item.variant?` — ${escapeHtml(item.variant)}`:''}</b><small>${item.location==='Freezer'?'Freezer':'Fridge'} · Earliest recommended date ${asDate(item.bestBefore)}</small></span><span class="priority-days ${statusClass(item)}">${escapeHtml(priorityLabel(item))}</span></button>`}
+function priorityView(){
+ const sorted=inventory.slice().sort((a,b)=>a.bestBefore.localeCompare(b.bestBefore));
+ const groups=[
+  {title:'Past earliest guidance date',items:sorted.filter(x=>daysBetween(x.bestBefore)<0)},
+  {title:'Today or within 3 days',items:sorted.filter(x=>daysBetween(x.bestBefore)>=0&&daysBetween(x.bestBefore)<=3)},
+  {title:'Within 4–7 days',items:sorted.filter(x=>daysBetween(x.bestBefore)>=4&&daysBetween(x.bestBefore)<=7)},
+  {title:'Later',items:sorted.filter(x=>daysBetween(x.bestBefore)>7)}
+ ];
+ const body=sorted.length?groups.filter(g=>g.items.length).map(g=>`<section class="priority-group"><h2>${g.title} <span>${g.items.length}</span></h2><div class="priority-cards">${g.items.map(priorityCard).join('')}</div></section>`).join(''):`<div class="empty-focus"><span>🗓️</span><b>No food to prioritize yet</b><p>Add a food using + to see recommended storage dates here.</p><button class="primary" data-action="browse">Browse food categories</button></div>`;
+ return layout(`<div class="focus-intro"><p>Food sorted by the <b>earliest USDA FoodKeeper recommended storage date</b>, so you know what to check first.</p><div class="focus-warning">These dates help you organize food. They do not confirm spoilage, freshness, or safety.</div></div>${body}<div class="padbelow"></div>`);
+}
+function trashView(){
+ const body=trash.length?`<div class="trash-list">${trash.slice().reverse().map(item=>`<div class="trash-row"><span class="trash-emoji">${catIcons[item.category]||'🍽️'}</span><div class="trash-description"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.disposalReason||'Removed')} · ${asDate((item.removedAt||'').slice(0,10))}</small></div><button class="trash-restore" data-action="restore" data-food-id="${escapeHtml(item.uid)}">Restore</button></div>`).join('')}</div><button class="secondary wide" data-action="empty-trash" style="margin:18px 0">Empty trash permanently</button>`:`<div class="empty-focus"><span>🗑️</span><b>Trash is empty</b><p>Items you remove from the fridge will appear here, where you can restore them.</p></div>`;
+ return layout(`<div class="focus-intro"><p>Remove food that was used, spoiled, or is no longer needed. Restore an item if you remove it by accident.</p></div>${body}<div class="padbelow"></div>`);
+}
+function disposeFood(uid){
+ const item=inventory.find(x=>x.uid===uid);if(!item)return;
+ showDialog('Move food to trash',`<p class="modal-copy">Remove <b>${escapeHtml(item.name)}</b> from the fridge?</p><label class="form-label" for="disposalReason">Reason</label><select id="disposalReason" class="form-control"><option value="Used / consumed">Used / consumed</option><option value="Spoiled">Spoiled</option><option value="No longer needed">No longer needed</option><option value="Other">Other</option></select><p class="fineprint">This item can be restored later from Trash.</p>`,[{label:'Cancel',secondary:true},{label:'Move to trash',do:()=>{}}]);
+ const root=$('#modal-root');root.querySelector('[data-modal-index="1"]').onclick=()=>{const reason=root.querySelector('#disposalReason').value;inventory=inventory.filter(x=>x.uid!==uid);trash.push({...item,removedAt:new Date().toISOString(),disposalReason:reason});persist();closeModal();render();toast(`${item.name} moved to Trash.`)};
+}
+function restoreFood(uid){const item=trash.find(x=>x.uid===uid);if(!item)return;trash=trash.filter(x=>x.uid!==uid);const restored={...item};delete restored.removedAt;delete restored.disposalReason;if(!Number.isInteger(restored.shelf))restored.shelf=defaultShelfFor(restored.location);inventory.push(restored);persist();render();toast(`${item.name} restored.`)}
+function emptyTrash(){if(!trash.length)return;showDialog('Empty trash permanently?',`<p class="modal-copy">Permanently delete ${trash.length} item${trash.length===1?'':'s'}? This cannot be undone.</p>`,[{label:'Cancel',secondary:true},{label:'Delete permanently',do:()=>{trash=[];persist();render()}}])}
+function repositionFood(uid,location,shelf,beforeId=null){
+ const item=inventory.find(x=>x.uid===uid);if(!item||item.location!==location)return;
+ const index=Math.max(0,Number(shelf)||0);item.shelf=index;
+ const here=inventory.filter(x=>x.location===location&&x.shelf===index&&x.uid!==uid).sort((a,b)=>(a.order||0)-(b.order||0));
+ const targetIndex=here.findIndex(x=>x.uid===beforeId);
+ if(targetIndex>=0)here.splice(targetIndex,0,item);else here.push(item);
+ here.forEach((x,i)=>x.order=i);persist();render();toast(`Moved to ${location==='Freezer'?'freezer':'fridge'} shelf ${index+1}.`);
+}
 function aiStatus(){return `<span class="ai-status ready">✦ MiniLM required · active</span>`}
 function aiControl(){return `<div class="ai-runtime-status" aria-live="polite">${aiStatus()}</div>`}
 function bootView(){
@@ -147,8 +188,13 @@ function bootView(){
  <p class="ai-gate-help">First launch requires internet and enough free storage for the model. Downloaded model files are cached when supported. If the download fails, the app will not switch to ordinary text search.</p>
  </div></div>`;
 }
-function categoriesView(){const cats=categories.filter(c=>norm(c).includes(norm(catQuery)));const stats=Object.fromEntries(categories.map(c=>[c,namesForCategory(c).length]));const popularity=categories.slice().sort((a,b)=>stats[b]-stats[a]).slice(0,6);const rec=recents.filter(x=>categories.includes(x)).slice(0,5);const catCard=c=>`<button class="cat-card" data-action="category" data-category="${escapeHtml(c)}"><span class="cat-emoji">${catIcons[c]||'🍽️'}</span><span class="cat-name">${escapeHtml(c)}</span><span class="cat-count">${stats[c]} foods</span></button>`;
-return layout(`<div class="page-head"><p>Choose a category first. Food suggestions stay inside that category.</p></div><label class="screen-reader-only" for="categorySearch">Search categories</label><div class="searchfield"><span class="magnify">⌕</span><input id="categorySearch" placeholder="Search 14 food categories" value="${escapeHtml(catQuery)}" autocomplete="off"></div>${aiControl()}${rec.length?`<div class="section-title">Recent categories</div><div class="recent-row">${rec.map(c=>`<button class="recent-chip" data-action="category" data-category="${escapeHtml(c)}"><span>${catIcons[c]}</span>${escapeHtml(c)}</button>`).join('')}</div>`:''}<div class="section-title">${catQuery?'Matching categories':'Food categories'}</div><div class="cat-grid" id="category-grid">${cats.map(catCard).join('')}</div>${!catQuery?`<div class="section-title">Popular categories</div><div class="recent-row">${popularity.map(c=>`<button class="recent-chip" data-action="category" data-category="${escapeHtml(c)}"><span>${catIcons[c]}</span>${escapeHtml(c)}</button>`).join('')}</div>`:''}<div class="padbelow"></div>`,'categories')}
+function categoriesView(){
+ const stats=Object.fromEntries(categories.map(c=>[c,namesForCategory(c).length]));
+ const popularity=categories.slice().sort((a,b)=>stats[b]-stats[a]).slice(0,6);
+ const rec=recents.filter(x=>categories.includes(x)).slice(0,5);
+ const catCard=c=>`<button class="cat-card" data-action="category" data-category="${escapeHtml(c)}"><span class="cat-emoji">${catIcons[c]||'🍽️'}</span><span class="cat-name">${escapeHtml(c)}</span><span class="cat-count">${stats[c]} foods</span></button>`;
+ return layout(`<div class="page-head"><p>Choose from all 14 categories. MiniLM searches for food names only inside the selected category.</p></div>${aiControl()}${rec.length?`<div class="section-title">Recent categories</div><div class="recent-row">${rec.map(c=>`<button class="recent-chip" data-action="category" data-category="${escapeHtml(c)}"><span>${catIcons[c]}</span>${escapeHtml(c)}</button>`).join('')}</div>`:''}<div class="section-title">Food categories</div><div class="cat-grid" id="category-grid">${categories.map(catCard).join('')}</div><div class="section-title">Popular categories</div><div class="recent-row">${popularity.map(c=>`<button class="recent-chip" data-action="category" data-category="${escapeHtml(c)}"><span>${catIcons[c]}</span>${escapeHtml(c)}</button>`).join('')}</div><div class="padbelow"></div>`);
+}
 function selectedNameMark(){return entry.name?`<span class="selection-pill">✓ ${escapeHtml(entry.name)}</span>`:''}
 function selectedVariantMark(){return entry.variant!==null?`<span class="selection-pill">✓ ${entry.variant?escapeHtml(entry.variant):'No specific variant'}</span>`:''}
 function entryView(){
@@ -177,12 +223,12 @@ function entryView(){
 function previewHtml(r){if(!r)return `<div class="form-hint" style="text-align:center;margin:17px 5px">${!entry.name?'Confirm a food name to see its storage options.':!entry.location||!entry.context?'Choose its storage location and context.':entry.variantQuery.trim()?'Confirm a suggested variant or clear the field above.':'Confirm the specific FoodKeeper variant above to show its storage recommendation.'}</div>`;if(!validDateString(entry.startDate))return `<div class="no-match">Select a valid starting date.</div>`;let min=plusDays(entry.startDate,r.minDays),max=plusDays(entry.startDate,r.maxDays);return `<div class="preview-card"><div class="date-label">Best Before (earliest guidance date)</div><div class="date-big">${asDate(min)}</div><div style="margin-top:9px;font-size:12px">FoodKeeper range: <b>${r.minDays}–${r.maxDays} days</b><br>Calculated endpoints: ${asDate(min)} – ${asDate(max)}</div><div class="fineprint" style="margin-top:9px">Not a guaranteed expiration or food-safety date. Follow packaging instructions and discard spoiled foods.</div></div>`}
 function render(){
  if(ai.status!=='ready'){$('#app').innerHTML=bootView();return;}
- const html=page==='splash'?splashView():page==='fridge'?fridgeView():page==='categories'?categoriesView():entryView();
+ const html=page==='splash'?splashView():page==='fridge'?fridgeView():page==='categories'?categoriesView():page==='priority'?priorityView():page==='trash'?trashView():entryView();
  $('#app').innerHTML=html;
  if(page==='entry'){refreshSearchDisplay('name');refreshSearchDisplay('variant')}
 }
 function enterPage(p){if(ai.status!=='ready')return;page=p;window.scrollTo(0,0);render()}
-function chooseCategory(c){if(!categories.includes(c))return;searchSequences.name++;searchSequences.variant++;activeCategory=c;entry=freshEntry();recents=[c,...recents.filter(x=>x!==c)].slice(0,6);persist();enterPage('entry')}
+function chooseCategory(c){if(!categories.includes(c))return;searchSequences.name++;searchSequences.variant++;activeCategory=c;entry=freshEntry();newHelperSuggestions();recents=[c,...recents.filter(x=>x!==c)].slice(0,6);persist();enterPage('entry')}
 function searchCandidates(kind){if(kind==='name')return namesForCategory(activeCategory);if(!entry.name)return [];return variantsForName().filter(v=>v.length>0)}
 function searchThreshold(kind){return kind==='name'?.35:.33}
 function formatSuggestions(results,kind){
@@ -251,13 +297,44 @@ function confirmMatch(kind,value){
 }
 
 function validateEntry(){const r=selectedRecord();if(!r)return {error:'Confirm a food and choose its valid storage conditions. If multiple variants remain, select the correct variant.'};if(!validDateString(entry.startDate)||entry.startDate>todayIso())return {error:'Use a valid start date that is not in the future.'};return {record:r}}
-function addFood(){const v=validateEntry();if(v.error){toast(v.error);return}const r=v.record;const min=plusDays(entry.startDate,r.minDays),max=plusDays(entry.startDate,r.maxDays);inventory.push({uid:'food-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),rid:r.rid,productId:r.productId,category:r.category,name:r.name,variant:r.variant,location:r.location,context:r.context,sourceDateBasis:r.dateBasis, startDate:entry.startDate,bestBefore:min,lastSuggestedDate:max,minDays:r.minDays,maxDays:r.maxDays,addedAt:new Date().toISOString()});persist();enterPage('fridge');const tile=document.querySelector(`[data-food-id=\"${inventory[inventory.length-1].uid}\"]`);if(tile)tile.classList.add('just-added');toast(`${r.name} added to ${r.location==='Freezer'?'freezer':'fridge'}.`)}
+function addFood(){const v=validateEntry();if(v.error){toast(v.error);return}const r=v.record;const min=plusDays(entry.startDate,r.minDays),max=plusDays(entry.startDate,r.maxDays);inventory.push({uid:'food-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),rid:r.rid,productId:r.productId,category:r.category,name:r.name,variant:r.variant,location:r.location,context:r.context,sourceDateBasis:r.dateBasis, startDate:entry.startDate,bestBefore:min,lastSuggestedDate:max,minDays:r.minDays,maxDays:r.maxDays,shelf:defaultShelfFor(r.location),order:Date.now(),addedAt:new Date().toISOString()});persist();enterPage('fridge');const tile=document.querySelector(`[data-food-id=\"${inventory[inventory.length-1].uid}\"]`);if(tile)tile.classList.add('just-added');toast(`${r.name} added to ${r.location==='Freezer'?'freezer':'fridge'}.`)}
 function showDialog(title,body,actions){const root=$('#modal-root');root.innerHTML=`<div class="modal-overlay" role="presentation"><section role="dialog" aria-modal="true" aria-label="${escapeHtml(title)}" class="modal-sheet"><div class="modal-handle"></div><div class="modal-title">${escapeHtml(title)}</div>${body}<div class="modal-actions">${actions.map((a,i)=>`<button data-modal-index="${i}" class="${a.secondary?'secondary':'primary'}">${escapeHtml(a.label)}</button>`).join('')}</div></section></div>`;root.querySelectorAll('[data-modal-index]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.modalIndex);const fn=actions[i].do;root.innerHTML='';fn?.();});root.querySelector('.modal-overlay').addEventListener('click',e=>{if(e.target.classList.contains('modal-overlay'))root.innerHTML=''});}
 function closeModal(){$('#modal-root').innerHTML=''}
 function toast(text){const div=document.createElement('div');div.textContent=text;Object.assign(div.style,{position:'fixed',zIndex:'120',left:'50%',bottom:'95px',transform:'translateX(-50%)',borderRadius:'13px',padding:'12px 16px',background:'#243e35',color:'white',fontSize:'12px',fontWeight:'750',maxWidth:'90vw',boxShadow:'0 10px 30px #173b3044',textAlign:'center'});document.body.append(div);setTimeout(()=>div.remove(),3300)}
-function showDetails(uid){const item=inventory.find(x=>x.uid===uid);if(!item)return;const status=statusClass(item);const days=daysBetween(item.bestBefore);const heading=escapeHtml(item.name+(item.variant?` — ${item.variant}`:''));let body=`<div class="badge-row"><span class="tag">${catIcons[item.category]||'🍽️'} ${escapeHtml(item.category)}</span><span class="tag">${status==='past'?'Past earliest guidance date':status==='soon'?'Use soon':'Tracked'}</span></div><p class="modal-copy" style="margin-bottom:13px">Best Before (estimated): <b>${asDate(item.bestBefore)}</b><br>${days<0?'Earliest guidance date has passed.':days===0?'Earliest guidance date is today.':`${days} day${days===1?'':'s'} until earliest guidance date.`}</p><div class="data-grid"><div><span>Storage</span><b>${escapeHtml(item.location)}</b></div><div><span>Condition</span><b>${escapeHtml(item.context)}</b></div><div><span>Starting date</span><b>${asDate(item.startDate)}</b></div><div><span>FoodKeeper duration</span><b>${item.minDays}–${item.maxDays} days</b></div></div><p class="fineprint" style="margin:14px 0 3px">Later guidance date: ${asDate(item.lastSuggestedDate)}. These are reference storage dates, not physical freshness tests or guaranteed expiration.</p><div class="modal-actions" style="margin-bottom:3px"><button class="secondary" id="move-action">↔ Move</button><button class="secondary" id="remove-action" style="color:var(--danger)">Remove</button></div>`;showDialog(heading,body,[{label:'Close',do:()=>{}}]);$('#move-action').onclick=()=>{closeModal();moveFood(uid)};$('#remove-action').onclick=()=>{closeModal();showDialog('Remove this item?',`<p class="modal-copy">Remove “${heading}” from your saved inventory?</p>`,[{label:'Cancel',secondary:true},{label:'Remove',do:()=>{inventory=inventory.filter(x=>x.uid!==uid);persist();render();}}]);};}
-function moveFood(uid,target){const item=inventory.find(x=>x.uid===uid);if(!item)return;const desired=target||(item.location==='Freezer'?'Refrigerator':'Freezer');if(desired===item.location)return;const rows=catalog.filter(r=>r.productId===item.productId&&r.category===item.category&&r.name===item.name&&r.variant===item.variant&&r.location===desired);if(!rows.length){showDialog('No storage record',`<p class="modal-copy">FoodKeeper has no ${escapeHtml(desired)} record for <b>${escapeHtml(item.name)}</b> with this variant. The item was not moved.</p>`,[{label:'OK'}]);return}const choices=unique(rows.map(r=>r.context));const current=choices.includes(item.context)?item.context:choices[0];showDialog('Move to '+desired,`<p class="modal-copy">Storage recommendations may change when food moves. Choose a valid context and the date this new storage period starts.</p><label class="form-label" for="moveContext">Storage context</label><select id="moveContext" class="form-control">${choices.map(c=>option(c,c==='General / start unspecified'?'Leave unspecified':c,c===current)).join('')}</select><label class="form-label" for="moveDate" style="margin-top:12px">New relevant start date</label><input id="moveDate" type="date" class="form-control" value="${todayIso()}" max="${todayIso()}"><div class="form-hint">Do not assume the original purchase or opening date resets when moving food. Confirm the correct event date.</div>`,[{label:'Cancel',secondary:true},{label:'Move item',do:()=>{const ctx=$('#moveContext');const dt=$('#moveDate');/* Controls are captured before modal closes by the custom handler below. */}}]);const root=$('#modal-root');const accept=root.querySelector('[data-modal-index="1"]');accept.onclick=()=>{const ctx=root.querySelector('#moveContext').value;const dt=root.querySelector('#moveDate').value;const r=rows.find(x=>x.context===ctx);if(!r||!validDateString(dt)||dt>todayIso()){toast('Choose a valid context and start date.');return}Object.assign(item,{rid:r.rid,location:desired,context:r.context,sourceDateBasis:r.dateBasis,startDate:dt,minDays:r.minDays,maxDays:r.maxDays,bestBefore:plusDays(dt,r.minDays),lastSuggestedDate:plusDays(dt,r.maxDays)});persist();closeModal();render();toast(`Moved to ${desired}. Dates recalculated.`)};}
-function about(){showDialog('About Kulkas Virtual',`<p class="modal-copy">Category-restricted food matching uses the required, pretrained English MiniLM (all-MiniLM-L6-v2), run locally once its model and runtime have loaded. If AI initialization fails, food search remains locked.</p><p class="modal-copy">USDA FoodKeeper provides the recorded refrigerator/freezer storage ranges; MiniLM never predicts shelf life. The user confirms an exact catalog record before saving it.</p><p class="modal-copy"><b>Model:</b> ${AI_MODEL_ID}. The first launch downloads model and runtime components, which are cached when the device supports it.</p><p class="modal-copy"><b>Storage dates:</b> The displayed earliest guidance endpoint is not a printed expiration date or a food-safety guarantee.</p><p class="fineprint">851 FoodKeeper records · Inventory saved locally · No grocery list</p>`,[{label:'Close'}])}
+function showDetails(uid){
+ const item=inventory.find(x=>x.uid===uid);if(!item)return;
+ const status=statusClass(item);const days=daysBetween(item.bestBefore);
+ const heading=escapeHtml(item.name+(item.variant?` — ${item.variant}`:''));
+ let body=`<div class="badge-row"><span class="tag">${catIcons[item.category]||'🍽️'} ${escapeHtml(item.category)}</span><span class="tag">${status==='past'?'Past earliest guidance date':status==='soon'?'Check soon':'Tracked'}</span></div><p class="modal-copy" style="margin-bottom:13px">Best Before (estimated): <b>${asDate(item.bestBefore)}</b><br>${days<0?'Earliest guidance date has passed.':days===0?'Earliest guidance date is today.':`${days} day${days===1?'':'s'} until earliest guidance date.`}</p><div class="data-grid"><div><span>Storage</span><b>${escapeHtml(item.location)}</b></div><div><span>Shelf</span><b>${Number(item.shelf||0)+1}</b></div><div><span>Condition</span><b>${escapeHtml(item.context)}</b></div><div><span>Starting date</span><b>${asDate(item.startDate)}</b></div><div><span>FoodKeeper duration</span><b>${item.minDays}–${item.maxDays} days</b></div></div><p class="fineprint" style="margin:14px 0 3px">Later guidance date: ${asDate(item.lastSuggestedDate)}. These are reference storage dates, not physical freshness tests or guaranteed expiration.</p><div class="modal-actions" style="margin-bottom:3px"><button class="secondary" id="move-action">↔ Move shelf</button><button class="secondary" id="remove-action" style="color:var(--danger)">🗑 Trash</button></div>`;
+ showDialog(heading,body,[{label:'Close'}]);
+ $('#move-action').onclick=()=>{closeModal();moveFood(uid)};
+ $('#remove-action').onclick=()=>{closeModal();disposeFood(uid)};
+}
+function moveFood(uid,target=null,targetShelf=0){
+ const item=inventory.find(x=>x.uid===uid);if(!item)return;
+ if(!target){
+   showDialog('Choose a shelf',`<p class="modal-copy">You can rearrange food freely within the fridge. Moving to the other compartment may require a new storage context and starting date.</p><label class="form-label" for="placementLocation">Compartment</label><select class="form-control" id="placementLocation"><option value="Refrigerator" ${item.location==='Refrigerator'?'selected':''}>Fridge</option><option value="Freezer" ${item.location==='Freezer'?'selected':''}>Freezer</option></select><label class="form-label" for="placementShelf" style="margin-top:12px">Shelf</label><select class="form-control" id="placementShelf"></select>`,[{label:'Cancel',secondary:true},{label:'Move item',do:()=>{}}]);
+   const root=$('#modal-root');const locationInput=root.querySelector('#placementLocation'),shelfInput=root.querySelector('#placementShelf');
+   const refreshShelf=()=>{shelfInput.innerHTML=Array.from({length:shelfCount(locationInput.value)},(_,i)=>option(String(i),`Shelf ${i+1}`,locationInput.value===item.location&&i===item.shelf)).join('')};
+   locationInput.onchange=refreshShelf;refreshShelf();
+   root.querySelector('[data-modal-index="1"]').onclick=()=>{const loc=locationInput.value,shelf=Number(shelfInput.value);closeModal();moveFood(uid,loc,shelf)};
+   return;
+ }
+ targetShelf=Math.max(0,Number(targetShelf)||0);
+ if(target===item.location){repositionFood(uid,target,targetShelf);return;}
+ const rows=catalog.filter(r=>r.productId===item.productId&&r.category===item.category&&r.name===item.name&&r.variant===item.variant&&r.location===target);
+ if(!rows.length){showDialog('No storage record',`<p class="modal-copy">FoodKeeper has no ${escapeHtml(target)} record for <b>${escapeHtml(item.name)}</b> with this variant. The item was not moved.</p>`,[{label:'OK'}]);return;}
+ const choices=unique(rows.map(r=>r.context));const current=choices.includes(item.context)?item.context:choices[0];
+ showDialog('Move to '+target,`<p class="modal-copy">Storage recommendations may change when food moves. Confirm the correct context and the date this storage period started.</p><label class="form-label" for="moveContext">Storage context</label><select id="moveContext" class="form-control">${choices.map(c=>option(c,c==='General / start unspecified'?'Leave unspecified':c,c===current)).join('')}</select><label class="form-label" for="moveDate" style="margin-top:12px">Relevant starting date</label><input id="moveDate" type="date" class="form-control" value="${escapeHtml(item.startDate)}" max="${todayIso()}"><div class="form-hint">Moving compartments does not automatically reset the purchase, opening, or thawing date.</div>`,[{label:'Cancel',secondary:true},{label:'Move item',do:()=>{}}]);
+ const root=$('#modal-root');root.querySelector('[data-modal-index="1"]').onclick=()=>{
+  const ctx=root.querySelector('#moveContext').value,dt=root.querySelector('#moveDate').value;
+  const r=rows.find(x=>x.context===ctx);
+  if(!r||!validDateString(dt)||dt>todayIso()){toast('Choose a valid context and start date.');return}
+  Object.assign(item,{rid:r.rid,location:target,context:r.context,sourceDateBasis:r.dateBasis,startDate:dt,minDays:r.minDays,maxDays:r.maxDays,bestBefore:plusDays(dt,r.minDays),lastSuggestedDate:plusDays(dt,r.maxDays),shelf:targetShelf,order:Date.now()});
+  persist();closeModal();render();toast(`Moved to ${target==='Freezer'?'freezer':'fridge'} shelf ${targetShelf+1}. Dates recalculated.`);
+ };
+}
+function about(){showDialog('About Kulkas Virtual',`<p class="modal-copy">Category-restricted food matching uses the required, pretrained English MiniLM (all-MiniLM-L6-v2), run locally once its model and runtime have loaded. If AI initialization fails, food search remains locked.</p><p class="modal-copy">USDA FoodKeeper provides the recorded refrigerator/freezer storage ranges; MiniLM never predicts shelf life. The user confirms an exact catalog record before saving it.</p><p class="modal-copy"><b>Model:</b> ${AI_MODEL_ID}. The first launch downloads model and runtime components, which are cached when the device supports it.</p><p class="modal-copy"><b>Storage dates:</b> The displayed earliest guidance endpoint is not a printed expiration date or a food-safety guarantee.</p><p class="fineprint">851 FoodKeeper records · Inventory and Trash saved locally · Arrange food on shelves freely · No grocery list</p>`,[{label:'Close'}])}
 let aiInitPromise=null;
 let lastProgressUpdate=0;
 function updateAiStage(stage,progress=null){
@@ -315,16 +392,29 @@ async function initializeRequiredAI(){
 }
 async function embedTexts(texts){if(ai.status!=='ready'||!ai.extractor)throw new Error('MiniLM is required for search.');const out=await ai.extractor(texts,{pooling:'mean',normalize:true});let values=out.tolist();return values.map(v=>Array.isArray(v[0])?v[0]:v)}
 async function semanticRank(q,candidates,key){if(!candidates.length)return [];let vectors=ai.embeddingCache.get(key);if(!vectors||vectors.labels.join('\x01')!==candidates.join('\x01')){vectors={labels:candidates.slice(),emb:await embedTexts(candidates)};ai.embeddingCache.set(key,vectors);}const qVec=(await embedTexts([q]))[0];return candidates.map((label,i)=>{const a=vectors.emb[i];let sim=0;for(let j=0;j<Math.min(a.length,qVec.length);j++)sim+=a[j]*qVec[j];return {label,score:Math.max(0,sim),method:'ai'}}).sort((a,b)=>b.score-a.score);}
-function handleAction(el){const act=el.dataset.action;if(!act)return;if(act==='home')return enterPage('fridge');if(act==='browse')return enterPage('categories');if(act==='category')return chooseCategory(el.dataset.category);if(act==='about')return about();if(act==='add-food')return addFood();if(act==='detail'){if(Date.now()<suppressClickUntil)return;return showDetails(el.dataset.foodId)}if(act==='choose-name'||act==='choose-variant')return confirmMatch(act==='choose-name'?'name':'variant',el.dataset.value||'');if(act==='food-helper')return confirmMatch('name',el.dataset.value||'');if(act==='variant-helper')return confirmMatch('variant',el.dataset.value||'');if(act==='clear-variant'){entry.variant=null;entry.variantQuery='';searchSequences.variant++;const v=$('#variantQuery');if(v)v.value='';const chosen=$('#chosenVariant');if(chosen)chosen.innerHTML='';formatSuggestions([],'variant');syncStorageFields();return;}if(act==='retry-ai')return initializeRequiredAI()}
+function handleAction(el){
+ const act=el.dataset.action;if(!act)return;
+ if(act==='home')return enterPage('fridge');
+ if(act==='browse')return enterPage('categories');
+ if(act==='priority')return enterPage('priority');
+ if(act==='trash')return enterPage('trash');
+ if(act==='category')return chooseCategory(el.dataset.category);
+ if(act==='shuffle-helpers'){newHelperSuggestions();const current=document.querySelector('.helper-caption')?.parentElement;if(current){const old=document.querySelector('[data-action="shuffle-helpers"]');if(old){const wrapper=old.closest('.food-helper-wrap');if(wrapper)wrapper.innerHTML=foodHelperHtml();else{const chips=old.previousElementSibling;if(chips)chips.innerHTML=helperSuggestions.map(n=>`<button type="button" class="helper-chip" data-action="food-helper" data-value="${escapeHtml(n)}">${escapeHtml(n)}</button>`).join('')}}}return}
+ if(act==='restore')return restoreFood(el.dataset.foodId);
+ if(act==='empty-trash')return emptyTrash();
+ if(act==='dispose')return disposeFood(el.dataset.foodId);
+ if(act==='about')return about();
+ if(act==='add-food')return addFood();
+ if(act==='detail'){if(Date.now()<suppressClickUntil)return;return showDetails(el.dataset.foodId)}
+ if(act==='choose-name'||act==='choose-variant')return confirmMatch(act==='choose-name'?'name':'variant',el.dataset.value||'');
+ if(act==='food-helper')return confirmMatch('name',el.dataset.value||'');
+ if(act==='variant-helper')return confirmMatch('variant',el.dataset.value||'');
+ if(act==='clear-variant'){entry.variant=null;entry.variantQuery='';searchSequences.variant++;const v=$('#variantQuery');if(v)v.value='';const chosen=$('#chosenVariant');if(chosen)chosen.innerHTML='';formatSuggestions([],'variant');syncStorageFields();return;}
+ if(act==='retry-ai')return initializeRequiredAI();
+}
 document.addEventListener('click',e=>{const action=e.target.closest('[data-action]');if(action)handleAction(action)});
 document.addEventListener('input',e=>{
- if(e.target.id==='categorySearch'){
-   catQuery=e.target.value;
-   const cats=categories.filter(c=>norm(c).includes(norm(catQuery)));
-   const stats=Object.fromEntries(categories.map(c=>[c,namesForCategory(c).length]));
-   $('#category-grid').innerHTML=cats.map(c=>`<button class="cat-card" data-action="category" data-category="${escapeHtml(c)}"><span class="cat-emoji">${catIcons[c]}</span><span class="cat-name">${escapeHtml(c)}</span><span class="cat-count">${stats[c]} foods</span></button>`).join('')||'<div class="no-match" style="grid-column:1/4">No categories found.</div>';
-   return;
- }
+
  if(e.target.id==='foodQuery'){
    entry.foodQuery=e.target.value;
    if(entry.name&&norm(entry.name)!==norm(entry.foodQuery)){
@@ -364,17 +454,22 @@ document.addEventListener('change',e=>{
  }
 });
 
-/* Desktop drag and drop, with a touch gesture for supported browsers. Move always requires date confirmation. */
+/* Shelf-specific drag/drop. Same-compartment moves do not alter stored guidance dates.
+   Cross-compartment moves require confirming a new applicable FoodKeeper record. */
 let draggedId=null;
+function clearDropTargets(){document.querySelectorAll('.drop-target').forEach(z=>z.classList.remove('drop-target'))}
+function dropTargetForPoint(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;const trashTarget=el.closest('[data-drop-trash]');if(trashTarget)return {trash:true};const shelfEl=el.closest('[data-drop-shelf]');if(shelfEl)return {location:shelfEl.dataset.dropZone,shelf:Number(shelfEl.dataset.dropShelf),beforeId:el.closest('[data-food-id]')?.dataset.foodId||null};const zone=el.closest('[data-drop-zone]');if(zone)return {location:zone.dataset.dropZone,shelf:0,beforeId:null};return null}
+function finishDrop(uid,t){if(!t)return;if(t.trash){disposeFood(uid);return;}const item=inventory.find(x=>x.uid===uid);if(!item)return;if(item.location===t.location)repositionFood(uid,t.location,t.shelf,t.beforeId);else moveFood(uid,t.location,t.shelf)}
 document.addEventListener('dragstart',e=>{const el=e.target.closest('[data-food-id]');if(!el)return;draggedId=el.dataset.foodId;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',draggedId)});
-document.addEventListener('dragover',e=>{const zone=e.target.closest('[data-drop-zone]');if(zone){e.preventDefault();zone.classList.add('drop-target')}});
-document.addEventListener('dragleave',e=>{const zone=e.target.closest('[data-drop-zone]');if(zone&&!zone.contains(e.relatedTarget))zone.classList.remove('drop-target')});
-document.addEventListener('drop',e=>{const zone=e.target.closest('[data-drop-zone]');document.querySelectorAll('.drop-target').forEach(z=>z.classList.remove('drop-target'));if(zone&&draggedId){e.preventDefault();moveFood(draggedId,zone.dataset.dropZone)}draggedId=null});
-document.addEventListener('dragend',()=>document.querySelectorAll('.drop-target').forEach(z=>z.classList.remove('drop-target')));
+document.addEventListener('dragover',e=>{const target=e.target.closest('[data-drop-shelf], [data-drop-trash], [data-drop-zone]');if(target){e.preventDefault();clearDropTargets();target.classList.add('drop-target')}});
+document.addEventListener('dragleave',e=>{const target=e.target.closest('[data-drop-shelf], [data-drop-trash], [data-drop-zone]');if(target&&!target.contains(e.relatedTarget))target.classList.remove('drop-target')});
+document.addEventListener('drop',e=>{e.preventDefault();const uid=draggedId||e.dataTransfer?.getData('text/plain');const t=dropTargetForPoint(e.clientX,e.clientY);clearDropTargets();draggedId=null;if(uid&&t)finishDrop(uid,t)});
+document.addEventListener('dragend',()=>{clearDropTargets();draggedId=null});
 let touchDrag=null;
-document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const tile=e.target.closest('[data-food-id]');if(!tile)return;touchDrag={id:tile.dataset.foodId,x:e.clientX,y:e.clientY,dragging:false,tile};});
-document.addEventListener('pointermove',e=>{if(!touchDrag||e.pointerType!=='touch')return;const t=touchDrag;if(!t.dragging&&Math.hypot(e.clientX-t.x,e.clientY-t.y)>26){t.dragging=true;t.tile.classList.add('dragging')}if(t.dragging){document.querySelectorAll('.drop-target').forEach(z=>z.classList.remove('drop-target'));const zone=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop-zone]');if(zone)zone.classList.add('drop-target')}});
-document.addEventListener('pointerup',e=>{if(!touchDrag)return;const t=touchDrag;touchDrag=null;t.tile.classList.remove('dragging');document.querySelectorAll('.drop-target').forEach(z=>z.classList.remove('drop-target'));if(t.dragging){suppressClickUntil=Date.now()+500;const zone=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop-zone]');if(zone)moveFood(t.id,zone.dataset.dropZone)}});
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const tile=e.target.closest('[data-food-id]');if(!tile||page!=='fridge')return;touchDrag={id:tile.dataset.foodId,x:e.clientX,y:e.clientY,dragging:false,tile};});
+document.addEventListener('pointermove',e=>{if(!touchDrag||e.pointerType!=='touch')return;const t=touchDrag;const dx=e.clientX-t.x,dy=e.clientY-t.y;if(!t.dragging&&Math.hypot(dx,dy)>15){t.dragging=true;t.tile.classList.add('dragging')}if(t.dragging){e.preventDefault();t.tile.style.transform=`translate(${dx}px,${dy}px) scale(1.06)`;if(e.clientY>window.innerHeight-110)window.scrollBy(0,15);else if(e.clientY<95)window.scrollBy(0,-15);clearDropTargets();const target=dropTargetForPoint(e.clientX,e.clientY);if(target){const el=target.trash?document.querySelector('[data-drop-trash]'):document.querySelector(`[data-drop-zone="${target.location}"][data-drop-shelf="${target.shelf}"]`);if(el)el.classList.add('drop-target')}}},{passive:false});
+document.addEventListener('pointerup',e=>{if(!touchDrag)return;const t=touchDrag;touchDrag=null;const target=t.dragging?dropTargetForPoint(e.clientX,e.clientY):null;t.tile.classList.remove('dragging');t.tile.style.transform='';clearDropTargets();if(t.dragging){suppressClickUntil=Date.now()+500;if(target)finishDrop(t.id,target)}});
+document.addEventListener('pointercancel',()=>{if(touchDrag){touchDrag.tile.classList.remove('dragging');touchDrag.tile.style.transform='';touchDrag=null}clearDropTargets()});
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 async function init(){
  try{
@@ -387,6 +482,7 @@ async function init(){
    if(!Array.isArray(inventory))inventory=[];
    inventory=inventory.filter(i=>i&&typeof i.name==='string'&&validDateString(i.bestBefore));
    page=kvStorage.getItem('kv-visited')==='yes'?'fridge':'splash';
+   ensureShelfPositions();
    // This caches first-party app files; Transformers.js separately caches model assets.
    if('serviceWorker' in navigator && location.protocol.startsWith('http')){
      try{
@@ -408,6 +504,6 @@ async function init(){
    console.error(err);ai.status='failed';ai.stage='Application setup failed';ai.reason=String(err?.message||err);render();
  }
 }
-const previousEnter=enterPage;enterPage=function(p){if(p==='fridge'||p==='categories')kvStorage.setItem('kv-visited','yes');previousEnter(p)};
+const previousEnter=enterPage;enterPage=function(p){if(p==='fridge'||p==='categories'||p==='priority'||p==='trash')kvStorage.setItem('kv-visited','yes');previousEnter(p)};
 init();
-window.kvAndroidBack=()=>{if($('#modal-root')?.innerHTML){closeModal();return true}if(page==='entry'){enterPage('categories');return true}if(page==='categories'){enterPage('fridge');return true}return false};
+window.kvAndroidBack=()=>{if($('#modal-root')?.innerHTML){closeModal();return true}if(page==='entry'){enterPage('categories');return true}if(['categories','priority','trash'].includes(page)){enterPage('fridge');return true}return false};

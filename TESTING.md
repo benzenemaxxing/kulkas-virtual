@@ -1,16 +1,20 @@
-# Testing checklist — Mandatory MiniLM
+# Testing Kulkas Virtual v0.4
 
-Source tests (`node tests/test_search_and_dates.cjs`, `node tests/test_render_smoke.cjs`, `node tests/test_required_ai.cjs`) must pass. `test_required_ai.cjs` uses a simulated model and does **not** verify real ONNX inference.
+## Local validations performed
 
-On an actual Android build/device, check:
-1. Fresh app install: startup blocked by MiniLM download until the quantized ONNX model, tokenizer and WASM backend are loaded and the embedding smoke test succeeds.
-2. No internet before first installation: app stays at error/retry; no fridge or text-matching fallback.
-3. Tap retry online: model loads, then app opens and search works.
-4. Force close and restart: cached assets load when available; if WebView cache was cleared, app requires download again.
-5. Search `chicken breast` inside Poultry: MiniLM generates suggestions and user must confirm; try `salmon` in Poultry and check category restriction.
-6. Variant matches only for selected food.
-7. Storage conditions limited to exact catalog rows; FoodKeeper durations and calculated dates correct.
-8. Test on older WebView versions and devices with limited storage. Model initialization can fail without a compatible backend.
-9. Prevent a previously cached v0.1 application from bypassing the new mandatory-AI gate (cache/version URLs and update checks).
+- JavaScript syntax and all Node.js tests pass.
+- Browser test using a **simulated AI runtime** passed: navigate + to 14 categories, refresh random suggestions, return with X, move a food by dialog and by desktop drag to another shelf without altering its storage date, open Priority, send to Trash and restore.
+- The actual MiniLM model download/inference was not performed in these tests, and this environment has no Android SDK to compile/verify an APK.
 
-Do not mark the app deployed or MiniLM verified until checked on actual hardware.
+## On-phone checks after GitHub APK build
+
+1. Ensure the required MiniLM model downloads, initializes and completes its inference test. Verify offline/failure blocks the app, not switches to text matching.
+2. Tap +: all 14 categories appear, no search bar, category cards still work.
+3. Open the same category several times: see different FoodKeeper food-name helper suggestions; variant suggestions stay within the selected food. Confirm an actual match via MiniLM.
+4. Add a food where FoodKeeper has an unambiguous refrigerator record. Confirm the date range uses the catalog's stored Min_Days and Max_Days.
+5. Hold and drag food to different refrigerator shelves. Verify new shelf position survives restart; guidance date remains unchanged.
+6. Try moving food to freezer: verify the app asks for matching storage context and relevant date, or blocks if no source record exists.
+7. Open Priority: confirm items are ordered by earliest guidance date and grouped correctly.
+8. Tap food → Trash, choose reason. Open Trash and restore. Try drag-to-trash with a touch gesture.
+9. Verify X buttons return to Fridge. Bottom + returns to Categories; there is no My Fridge/Categories nav tab.
+10. Check data preservation before installing another debug APK; different GitHub debug signatures may require uninstall and erase local data.

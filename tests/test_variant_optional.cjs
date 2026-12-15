@@ -11,7 +11,7 @@ assert(T.loc().includes('Refrigerator'),'Locations unlock when variant is blank'
 assert.strictEqual(T.typing('boneless'),null,'An unconfirmed typed variant must not silently apply a recommendation');
 T.typing('');
 assert(T.ctx().includes('From date of purchase'));
-assert(T.help().includes('Milk'),'Food name helper is grounded in category foods');
+assert(T.help().every(x=>rows.some(r=>r.category==='Dairy Products & Eggs'&&r.name===x)),'Random food suggestions must belong to the selected category');
 assert.strictEqual(T.choose('Dairy Products & Eggs','Milk',null,'Refrigerator','After opening'),null,'Generic milk cannot silently become lactose-free milk');
 assert(T.loc().includes('Refrigerator'),'Milk location is still selectable with blank variant');
 assert(T.choice().includes('lactose-free'),'Milk shows variant clarification');

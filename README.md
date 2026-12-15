@@ -1,45 +1,35 @@
-# Kulkas Virtual — MiniLM-required Android prototype (v0.3)
+# Kulkas Virtual v0.4 — MiniLM-required Android prototype
 
-The **English `all-MiniLM-L6-v2` model is required** for the app to open. The earlier optional-AI toggle and the automatic fuzzy-search fallback are removed. This project includes source and build instructions, **not a precompiled APK**.
+This repository contains the Android source and web assets, not a compiled APK. **MiniLM is required** at startup: the application downloads the `Xenova/all-MiniLM-L6-v2` model and its runtime components, runs a real 384-dimensional inference check and only then opens. There is no automatic fuzzy-search fallback. Model download/inference on Android must be tested on the target phone.
 
-## First-launch behavior
+## What changed in v0.4
 
-1. Load the 851 bundled USDA FoodKeeper refrigerator/freezer records.
-2. Display a blocking "Setting up MiniLM" screen. Fetch the pinned Transformers.js 3.8.1 runtime, the `Xenova/all-MiniLM-L6-v2` tokenizer/configuration, quantized ONNX weights and WASM execution components. On a compatible runtime, cache downloaded model resources in browser storage. The Service Worker additionally caches compatible downloaded resources for repeat visits.
-3. Run an **actual two-text inference** and verify the output contains a finite 384-element embedding.
-4. Only after that check succeeds, enable the fridge, category browser and food-name/variant search. MiniLM is used for all ranked food-name and variant suggestions.
+- Opening screen title: **Fridge**; the unwanted decorative arch above the freezer has been removed while retaining the surrounding gray frame.
+- Bottom controls: **Trash**, centered **+** (opens category selection), and **Priority**. No separate My Fridge or Categories navigation tabs. Each secondary screen has an X to return to Fridge.
+- All **14 FoodKeeper categories** are shown without a category search field. Food-name suggestion chips are randomized from names that actually occur in the selected category, with a refresh control. The selected food's real variants are shown as suggestions; the variant field is optional when the catalog supports unambiguous guidance.
+- Shelf positions are stored with food inventory. Drag a tile to another shelf in the same compartment without modifying its date. Dragging between fridge and freezer asks for a valid FoodKeeper storage context/start date, because recommendations may change. The **Move shelf** dialog is an alternative to dragging.
+- Priority tab lists food ordered by *earliest recommended FoodKeeper storage date*, grouped into past, within 3 days, 4–7 days, and later. These dates are **not measured spoilage or guaranteed expiration dates**.
+- Trash tab allows removal by reason (consumed, spoiled, unwanted, other), restoration, and emptying permanently. Users may also drag a tile onto the Trash icon in the dock. Inventory and Trash are stored locally.
+- No nutrition table, grocery list, or external AI API keys.
 
-If any step fails or the device has no connectivity on its first installation, the app **does not open in text-matching mode**. It shows an error and a **Retry MiniLM setup** button. Users cannot dismiss this gate. A successful initial download can often be reused from cache; WebView/OS cache eviction or app-data deletion can require another download. Avoid promising guaranteed offline operation. A modern Android WebView is required; some devices may not support the Transformers.js WASM backend.
+## Free APK build with GitHub Actions
 
-**Important: the MiniLM runtime download and inference have NOT been tested on an actual Android device here.** The offline build environment cannot access Hugging Face/jsDelivr or run Android SDK builds. The code was syntax-checked and startup-gate behavior verified with a mocked AI runtime. A successful Android build and model download must still be tested before deployment.
+Push the repository to the `main` branch. Open **Actions → Build Android debug APK → Run workflow** (the push may also trigger it automatically). On success, download the `KulkasVirtual-debug-apk` artifact and extract `app-debug.apk`. This is a debug test build, not a published app.
 
-## Main interface
+### Important warning about existing installations
 
-- Taller, sketch-inspired open fridge with four refrigerator shelves and a separate freezer above; draggable food-category tiles and soft spring motion.
-- `+` opens 14 food categories and recent categories.
-- Food Name is required, Food Variant is optional. Once a food is confirmed, the location/context dropdowns unlock even when the variant field is blank. If a specific variant is needed to identify an accurate FoodKeeper record, the user must confirm one of the source-listed variants; there is no silent assumption. Category-scoped food-name example chips and food-specific variant suggestions are shown. English MiniLM continues to rank free-text suggestions.
-- Shows up to three MiniLM-ranked candidates; user must confirm a match before adding food.
-- Storage Location, Storage Context and relevant Start Date fields are dropdown/date inputs.
-- Retrieves recorded `Min_Days` / `Max_Days` only after a matching FoodKeeper entry and storage-condition combination is chosen.
-- Stores items on device, shows name and estimated earliest guidance date, allows moving items with a new start date. No nutrition panel or grocery list.
-- Similarity cutoffs are **prototype heuristics** and do not establish real-world no-match accuracy.
+GitHub Actions free hosted machines typically generate new Android **debug signing keys** for each build. Even with a higher version code, a new APK might not install *over* an earlier APK signed with a different key. Android may require uninstalling the previous debug APK, which erases the app's locally saved inventory/trash. Do not uninstall if your saved inventory matters until you have a reliable backup. Consistent signed upgrades require configuring the same signing key for subsequent builds; use a private secret for a production signing key, never commit a production private key to a public repository.
 
-## APK build in Android Studio
+## Local checks
 
-1. Install Android Studio, SDK Platform 35 and JDK 17.
-2. Open the folder containing `settings.gradle` and wait for Gradle sync.
-3. **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
-4. Find `app/build/outputs/apk/debug/app-debug.apk` and install on an Android device.
-5. With a network connection, launch the app. Do not proceed to testing food search until the MiniLM setup screen completes automatically. Test first launch, subsequent launches and failure/retry with the network disconnected.
+From the project root (Node.js):
 
-Alternatively upload this source tree to GitHub and run `.github/workflows/build-apk.yml` to build a debug APK. This still does not deploy to Google Play; public distribution requires signing and store review.
+```bash
+node tests/test_search_and_dates.cjs
+node tests/test_required_ai.cjs
+node tests/test_render_smoke.cjs
+node tests/test_variant_optional.cjs
+node tests/test_v4_features.cjs
+```
 
-## Web demo
-
-The standalone HTML file opens directly in a modern browser and downloads MiniLM on first launch. It is not a fake preview and **will remain locked if the runtime/model cannot load**. The `app/src/main/assets` folder can be hosted on HTTPS or localhost; the Service Worker helps cache model downloads. On `file://` the Service Worker cannot run, so caching depends on the browser's own network cache.
-
-## Accuracy and storage limitations
-
-The selected final model is **pretrained English MiniLM Lite, without the trained logistic reranker**; the latter underperformed in the project's Experiment 2. FoodKeeper duration ranges are data retrieval, not model predictions. Calculated endpoints are not actual spoilage observations, manufacturer expiration dates or guarantees of food safety. Users must confirm a correct food and storage context.
-
-No authentication or remote inventory storage is implemented. Downloaded model assets come from Hugging Face and jsDelivr; user food inputs are processed locally once the model is available.
+The test suite includes a **simulated** MiniLM runtime for startup behaviors; it does not replace real on-device inference validation. A separate browser smoke test covers category browsing, random helper refresh, shelf positioning, Priority, Trash, and Restore. The app intentionally does not guess FoodKeeper durations.

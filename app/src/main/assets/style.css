@@ -74,3 +74,52 @@
  @keyframes kv-drop-in{0%{opacity:0;transform:translateY(-32px) scale(.8)}65%{transform:translateY(5px) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
  @keyframes kv-modal-pop{from{opacity:0;transform:translateY(36px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 }
+
+/* V4 — simplified navigation, free shelf placement and a dedicated priority tab. */
+.top-actions{display:flex;align-items:center;gap:8px}
+.exitbtn{font-weight:850;font-size:20px;background:#e8f0e9}
+.fridge-showcase{margin-top:5px}
+.cabinet-top{display:none!important} /* remove unwanted grey arch above freezer */
+.fridge-cabinet{border-top:10px solid #b6bfbe!important;border-radius:24px 24px 22px 22px!important}
+.fridge-summary{padding:3px 8px 12px;gap:10px}
+.fridge-summary>span:last-child{color:#388671}
+.nav-bottom .navbtn{position:relative;min-width:86px;padding:5px 8px;border-radius:14px}
+.nav-bottom .navbtn.drop-target{outline:3px dashed #d57a72;outline-offset:-4px;background:#ffe8e2;transform:scale(1.08)}
+.nav-count{font-size:10px;color:#b05b54;font-weight:900}
+.shelf-row{transition:background .15s,outline .15s;min-height:125px}
+.shelf-row.drop-target{outline:3px dashed #368b70;outline-offset:-4px;background:#deefe7a6!important;z-index:3}
+.shelf-placeholder{pointer-events:none}
+.food-tile{touch-action:none;cursor:grab;will-change:transform}
+.food-tile.dragging{opacity:.88;pointer-events:none;z-index:50;box-shadow:0 17px 28px #1d3b315e;transition:none!important;cursor:grabbing}
+.shuffle-helper{border:0;background:transparent;color:var(--mintdark);text-decoration:underline;cursor:pointer;font-size:11px;font-weight:800;margin:6px 0 0;padding:6px 0}
+.focus-intro{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px 16px;margin:1px 0 15px;color:#5e7168;font-size:13px;line-height:1.6}
+.focus-intro p{margin:0}
+.focus-warning{font-size:11px;color:#856a3b;background:#fff8e8;padding:9px 11px;border-radius:10px;margin-top:9px}
+.priority-group{margin:18px 0 20px}
+.priority-group h2{font-size:13px;color:#4b7063;display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;letter-spacing:.2px}
+.priority-group h2 span{font-size:11px;background:#e4eee9;border-radius:100px;padding:2px 9px}
+.priority-cards{display:grid;gap:10px}
+.priority-card{display:flex;gap:9px;align-items:center;padding:12px 11px;text-align:left;border:1px solid #dce5de;background:#fff;border-radius:14px;color:var(--ink);width:100%;min-width:0}
+.priority-emoji{font-size:26px;flex:0 0 33px}
+.priority-description{min-width:0;flex:1}
+.priority-description b{display:block;font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.priority-description small{display:block;color:#74847b;font-size:10px;line-height:1.5;margin-top:3px}
+.priority-days{font-weight:850;font-size:10px;max-width:105px;text-align:right;line-height:1.35}
+.priority-days.past{color:#b6534b}
+.priority-days.soon{color:#ad7d2b}
+.priority-days.ok{color:#338064}
+.trash-list{display:grid;gap:11px}
+.trash-row{display:flex;gap:10px;align-items:center;background:white;border:1px solid var(--line);padding:11px 13px;border-radius:14px}
+.trash-emoji{font-size:24px}
+.trash-description{flex:1;min-width:0}
+.trash-description b{display:block;font-size:13px}
+.trash-description small{color:var(--muted);font-size:11px;display:block;margin-top:3px}
+.trash-restore{border:1px solid #acd2bd;background:#e9f6ed;border-radius:10px;color:#266c52;font-weight:800;padding:9px;font-size:11px}
+.empty-focus{margin:45px 5px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;color:#76867e}
+.empty-focus>span{font-size:43px}
+.empty-focus>b{font-size:18px;color:#334d41}
+.empty-focus p{font-size:12px;line-height:1.55;max-width:290px}
+@media(prefers-reduced-motion:no-preference){
+ .priority-card,.trash-restore{transition:transform .22s cubic-bezier(.21,1.6,.5,1)}
+ .priority-card:active,.trash-restore:active{transform:scale(.97)}
+}
