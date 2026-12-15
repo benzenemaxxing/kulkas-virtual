@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const root=path.resolve(__dirname,'../app/src/main/assets')+'/';
+const htmlApp={innerHTML:''};const dummy=()=>({innerHTML:'',value:'',disabled:false});
+const doc={addEventListener:()=>{},querySelector:(s)=>s==='#app'?htmlApp:dummy()};
+const ctx={htmlApp,window:{addEventListener:()=>{},scrollTo:()=>{},localStorage:{getItem:()=>null,setItem:()=>{}}},document:doc,navigator:{},localStorage:{getItem:()=>null,setItem:()=>{}},console,Date,Math,JSON,setTimeout,clearTimeout};
+let s=fs.readFileSync(root+'app.js','utf8').replace(/\ninit\(\);\n/,'\n/* test */\n');
+s+='\nglobalThis.t={start:(data)=>{catalog=data;categories=unique(data.map(x=>x.category)).sort((a,b)=>a.localeCompare(b));},ready:()=>{ai.status="ready";ai.extractor=async()=>({tolist:()=>[]})},setPage:(p)=>{page=p;render();return htmlApp.innerHTML},chooseCategory,chooseFood:(n,v,loc,ctx)=>{entry.name=n;entry.variant=v;entry.foodQuery=n;entry.variantQuery=v;entry.location=loc;entry.context=ctx;render();return htmlApp.innerHTML}};';
+vm.createContext(ctx);vm.runInContext(s,ctx);
+const cat=JSON.parse(fs.readFileSync(root+'catalog.json','utf8'));ctx.t.start(cat);
+if(!ctx.t.setPage('fridge').includes('Setting up MiniLM'))throw Error('Startup did not block before MiniLM ready');
+ctx.t.ready();
+ctx.t.ready();
+const fridge=ctx.t.setPage('fridge');if(!fridge.includes('FREEZER')||!fridge.includes('FRIDGE'))throw Error('zones missing');
+const categories=ctx.t.setPage('categories');if((categories.match(/class="cat-card"/g)||[]).length!==14)throw Error('categories missing');
+ctx.t.chooseCategory('Dairy Products & Eggs');let form=htmlApp.innerHTML;if(!form.includes('Food name')||!form.includes('Storage location')||!form.includes('Storage context'))throw Error('form');
+form=ctx.t.chooseFood('Butter','','Refrigerator','From date of purchase');if(!form.includes('FoodKeeper range:')||!form.includes('30–60 days'))throw Error('duration preview');
+console.log('Render smoke checks passed: freezer/fridge, 14 categories, entry form, FoodKeeper duration.');

@@ -1,0 +1,852 @@
+Catalog_Record_ID,ID,Category_Name,Subcategory_Name,Name,Name_subtitle,Storage_Location,Storage_Context,Start_Date_Basis,Min_Days,Max_Days
+FK0001,1,Dairy Products & Eggs,Not determined,Butter,Not determined,Refrigerator,From date of purchase,Purchase date,30.0,60.0
+FK0002,1,Dairy Products & Eggs,Not determined,Butter,Not determined,Freezer,From date of purchase,Purchase date,180.0,270.0
+FK0003,2,Dairy Products & Eggs,Not determined,Buttermilk,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0004,2,Dairy Products & Eggs,Not determined,Buttermilk,Not determined,Freezer,From date of purchase,Purchase date,90.0,90.0
+FK0005,3,Dairy Products & Eggs,Not determined,Cheese,"hard such as cheddar, swiss, block parmesan",Refrigerator,From date of purchase,Purchase date,180.0,180.0
+FK0006,3,Dairy Products & Eggs,Not determined,Cheese,"hard such as cheddar, swiss, block parmesan",Refrigerator,After opening,Opening date,21.0,28.0
+FK0007,3,Dairy Products & Eggs,Not determined,Cheese,"hard such as cheddar, swiss, block parmesan",Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0008,4,Dairy Products & Eggs,Not determined,Cheese,parmesan; shredded or grated,Refrigerator,From date of purchase,Purchase date,360.0,360.0
+FK0009,5,Dairy Products & Eggs,Not determined,Cheese,"shredded; cheddar, mozzarella, etc.",Refrigerator,From date of purchase,Purchase date,30.0,30.0
+FK0010,5,Dairy Products & Eggs,Not determined,Cheese,"shredded; cheddar, mozzarella, etc.",Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0011,6,Dairy Products & Eggs,Not determined,Cheese,processed slices,Refrigerator,From date of purchase,Purchase date,21.0,28.0
+FK0012,7,Dairy Products & Eggs,Not determined,Cheese,"soft such as brie, bel paese, goat",Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0013,7,Dairy Products & Eggs,Not determined,Cheese,"soft such as brie, bel paese, goat",Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0014,8,Dairy Products & Eggs,Not determined,Coffee creamer,liquid refrigerated,Refrigerator,From date of purchase,Purchase date,21.0,21.0
+FK0015,9,Dairy Products & Eggs,Not determined,Cottage cheese,Not determined,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0016,9,Dairy Products & Eggs,Not determined,Cottage cheese,Not determined,Refrigerator,After opening,Opening date,7.0,7.0
+FK0017,10,Dairy Products & Eggs,Not determined,Cream cheese,Not determined,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0018,11,Dairy Products & Eggs,Not determined,Cream,"whipping, ultrapasteurized",Refrigerator,From date of purchase,Purchase date,30.0,30.0
+FK0019,11,Dairy Products & Eggs,Not determined,Cream,"whipping, ultrapasteurized",Refrigerator,After opening,Opening date,7.0,7.0
+FK0020,12,Dairy Products & Eggs,Not determined,Cream,"whipped, sweetened",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,1.0,1.0
+FK0021,12,Dairy Products & Eggs,Not determined,Cream,"whipped, sweetened",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0022,13,Dairy Products & Eggs,Not determined,Cream,half and half,Refrigerator,From date of purchase,Purchase date,3.0,4.0
+FK0023,13,Dairy Products & Eggs,Not determined,Cream,half and half,Freezer,From date of purchase,Purchase date,120.0,120.0
+FK0024,14,Dairy Products & Eggs,Not determined,Cream,heavy,Refrigerator,From date of purchase,Purchase date,10.0,10.0
+FK0025,14,Dairy Products & Eggs,Not determined,Cream,heavy,Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0026,15,Dairy Products & Eggs,Not determined,Cream,light,Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0027,15,Dairy Products & Eggs,Not determined,Cream,light,Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0028,16,Dairy Products & Eggs,Not determined,Dips,sour cream based,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0029,17,Dairy Products & Eggs,Not determined,Egg substitutes,liquid,Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0030,17,Dairy Products & Eggs,Not determined,Egg substitutes,liquid,Refrigerator,After opening,Opening date,3.0,3.0
+FK0031,20,Dairy Products & Eggs,Not determined,Eggnog,commercial,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0032,20,Dairy Products & Eggs,Not determined,Eggnog,commercial,Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0033,21,Dairy Products & Eggs,Not determined,Eggs,in shell,Refrigerator,From date of purchase,Purchase date,21.0,35.0
+FK0034,22,Dairy Products & Eggs,Not determined,Eggs,"raw whites, yolks",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,2.0,4.0
+FK0035,22,Dairy Products & Eggs,Not determined,Eggs,"raw whites, yolks",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0036,23,Dairy Products & Eggs,Not determined,Eggs,hard boiled cooked,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,7.0
+FK0037,24,Dairy Products & Eggs,Not determined,Egg dishes,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0038,24,Dairy Products & Eggs,Not determined,Egg dishes,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0039,25,Dairy Products & Eggs,Not determined,Kefir,fermented milk,Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0040,25,Dairy Products & Eggs,Not determined,Kefir,fermented milk,Refrigerator,After opening,Opening date,1.0,2.0
+FK0041,26,Dairy Products & Eggs,Not determined,Margarine,Not determined,Refrigerator,From date of purchase,Purchase date,180.0,180.0
+FK0042,26,Dairy Products & Eggs,Not determined,Margarine,Not determined,Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0043,27,Dairy Products & Eggs,Not determined,Milk,plain or flavored,Freezer,From date of purchase,Purchase date,90.0,90.0
+FK0044,28,Dairy Products & Eggs,Not determined,Pudding,Not determined,Refrigerator,After opening,Opening date,2.0,2.0
+FK0045,30,Dairy Products & Eggs,Not determined,Whipped cream,aerosol can,Refrigerator,From date of purchase,Purchase date,21.0,28.0
+FK0046,31,Dairy Products & Eggs,Not determined,Whipped topping,aerosol can,Refrigerator,From date of purchase,Purchase date,90.0,90.0
+FK0047,32,Dairy Products & Eggs,Not determined,Whipped topping,tub,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0048,32,Dairy Products & Eggs,Not determined,Whipped topping,tub,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,420.0,420.0
+FK0049,33,Dairy Products & Eggs,Not determined,Yogurt,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0050,33,Dairy Products & Eggs,Not determined,Yogurt,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0051,34,Meat,Fresh,Beef,"rib roast, bone-in",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0052,34,Meat,Fresh,Beef,"rib roast, bone-in",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0053,35,Meat,Fresh,Beef,"rib roast; boneless, rolled",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0054,35,Meat,Fresh,Beef,"rib roast; boneless, rolled",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0055,36,Meat,Fresh,Beef,round or rump roast,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0056,36,Meat,Fresh,Beef,round or rump roast,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0057,37,Meat,Fresh,Beef,"tenderloin, whole",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0058,37,Meat,Fresh,Beef,"tenderloin, whole",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0059,38,Meat,Fresh,Beef,"tenderloin, half",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0060,38,Meat,Fresh,Beef,"tenderloin, half",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0061,39,Meat,Fresh,Beef,"chuck roast, brisket",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0062,39,Meat,Fresh,Beef,"chuck roast, brisket",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0063,40,Meat,Fresh,Beef,steaks,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0064,40,Meat,Fresh,Beef,steaks,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0065,41,Meat,Fresh,Beef,"stew, cubes",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0066,41,Meat,Fresh,Beef,"stew, cubes",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0067,42,Meat,Fresh,Beef,short ribs,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0068,42,Meat,Fresh,Beef,short ribs,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0069,43,Meat,Fresh,Beef,ground,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0070,43,Meat,Fresh,Beef,ground,Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0071,44,Meat,Fresh,Lamb,"leg, bone-in - small",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0072,44,Meat,Fresh,Lamb,"leg, bone-in - small",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0073,45,Meat,Fresh,Lamb,"leg, bone-in - large",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0074,45,Meat,Fresh,Lamb,"leg, bone-in - large",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0075,46,Meat,Fresh,Lamb,"leg; boneless, rolled",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0076,46,Meat,Fresh,Lamb,"leg; boneless, rolled",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0077,47,Meat,Fresh,Lamb,crown roast,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0078,47,Meat,Fresh,Lamb,crown roast,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0079,48,Meat,Fresh,Lamb,shoulder roast or shank leg half,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0080,48,Meat,Fresh,Lamb,shoulder roast or shank leg half,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0081,49,Meat,Fresh,Lamb,cubes for kabobs,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0082,49,Meat,Fresh,Lamb,cubes for kabobs,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0083,50,Meat,Fresh,Lamb,ground,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0084,50,Meat,Fresh,Lamb,ground,Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0085,51,Meat,Fresh,Lamb,"chops, ribs, or loin",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0086,51,Meat,Fresh,Lamb,"chops, ribs, or loin",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0087,52,Meat,Fresh,Lamb,leg steaks,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0088,52,Meat,Fresh,Lamb,leg steaks,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0089,53,Meat,Fresh,Lamb,"stew meat, pieces",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0090,53,Meat,Fresh,Lamb,"stew meat, pieces",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0091,54,Meat,Fresh,Lamb,shanks,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0092,54,Meat,Fresh,Lamb,shanks,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0093,55,Meat,Fresh,Lamb,"breast, rolled",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0094,55,Meat,Fresh,Lamb,"breast, rolled",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0095,56,Meat,Fresh,Veal,"shoulder roast, boneless",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0096,56,Meat,Fresh,Veal,"shoulder roast, boneless",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0097,57,Meat,Fresh,Veal,"leg rump or round roast, boneless",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0098,57,Meat,Fresh,Veal,"leg rump or round roast, boneless",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0099,58,Meat,Fresh,Veal,"loin roast, bone-in",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0100,58,Meat,Fresh,Veal,"loin roast, bone-in",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0101,59,Meat,Fresh,Veal,ground,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0102,59,Meat,Fresh,Veal,ground,Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0103,60,Meat,Fresh,Pork,"loin roast, bone-in",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0104,60,Meat,Fresh,Pork,"loin roast, bone-in",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0105,61,Meat,Fresh,Pork,"loin roast, boneless",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0106,61,Meat,Fresh,Pork,"loin roast, boneless",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0107,63,Meat,Fresh,Pork,"loin chops, bone-in",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0108,63,Meat,Fresh,Pork,"loin chops, bone-in",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0109,64,Meat,Fresh,Pork,"loin chops, boneless",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0110,64,Meat,Fresh,Pork,"loin chops, boneless",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0111,65,Meat,Fresh,Pork,crown roast - small,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0112,65,Meat,Fresh,Pork,crown roast - small,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0113,66,Meat,Fresh,Pork,crown roast - large,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0114,66,Meat,Fresh,Pork,crown roast - large,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0115,67,Meat,Fresh,Pork,tenderloin,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0116,67,Meat,Fresh,Pork,tenderloin,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0117,69,Meat,Fresh,Pork,tenderloin medallions or loin cubes,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0118,69,Meat,Fresh,Pork,tenderloin medallions or loin cubes,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0119,70,Meat,Fresh,Goat,"tender whole cuts (legs, ribs, shoulder, loin)",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0120,70,Meat,Fresh,Goat,"tender whole cuts (legs, ribs, shoulder, loin)",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0121,71,Meat,Fresh,Goat,"less tender whole cuts (stew meat, riblets, shanks)",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0122,71,Meat,Fresh,Goat,"less tender whole cuts (stew meat, riblets, shanks)",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0123,72,Meat,Fresh,Pork,ribs,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0124,72,Meat,Fresh,Pork,ribs,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0125,73,Meat,Fresh,Pork,ground,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0126,73,Meat,Fresh,Pork,ground,Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0127,74,Meat,Fresh,Pork,shoulder,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0128,74,Meat,Fresh,Pork,shoulder,Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0129,75,Meat,Fresh,Pork,"loin, cubes",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0130,75,Meat,Fresh,Pork,"loin, cubes",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0131,76,Meat,Fresh,Venison,"round, rump, loin, or rib roast",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0132,76,Meat,Fresh,Venison,"round, rump, loin, or rib roast",Freezer,From date of purchase,Purchase date,120.0,360.0
+FK0133,77,Meat,Fresh,Variety meats,"liver, tongue, chitterlings, etc.",Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0134,77,Meat,Fresh,Variety meats,"liver, tongue, chitterlings, etc.",Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0135,78,Meat,Fresh,Goat,ground,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0136,78,Meat,Fresh,Goat,ground,Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0137,79,Meat,Smoked or Processed,Bacon,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0138,79,Meat,Smoked or Processed,Bacon,Not determined,Refrigerator,After opening,Opening date,7.0,7.0
+FK0139,79,Meat,Smoked or Processed,Bacon,Not determined,Freezer,From date of purchase,Purchase date,30.0,30.0
+FK0140,81,Meat,Smoked or Processed,Corned beef,in pouch with pickling juices,Refrigerator,From date of purchase,Purchase date,5.0,7.0
+FK0141,81,Meat,Smoked or Processed,Corned beef,in pouch with pickling juices,Freezer,From date of purchase,Purchase date,30.0,30.0
+FK0142,82,Meat,Smoked or Processed,Ham,canned (“keep refrigerated” label),Refrigerator,From date of purchase,Purchase date,180.0,270.0
+FK0143,83,Meat,Smoked or Processed,Ham,"fully cooked, bone-in, whole",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0144,83,Meat,Smoked or Processed,Ham,"fully cooked, bone-in, whole",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0145,84,Meat,Smoked or Processed,Ham,"fully cooked, bone-in, half",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0146,84,Meat,Smoked or Processed,Ham,"fully cooked, bone-in, half",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0147,85,Meat,Smoked or Processed,Ham,"fully cooked, slices, half, or spiral cut",Refrigerator,From date of purchase,Purchase date,3.0,4.0
+FK0148,85,Meat,Smoked or Processed,Ham,"fully cooked, slices, half, or spiral cut",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0149,86,Meat,Smoked or Processed,Ham,"fully cooked, arm picnic shoulder, boneless",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0150,86,Meat,Smoked or Processed,Ham,"fully cooked, arm picnic shoulder, boneless",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0151,87,Meat,Smoked or Processed,Ham,"fully cooked, canned, boneless (refrigerated)",Refrigerator,From date of purchase,Purchase date,180.0,270.0
+FK0152,87,Meat,Smoked or Processed,Ham,"fully cooked, canned, boneless (refrigerated)",Refrigerator,After opening,Opening date,3.0,5.0
+FK0153,87,Meat,Smoked or Processed,Ham,"fully cooked, canned, boneless (refrigerated)",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0154,88,Meat,Smoked or Processed,Ham,"fully cooked, vacuum packed, boneless",Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0155,88,Meat,Smoked or Processed,Ham,"fully cooked, vacuum packed, boneless",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0156,89,Meat,Smoked or Processed,Ham,"fresh, cook-before-eating, bone-in, whole",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0157,89,Meat,Smoked or Processed,Ham,"fresh, cook-before-eating, bone-in, whole",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0158,90,Meat,Smoked or Processed,Ham,"fresh, cook-before-eating, bone-in, half",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0159,90,Meat,Smoked or Processed,Ham,"fresh, cook-before-eating, bone-in, half",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0160,91,Meat,Smoked or Processed,Ham,"fresh, cook-before-eating, shank or butt portion, bone-in",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0161,91,Meat,Smoked or Processed,Ham,"fresh, cook-before-eating, shank or butt portion, bone-in",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0162,92,Meat,Smoked or Processed,Ham,"fresh, cook-before-eating, arm picnic shoulder, boneless",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0163,92,Meat,Smoked or Processed,Ham,"fresh, cook-before-eating, arm picnic shoulder, boneless",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0164,93,Meat,Smoked or Processed,Ham,"fresh, cook-before-eating, shoulder roll (butt), boneless",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0165,93,Meat,Smoked or Processed,Ham,"fresh, cook-before-eating, shoulder roll (butt), boneless",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0166,94,Meat,Smoked or Processed,Ham,"fresh, uncooked, whole leg, bone-in",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0167,94,Meat,Smoked or Processed,Ham,"fresh, uncooked, whole leg, bone-in",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0168,95,Meat,Smoked or Processed,Ham,"fresh, uncooked, whole leg, boneless",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0169,95,Meat,Smoked or Processed,Ham,"fresh, uncooked, whole leg, boneless",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0170,96,Meat,Smoked or Processed,Ham,"fresh, uncooked, half leg, bone-in",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0171,96,Meat,Smoked or Processed,Ham,"fresh, uncooked, half leg, bone-in",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0172,97,Meat,Smoked or Processed,Ham,country ham (whole or half),Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0173,97,Meat,Smoked or Processed,Ham,country ham (whole or half),Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0174,98,Meat,Smoked or Processed,Hot dogs,Not determined,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0175,98,Meat,Smoked or Processed,Hot dogs,Not determined,Refrigerator,After opening,Opening date,7.0,7.0
+FK0176,98,Meat,Smoked or Processed,Hot dogs,Not determined,Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0177,102,Meat,Smoked or Processed,Sausage,raw bulk type or patties,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0178,102,Meat,Smoked or Processed,Sausage,raw bulk type or patties,Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0179,103,Meat,Smoked or Processed,Sausage,"fully cooked smoked links, kielbasa",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0180,103,Meat,Smoked or Processed,Sausage,"fully cooked smoked links, kielbasa",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0181,104,Meat,Smoked or Processed,Sausage,"hard, dry (pepperoni), sliced",Refrigerator,From date of purchase,Purchase date,14.0,21.0
+FK0182,104,Meat,Smoked or Processed,Sausage,"hard, dry (pepperoni), sliced",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0183,105,Meat,Stuffed or Assembled,"Stuffed, raw pork chops",Not determined,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0184,105,Meat,Stuffed or Assembled,"Stuffed, raw pork chops",Not determined,Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0185,106,Meat,Stuffed or Assembled,Raw kabobs with vegetables,Not determined,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0186,106,Meat,Stuffed or Assembled,Raw kabobs with vegetables,Not determined,Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0187,107,Meat,Shelf Stable Foods,Bacon,fully cooked,Refrigerator,After opening,Opening date,5.0,14.0
+FK0188,108,Meat,Shelf Stable Foods,Ham,shelf-stable cans,Refrigerator,After opening,Opening date,5.0,14.0
+FK0189,109,Meat,Shelf Stable Foods,Jerky,commercially dried,Refrigerator,After opening,Opening date,60.0,90.0
+FK0190,110,Meat,Shelf Stable Foods,Jerky,homemade,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0191,111,Meat,Shelf Stable Foods,Meat products,canned,Refrigerator,After opening,Opening date,3.0,4.0
+FK0192,112,Meat,Shelf Stable Foods,Retort pouches or boxes,Not determined,Refrigerator,After opening,Opening date,3.0,4.0
+FK0193,113,Poultry,Fresh,Chicken,whole,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0194,113,Poultry,Fresh,Chicken,whole,Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0195,114,Poultry,Fresh,Turkey,whole,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0196,114,Poultry,Fresh,Turkey,whole,Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0197,115,Poultry,Fresh,Ground turkey or chicken,Not determined,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0198,115,Poultry,Fresh,Ground turkey or chicken,Not determined,Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0199,116,Poultry,Fresh,Chicken parts,"breast halves, bone-in",Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0200,116,Poultry,Fresh,Chicken parts,"breast halves, bone-in",Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0201,117,Poultry,Fresh,Chicken parts,"breast halves, boneless",Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0202,117,Poultry,Fresh,Chicken parts,"breast halves, boneless",Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0203,118,Poultry,Fresh,Chicken parts,legs or thighs,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0204,118,Poultry,Fresh,Chicken parts,legs or thighs,Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0205,119,Poultry,Fresh,Turkey parts,"breast halves, bone-in",Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0206,119,Poultry,Fresh,Turkey parts,"breast halves, bone-in",Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0207,120,Poultry,Fresh,Turkey parts,"breast halves, boneless",Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0208,120,Poultry,Fresh,Turkey parts,"breast halves, boneless",Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0209,121,Poultry,Fresh,Turkey parts,legs or thighs,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0210,121,Poultry,Fresh,Turkey parts,legs or thighs,Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0211,123,Poultry,Fresh,Duckling,"domestic or wild, whole",Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0212,123,Poultry,Fresh,Duckling,"domestic or wild, whole",Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0213,125,Poultry,Fresh,Goose,"domestic or wild, whole",Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0214,125,Poultry,Fresh,Goose,"domestic or wild, whole",Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0215,126,Poultry,Fresh,Pheasant,"young, whole",Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0216,126,Poultry,Fresh,Pheasant,"young, whole",Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0217,127,Poultry,Fresh,Quail,whole,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0218,127,Poultry,Fresh,Quail,whole,Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0219,128,Poultry,Fresh,Capon,whole,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0220,128,Poultry,Fresh,Capon,whole,Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0221,129,Poultry,Fresh,Cornish Hens,whole,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0222,129,Poultry,Fresh,Cornish Hens,whole,Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0223,130,Poultry,Fresh,Giblets,Not determined,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0224,130,Poultry,Fresh,Giblets,Not determined,Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0225,131,Poultry,Stuffed or Assembled,"Stuffed, raw chicken breasts",Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,1.0,2.0
+FK0226,131,Poultry,Stuffed or Assembled,"Stuffed, raw chicken breasts",Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,270.0,270.0
+FK0227,132,Poultry,Stuffed or Assembled,Raw kabobs with vegetables,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,1.0,2.0
+FK0228,132,Poultry,Stuffed or Assembled,Raw kabobs with vegetables,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,120.0
+FK0229,133,Poultry,Stuffed or Assembled,Turducken,Not determined,Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0230,134,Poultry,Cooked or Processed,"Chicken nuggets, patties",Not determined,Refrigerator,After thawing,Thawing date,1.0,2.0
+FK0231,134,Poultry,Cooked or Processed,"Chicken nuggets, patties",Not determined,Freezer,From date of purchase,Purchase date,30.0,90.0
+FK0232,135,Poultry,Cooked or Processed,Cooked poultry dishes,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0233,135,Poultry,Cooked or Processed,Cooked poultry dishes,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,120.0,180.0
+FK0234,136,Poultry,Cooked or Processed,Fried chicken,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0235,136,Poultry,Cooked or Processed,Fried chicken,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,120.0,120.0
+FK0236,140,Deli & Prepared Foods,Not determined,Poultry pieces,covered with gravy or broth,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0237,140,Deli & Prepared Foods,Not determined,Poultry pieces,covered with gravy or broth,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0238,141,Poultry,Cooked or Processed,Rotisserie chicken,Not determined,Refrigerator,From date of purchase,Purchase date,3.0,4.0
+FK0239,141,Poultry,Cooked or Processed,Rotisserie chicken,Not determined,Freezer,From date of purchase,Purchase date,120.0,120.0
+FK0240,142,Poultry,Shelf Stable Foods,Canned chicken,Not determined,Refrigerator,After opening,Opening date,3.0,4.0
+FK0241,143,Poultry,Shelf Stable Foods,Retort pouches or boxes,Not determined,Refrigerator,After opening,Opening date,3.0,4.0
+FK0242,144,Seafood,Fresh,Lean fish,"cod, flounder, haddock, halibut, sole, etc.",Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0243,144,Seafood,Fresh,Lean fish,"cod, flounder, haddock, halibut, sole, etc.",Freezer,From date of purchase,Purchase date,180.0,240.0
+FK0244,145,Seafood,Fresh,Lean fish,"pollock, ocean perch, rockfish, sea trout.",Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0245,145,Seafood,Fresh,Lean fish,"pollock, ocean perch, rockfish, sea trout.",Freezer,From date of purchase,Purchase date,120.0,240.0
+FK0246,146,Seafood,Fresh,Fatty fish,"bluefish, catfish, mackerel, mullet, salmon, tuna, etc.",Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0247,146,Seafood,Fresh,Fatty fish,"bluefish, catfish, mackerel, mullet, salmon, tuna, etc.",Freezer,From date of purchase,Purchase date,60.0,90.0
+FK0248,147,Seafood,Fresh,Caviar,"fresh, in jar",Refrigerator,From date of purchase,Purchase date,7.0,28.0
+FK0249,147,Seafood,Fresh,Caviar,"fresh, in jar",Refrigerator,After opening,Opening date,2.0,2.0
+FK0250,148,Seafood,Fresh,Cooked fish,all,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0251,148,Seafood,Fresh,Cooked fish,all,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0252,149,Seafood,Fresh,Surimi seafood,Not determined,Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0253,150,Seafood,Shellfish,Scallops,Not determined,Refrigerator,From date of purchase,Purchase date,1.0,3.0
+FK0254,150,Seafood,Shellfish,Scallops,Not determined,Freezer,From date of purchase,Purchase date,180.0,540.0
+FK0255,151,Seafood,Shellfish,"Shrimp, crayfish",Not determined,Refrigerator,From date of purchase,Purchase date,1.0,3.0
+FK0256,151,Seafood,Shellfish,"Shrimp, crayfish",Not determined,Freezer,From date of purchase,Purchase date,180.0,540.0
+FK0257,152,Seafood,Shellfish,Squid,Not determined,Refrigerator,From date of purchase,Purchase date,1.0,3.0
+FK0258,152,Seafood,Shellfish,Squid,Not determined,Freezer,From date of purchase,Purchase date,180.0,540.0
+FK0259,153,Seafood,Shellfish,"Shucked clams, mussels, and oysters",Not determined,Refrigerator,From date of purchase,Purchase date,3.0,10.0
+FK0260,153,Seafood,Shellfish,"Shucked clams, mussels, and oysters",Not determined,Freezer,From date of purchase,Purchase date,90.0,120.0
+FK0261,154,Seafood,Shellfish,Crab meat,fresh,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,1.0,3.0
+FK0262,154,Seafood,Shellfish,Crab meat,fresh,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,120.0
+FK0263,155,Seafood,Shellfish,Crab meat,pasteurized,Refrigerator,From date of purchase,Purchase date,300.0,360.0
+FK0264,155,Seafood,Shellfish,Crab meat,pasteurized,Refrigerator,After opening,Opening date,3.0,5.0
+FK0265,155,Seafood,Shellfish,Crab meat,pasteurized,Freezer,From date of purchase,Purchase date,120.0,300.0
+FK0266,156,Seafood,Shellfish,Crab legs,"king, dungeness, snow",Refrigerator,From date of purchase,Purchase date,2.0,4.0
+FK0267,156,Seafood,Shellfish,Crab legs,"king, dungeness, snow",Freezer,From date of purchase,Purchase date,270.0,360.0
+FK0268,157,Seafood,Shellfish,"Live clams, mussels, crab, and oysters",Not determined,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0269,157,Seafood,Shellfish,"Live clams, mussels, crab, and oysters",Not determined,Freezer,From date of purchase,Purchase date,60.0,90.0
+FK0270,158,Seafood,Shellfish,Fresh whole lobster,live,Refrigerator,From date of purchase,Purchase date,1.0,1.0
+FK0271,159,Seafood,Shellfish,Fresh lobster tails,cooked,Refrigerator,From date of purchase,Purchase date,2.0,3.0
+FK0272,159,Seafood,Shellfish,Fresh lobster tails,cooked,Freezer,From date of purchase,Purchase date,14.0,28.0
+FK0273,160,Seafood,Shellfish,"Fresh clams, mussels, oysters",Not determined,Refrigerator,From date of purchase,Purchase date,5.0,10.0
+FK0274,161,Seafood,Shellfish,Fresh whole lobster,frozen,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0275,161,Seafood,Shellfish,Fresh whole lobster,frozen,Freezer,From date of purchase,Purchase date,14.0,28.0
+FK0276,162,Seafood,Shellfish,Cooked shellfish,all,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0277,162,Seafood,Shellfish,Cooked shellfish,all,Freezer,From date of purchase,Purchase date,30.0,90.0
+FK0278,163,Seafood,Smoked,Herring,"glass packed, in wine sauce",Refrigerator,From date of purchase,Purchase date,120.0,180.0
+FK0279,164,Seafood,Smoked,Fish,"hot smoked, air pack",Refrigerator,From date of purchase,Purchase date,14.0,45.0
+FK0280,164,Seafood,Smoked,Fish,"hot smoked, air pack",Freezer,From date of purchase,Purchase date,270.0,360.0
+FK0281,165,Seafood,Smoked,Fish,"hot smoked, vacuum pack",Refrigerator,From date of purchase,Purchase date,14.0,45.0
+FK0282,165,Seafood,Smoked,Fish,"hot smoked, vacuum pack",Freezer,From date of purchase,Purchase date,180.0,360.0
+FK0283,166,Seafood,Smoked,Fish,"cold smoked, air pack",Refrigerator,From date of purchase,Purchase date,14.0,30.0
+FK0284,166,Seafood,Smoked,Fish,"cold smoked, air pack",Freezer,From date of purchase,Purchase date,270.0,360.0
+FK0285,167,Seafood,Smoked,Fish,"cold smoked, vacuum pack",Refrigerator,From date of purchase,Purchase date,21.0,30.0
+FK0286,167,Seafood,Smoked,Fish,"cold smoked, vacuum pack",Freezer,From date of purchase,Purchase date,270.0,360.0
+FK0287,168,Vegetarian Proteins,Not determined,Tofu,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0288,168,Vegetarian Proteins,Not determined,Tofu,Not determined,Freezer,From date of purchase,Purchase date,150.0,150.0
+FK0289,169,Vegetarian Proteins,Not determined,Miso,Not determined,Refrigerator,From date of purchase,Purchase date,365.0,365.0
+FK0290,170,Vegetarian Proteins,Not determined,Soy flour,full-fat,Refrigerator,From date of purchase,Purchase date,180.0,180.0
+FK0291,172,Vegetarian Proteins,Not determined,Re-hydrated textured soy protein,(TSP),Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0292,173,Deli & Prepared Foods,Not determined,Leftovers,"with meat, fish, poultry, or egg",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0293,173,Deli & Prepared Foods,Not determined,Leftovers,"with meat, fish, poultry, or egg",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0294,174,Deli & Prepared Foods,Not determined,Leftovers,"without meat, fish, poultry, or egg (such as cooked vegitables, rice, or potatoes)",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0295,174,Deli & Prepared Foods,Not determined,Leftovers,"without meat, fish, poultry, or egg (such as cooked vegitables, rice, or potatoes)",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0296,175,Deli & Prepared Foods,Not determined,Leftovers,pizza,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0297,175,Deli & Prepared Foods,Not determined,Leftovers,pizza,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0298,176,Deli & Prepared Foods,Not determined,Commercial brand vacuum-packed dinners,with USDA seal,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0299,177,Deli & Prepared Foods,Not determined,Cooked pasta,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,5.0
+FK0300,177,Deli & Prepared Foods,Not determined,Cooked pasta,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0301,178,Deli & Prepared Foods,Not determined,Cooked rice,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,4.0,6.0
+FK0302,178,Deli & Prepared Foods,Not determined,Cooked rice,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0303,179,Deli & Prepared Foods,Not determined,"Fruit, cut",Not determined,Refrigerator,After opening,Opening date,4.0,4.0
+FK0304,180,Deli & Prepared Foods,Not determined,Guacamole,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0305,180,Deli & Prepared Foods,Not determined,Guacamole,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,120.0
+FK0306,181,Deli & Prepared Foods,Not determined,Hummus,"commercial (pasteurized, with preservatives)",Refrigerator,From date of purchase,Purchase date,90.0,90.0
+FK0307,181,Deli & Prepared Foods,Not determined,Hummus,"commercial (pasteurized, with preservatives)",Refrigerator,After opening,Opening date,7.0,7.0
+FK0308,183,Deli & Prepared Foods,Not determined,Hummus,"traditional (no preservatives, not pasteurized)",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,7.0
+FK0309,184,Deli & Prepared Foods,Not determined,Luncheon meat or poultry,store-sliced,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0310,184,Deli & Prepared Foods,Not determined,Luncheon meat or poultry,store-sliced,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0311,185,Deli & Prepared Foods,Not determined,Main dishes or meals,hot or refrigerated,Refrigerator,From date of purchase,Purchase date,3.0,4.0
+FK0312,185,Deli & Prepared Foods,Not determined,Main dishes or meals,hot or refrigerated,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0313,186,Deli & Prepared Foods,Not determined,Meats,covered with gravy or broth,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0314,186,Deli & Prepared Foods,Not determined,Meats,covered with gravy or broth,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0315,187,Deli & Prepared Foods,Not determined,Olives,from olive bar,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0316,188,Deli & Prepared Foods,Not determined,Pate,Not determined,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0317,188,Deli & Prepared Foods,Not determined,Pate,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0318,192,Deli & Prepared Foods,Not determined,Luncheon meat or poultry,pre-packaged,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0319,192,Deli & Prepared Foods,Not determined,Luncheon meat or poultry,pre-packaged,Refrigerator,After opening,Opening date,3.0,5.0
+FK0320,192,Deli & Prepared Foods,Not determined,Luncheon meat or poultry,pre-packaged,Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0321,193,Deli & Prepared Foods,Not determined,"Soup, stews",Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0322,193,Deli & Prepared Foods,Not determined,"Soup, stews",Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0323,194,Deli & Prepared Foods,Not determined,Casseroles,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0324,195,Baked Goods,Bakery,Commercial bread products,"including pan breads, flat breads, rolls, and buns",Refrigerator,After opening,Opening date,14.0,21.0
+FK0325,195,Baked Goods,Bakery,Commercial bread products,"including pan breads, flat breads, rolls, and buns",Freezer,From date of purchase,Purchase date,90.0,150.0
+FK0326,196,"Grains, Beans & Pasta",Not determined,Tortillas,flour,Refrigerator,After opening,Opening date,90.0,90.0
+FK0327,196,"Grains, Beans & Pasta",Not determined,Tortillas,flour,Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0328,197,Baked Goods,Bakery,Commercial cakes and muffins,Not determined,Refrigerator,After opening,Opening date,7.0,10.0
+FK0329,197,Baked Goods,Bakery,Commercial cakes and muffins,Not determined,Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0330,198,Baked Goods,Bakery,Cheesecake,Not determined,Refrigerator,After opening,Opening date,5.0,7.0
+FK0331,198,Baked Goods,Bakery,Cheesecake,Not determined,Freezer,From date of purchase,Purchase date,90.0,180.0
+FK0332,199,Baked Goods,Bakery,Cookies,soft,Freezer,From date of purchase,Purchase date,240.0,360.0
+FK0333,200,Baked Goods,Bakery,Cookies,crispy,Freezer,From date of purchase,Purchase date,240.0,360.0
+FK0334,201,Baked Goods,Bakery,Dairy filled eclairs,Not determined,Refrigerator,After opening,Opening date,2.0,3.0
+FK0335,201,Baked Goods,Bakery,Dairy filled eclairs,Not determined,Freezer,From date of purchase,Purchase date,90.0,90.0
+FK0336,202,Baked Goods,Bakery,Doughnuts,Not determined,Refrigerator,After opening,Opening date,2.0,2.0
+FK0337,203,Baked Goods,Bakery,Fruit cake,Not determined,Refrigerator,After opening,Opening date,360.0,360.0
+FK0338,203,Baked Goods,Bakery,Fruit cake,Not determined,Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0339,204,Baked Goods,Bakery,"Pastries, danish",Not determined,Refrigerator,After opening,Opening date,420.0,420.0
+FK0340,205,Baked Goods,Bakery,Cream pies,"banana cream, coconut cream, butterscotch",Refrigerator,After opening,Opening date,3.0,4.0
+FK0341,206,Baked Goods,Bakery,Chiffon pies,"chocolate, lemon",Refrigerator,After opening,Opening date,1.0,2.0
+FK0342,207,Baked Goods,Bakery,Fruit pies,"apple, peach, blueberry, apricot, cherry, blackberry",Refrigerator,After opening,Opening date,7.0,7.0
+FK0343,207,Baked Goods,Bakery,Fruit pies,"apple, peach, blueberry, apricot, cherry, blackberry",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,240.0
+FK0344,208,Baked Goods,Bakery,Pies,mincemeat,Refrigerator,After opening,Opening date,7.0,7.0
+FK0345,208,Baked Goods,Bakery,Pies,mincemeat,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,240.0
+FK0346,209,Baked Goods,Bakery,Pies,pecan,Refrigerator,After opening,Opening date,3.0,4.0
+FK0347,209,Baked Goods,Bakery,Pies,pecan,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0348,210,Baked Goods,Bakery,Pies,pumpkin,Refrigerator,After opening,Opening date,3.0,4.0
+FK0349,210,Baked Goods,Bakery,Pies,pumpkin,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0350,211,Baked Goods,Bakery,Quiche,Not determined,Refrigerator,After opening,Opening date,3.0,5.0
+FK0351,211,Baked Goods,Bakery,Quiche,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0352,218,Baked Goods,Baking and Cooking,Cornmeal,"regular, degerminated",Refrigerator,After opening,Opening date,365.0,365.0
+FK0353,219,Baked Goods,Baking and Cooking,Cornmeal,stone ground or blue,Refrigerator,After opening,Opening date,60.0,120.0
+FK0354,222,Baked Goods,Baking and Cooking,Flour,white,Refrigerator,After opening,Opening date,365.0,365.0
+FK0355,223,Baked Goods,Baking and Cooking,Flour,whole wheat,Refrigerator,After opening,Opening date,180.0,240.0
+FK0356,224,Baked Goods,Baking and Cooking,Frosting or icing,Not determined,Refrigerator,After opening,Opening date,14.0,21.0
+FK0357,227,Baked Goods,Baking and Cooking,Oils,olive or vegetable,Refrigerator,After opening,Opening date,120.0,120.0
+FK0358,228,Baked Goods,Baking and Cooking,Nut oils,Not determined,Refrigerator,After opening,Opening date,180.0,240.0
+FK0359,231,Baked Goods,Baking and Cooking,Tamarind paste,Not determined,Refrigerator,After opening,Opening date,60.0,90.0
+FK0360,246,Baked Goods,Refrigerated Dough,Ready-to-bake pie crust,Not determined,Freezer,From date of purchase,Purchase date,60.0,60.0
+FK0361,247,Baked Goods,Refrigerated Dough,Cookie dough,Not determined,Freezer,From date of purchase,Purchase date,60.0,60.0
+FK0362,248,Produce,Fresh Fruits,Apples,Not determined,Refrigerator,From date of purchase,Purchase date,28.0,42.0
+FK0363,248,Produce,Fresh Fruits,Apples,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,240.0
+FK0364,249,Produce,Fresh Fruits,Apricots,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,2.0,5.0
+FK0365,250,Produce,Fresh Fruits,Avocados,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0366,251,Produce,Fresh Fruits,Bananas,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,3.0
+FK0367,251,Produce,Fresh Fruits,Bananas,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0368,252,Produce,Fresh Fruits,Berries,"cherries, goose berries, lychee",Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0369,252,Produce,Fresh Fruits,Berries,"cherries, goose berries, lychee",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0370,253,Produce,Fresh Fruits,Berries,"blackberries, boysenberries, currant",Refrigerator,From date of purchase,Purchase date,3.0,6.0
+FK0371,253,Produce,Fresh Fruits,Berries,"blackberries, boysenberries, currant",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0372,254,Produce,Fresh Fruits,Blueberries,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0373,254,Produce,Fresh Fruits,Blueberries,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,360.0
+FK0374,255,Produce,Fresh Fruits,Cherimoya,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,4.0,4.0
+FK0375,255,Produce,Fresh Fruits,Cherimoya,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,300.0,360.0
+FK0376,256,Produce,Fresh Fruits,Citrus fruit,"lemon, lime, orange, grapefruit, tangerines, clementines",Refrigerator,From date of purchase,Purchase date,10.0,21.0
+FK0377,257,Produce,Fresh Fruits,Coconut,shredded,Refrigerator,After opening,Opening date,240.0,240.0
+FK0378,257,Produce,Fresh Fruits,Coconut,shredded,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,365.0,365.0
+FK0379,258,Produce,Fresh Fruits,Coconuts,fresh,Refrigerator,From date of purchase,Purchase date,14.0,21.0
+FK0380,259,Produce,Fresh Fruits,Cranberries,Not determined,Refrigerator,From date of purchase,Purchase date,60.0,60.0
+FK0381,259,Produce,Fresh Fruits,Cranberries,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0382,260,Produce,Fresh Fruits,Dates,Not determined,Refrigerator,From date of purchase,Purchase date,360.0,360.0
+FK0383,260,Produce,Fresh Fruits,Dates,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,365.0,730.0
+FK0384,261,Produce,Fresh Fruits,Grapes,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0385,261,Produce,Fresh Fruits,Grapes,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,30.0
+FK0386,262,Produce,Fresh Fruits,Guava,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,2.0,4.0
+FK0387,263,Produce,Fresh Fruits,Kiwi fruit,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,6.0
+FK0388,264,Produce,Fresh Fruits,Melons,Not determined,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0389,264,Produce,Fresh Fruits,Melons,Not determined,Refrigerator,After opening,Opening date,2.0,4.0
+FK0390,264,Produce,Fresh Fruits,Melons,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,30.0
+FK0391,265,Produce,Fresh Fruits,"Papaya, mango, feijoa, passionfruit, casaha melon",Not determined,Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0392,265,Produce,Fresh Fruits,"Papaya, mango, feijoa, passionfruit, casaha melon",Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,240.0
+FK0393,266,Produce,Fresh Fruits,"Peaches, nectarines, plums, pears, sapote",Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,5.0
+FK0394,266,Produce,Fresh Fruits,"Peaches, nectarines, plums, pears, sapote",Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,60.0
+FK0395,267,Produce,Fresh Fruits,Pineapple,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,5.0,7.0
+FK0396,267,Produce,Fresh Fruits,Pineapple,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,300.0,360.0
+FK0397,268,Produce,Fresh Fruits,Plantains,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,5.0
+FK0398,268,Produce,Fresh Fruits,Plantains,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,300.0,360.0
+FK0399,269,Produce,Fresh Fruits,Pomegranate,Not determined,Refrigerator,From date of purchase,Purchase date,30.0,90.0
+FK0400,269,Produce,Fresh Fruits,Pomegranate,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,300.0,360.0
+FK0401,270,Produce,Fresh Vegetables,"Artichokes, whole",Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0402,271,Produce,Fresh Vegetables,Asparagus,Not determined,Refrigerator,From date of purchase,Purchase date,3.0,4.0
+FK0403,271,Produce,Fresh Vegetables,Asparagus,Not determined,Freezer,From date of purchase,Purchase date,150.0,150.0
+FK0404,272,Produce,Fresh Vegetables,Bamboo shoots,Not determined,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0405,272,Produce,Fresh Vegetables,Bamboo shoots,Not determined,Refrigerator,After opening,Opening date,5.0,5.0
+FK0406,273,Produce,Fresh Vegetables,Beans and peas,"green, fava, lima, soybean, wax, snow, sugar snap",Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0407,273,Produce,Fresh Vegetables,Beans and peas,"green, fava, lima, soybean, wax, snow, sugar snap",Freezer,From date of purchase,Purchase date,240.0,240.0
+FK0408,274,Produce,Fresh Vegetables,Beets,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0409,274,Produce,Fresh Vegetables,Beets,Not determined,Freezer,From date of purchase,Purchase date,180.0,240.0
+FK0410,275,Produce,Fresh Vegetables,Bok choy,Not determined,Refrigerator,From date of purchase,Purchase date,2.0,3.0
+FK0411,275,Produce,Fresh Vegetables,Bok choy,Not determined,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0412,276,Produce,Fresh Vegetables,Broccoli and broccoli raab (rapini),Not determined,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0413,276,Produce,Fresh Vegetables,Broccoli and broccoli raab (rapini),Not determined,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0414,277,Produce,Fresh Vegetables,Brussels sprouts,Not determined,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0415,277,Produce,Fresh Vegetables,Brussels sprouts,Not determined,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0416,278,Produce,Fresh Vegetables,Cabbage,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0417,278,Produce,Fresh Vegetables,Cabbage,Not determined,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0418,279,Produce,Fresh Vegetables,"Carrots, parsnips",Not determined,Refrigerator,From date of purchase,Purchase date,14.0,21.0
+FK0419,279,Produce,Fresh Vegetables,"Carrots, parsnips",Not determined,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0420,280,Produce,Fresh Vegetables,Cauliflower,Not determined,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0421,280,Produce,Fresh Vegetables,Cauliflower,Not determined,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0422,281,Produce,Fresh Vegetables,Celery,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0423,281,Produce,Fresh Vegetables,Celery,Not determined,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0424,282,Produce,Fresh Vegetables,Corn on the cob,Not determined,Refrigerator,From date of purchase,Purchase date,1.0,2.0
+FK0425,282,Produce,Fresh Vegetables,Corn on the cob,Not determined,Freezer,From date of purchase,Purchase date,240.0,240.0
+FK0426,283,Produce,Fresh Vegetables,Cucumbers,Not determined,Refrigerator,From date of purchase,Purchase date,4.0,6.0
+FK0427,284,Produce,Fresh Vegetables,Eggplant,Not determined,Refrigerator,From date of purchase,Purchase date,4.0,7.0
+FK0428,284,Produce,Fresh Vegetables,Eggplant,Not determined,Freezer,From date of purchase,Purchase date,180.0,240.0
+FK0429,285,Produce,Fresh Vegetables,Garlic,Not determined,Refrigerator,From date of purchase,Purchase date,3.0,14.0
+FK0430,285,Produce,Fresh Vegetables,Garlic,Not determined,Freezer,From date of purchase,Purchase date,30.0,30.0
+FK0431,286,Produce,Fresh Vegetables,Ginger root,Not determined,Refrigerator,From date of purchase,Purchase date,14.0,21.0
+FK0432,286,Produce,Fresh Vegetables,Ginger root,Not determined,Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0433,287,Produce,Fresh Vegetables,Greens,Not determined,Refrigerator,From date of purchase,Purchase date,1.0,4.0
+FK0434,287,Produce,Fresh Vegetables,Greens,Not determined,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0435,288,Produce,Fresh Vegetables,Herbs,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,10.0
+FK0436,288,Produce,Fresh Vegetables,Herbs,Not determined,Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0437,289,Produce,Fresh Vegetables,Leeks,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0438,289,Produce,Fresh Vegetables,Leeks,Not determined,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0439,290,Produce,Fresh Vegetables,Lettuce,"iceberg, romaine",Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0440,291,Produce,Fresh Vegetables,Lettuce,"leaf, spinach",Refrigerator,From date of purchase,Purchase date,3.0,7.0
+FK0441,292,Produce,Fresh Vegetables,Mushrooms,Not determined,Refrigerator,From date of purchase,Purchase date,3.0,7.0
+FK0442,292,Produce,Fresh Vegetables,Mushrooms,Not determined,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0443,293,Produce,Fresh Vegetables,Okra,Not determined,Refrigerator,From date of purchase,Purchase date,2.0,3.0
+FK0444,293,Produce,Fresh Vegetables,Okra,Not determined,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0445,294,Produce,Fresh Vegetables,Onions,"yellow, white, red, etc.",Refrigerator,From date of purchase,Purchase date,60.0,60.0
+FK0446,294,Produce,Fresh Vegetables,Onions,"yellow, white, red, etc.",Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0447,295,Produce,Fresh Vegetables,Onions,spring or green,Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0448,295,Produce,Fresh Vegetables,Onions,spring or green,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0449,296,Produce,Fresh Vegetables,Peppers,Not determined,Refrigerator,From date of purchase,Purchase date,4.0,14.0
+FK0450,296,Produce,Fresh Vegetables,Peppers,Not determined,Freezer,From date of purchase,Purchase date,180.0,240.0
+FK0451,297,Produce,Fresh Vegetables,Potatoes,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0452,297,Produce,Fresh Vegetables,Potatoes,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,300.0,360.0
+FK0453,298,Produce,Fresh Vegetables,Pumpkins,Not determined,Refrigerator,From date of purchase,Purchase date,90.0,150.0
+FK0454,299,Produce,Fresh Vegetables,Radishes,Not determined,Refrigerator,From date of purchase,Purchase date,10.0,14.0
+FK0455,300,Produce,Fresh Vegetables,Rhubarb,Not determined,Refrigerator,From date of purchase,Purchase date,3.0,7.0
+FK0456,301,Produce,Fresh Vegetables,Rutabagas,Not determined,Refrigerator,From date of purchase,Purchase date,14.0,21.0
+FK0457,301,Produce,Fresh Vegetables,Rutabagas,Not determined,Freezer,From date of purchase,Purchase date,240.0,300.0
+FK0458,302,Produce,Fresh Vegetables,Squash,summer and zucchini,Refrigerator,From date of purchase,Purchase date,4.0,5.0
+FK0459,302,Produce,Fresh Vegetables,Squash,summer and zucchini,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0460,303,Produce,Fresh Vegetables,Squash,winter,Refrigerator,From date of purchase,Purchase date,30.0,90.0
+FK0461,303,Produce,Fresh Vegetables,Squash,winter,Freezer,From date of purchase,Purchase date,300.0,360.0
+FK0462,304,Produce,Fresh Vegetables,Tamarind,Not determined,Refrigerator,From date of purchase,Purchase date,180.0,180.0
+FK0463,304,Produce,Fresh Vegetables,Tamarind,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,365.0,365.0
+FK0464,305,Produce,Fresh Vegetables,Taro,Not determined,Refrigerator,From date of purchase,Purchase date,2.0,3.0
+FK0465,306,Produce,Fresh Vegetables,Tomatoes,Not determined,Freezer,From date of purchase,Purchase date,60.0,60.0
+FK0466,307,Produce,Fresh Vegetables,Turnips,Not determined,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0467,307,Produce,Fresh Vegetables,Turnips,Not determined,Freezer,From date of purchase,Purchase date,240.0,300.0
+FK0468,308,Produce,Fresh Vegetables,Yuca/cassava,Not determined,Refrigerator,From date of purchase,Purchase date,3.0,3.0
+FK0469,308,Produce,Fresh Vegetables,Yuca/cassava,Not determined,Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0470,309,Food Purchased Frozen,Not determined,Dough,commercial (bread or cookie),Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0471,309,Food Purchased Frozen,Not determined,Dough,commercial (bread or cookie),Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0472,310,Food Purchased Frozen,Not determined,Egg substitutes,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0473,310,Food Purchased Frozen,Not determined,Egg substitutes,Not determined,Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0474,311,Food Purchased Frozen,Not determined,Fish,breaded,Freezer,From date of purchase,Purchase date,540.0,540.0
+FK0475,312,Food Purchased Frozen,Not determined,Fish,raw but headed and gutted,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0476,312,Food Purchased Frozen,Not determined,Fish,raw but headed and gutted,Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0477,313,Food Purchased Frozen,Not determined,Frozen potato products,"fries, hashbrowns, tater tots",Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0478,314,Food Purchased Frozen,Not determined,Frozen pretzels,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0479,314,Food Purchased Frozen,Not determined,Frozen pretzels,Not determined,Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0480,315,Food Purchased Frozen,Not determined,Fruits,"such as berries, melons",Freezer,From date of purchase,Purchase date,300.0,540.0
+FK0481,317,Food Purchased Frozen,Not determined,Ice cream,Not determined,Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0482,318,Food Purchased Frozen,Not determined,Ice pops,Not determined,Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0483,319,Food Purchased Frozen,Not determined,Juice concentrates,Not determined,Freezer,From date of purchase,Purchase date,730.0,730.0
+FK0484,320,Food Purchased Frozen,Not determined,Lobster tails,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0485,320,Food Purchased Frozen,Not determined,Lobster tails,Not determined,Freezer,From date of purchase,Purchase date,240.0,240.0
+FK0486,321,Food Purchased Frozen,Not determined,"Pancakes, waffles",Not determined,Freezer,From date of purchase,Purchase date,90.0,90.0
+FK0487,322,Food Purchased Frozen,Not determined,Sausages,uncooked,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0488,322,Food Purchased Frozen,Not determined,Sausages,uncooked,Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0489,323,Food Purchased Frozen,Not determined,Sausages,precooked,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0490,323,Food Purchased Frozen,Not determined,Sausages,precooked,Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0491,324,Food Purchased Frozen,Not determined,"Sherbet, sorbet",Not determined,Freezer,From date of purchase,Purchase date,270.0,270.0
+FK0492,325,Food Purchased Frozen,Not determined,"Shrimp, shellfish",Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0493,325,Food Purchased Frozen,Not determined,"Shrimp, shellfish",Not determined,Freezer,From date of purchase,Purchase date,360.0,540.0
+FK0494,326,Food Purchased Frozen,Not determined,Soy crumbles and hot dogs,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0495,326,Food Purchased Frozen,Not determined,Soy crumbles and hot dogs,Not determined,Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0496,327,Food Purchased Frozen,Not determined,Soy meat substitutes,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0497,327,Food Purchased Frozen,Not determined,Soy meat substitutes,Not determined,Freezer,From date of purchase,Purchase date,360.0,540.0
+FK0498,328,Food Purchased Frozen,Not determined,Tempeh,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0499,328,Food Purchased Frozen,Not determined,Tempeh,Not determined,Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0500,330,Food Purchased Frozen,Not determined,Frozen entrees,prepared meals,Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0501,331,Food Purchased Frozen,Not determined,Vegetables,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0502,331,Food Purchased Frozen,Not determined,Vegetables,Not determined,Freezer,From date of purchase,Purchase date,300.0,540.0
+FK0503,332,"Grains, Beans & Pasta",Not determined,Fresh pasta,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,1.0,2.0
+FK0504,332,"Grains, Beans & Pasta",Not determined,Fresh pasta,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,60.0
+FK0505,338,"Grains, Beans & Pasta",Not determined,Rice,white or wild,Refrigerator,After opening,Opening date,180.0,180.0
+FK0506,339,"Grains, Beans & Pasta",Not determined,Rice,brown,Refrigerator,After opening,Opening date,180.0,180.0
+FK0507,340,"Condiments, Sauces & Canned Goods",Not determined,Barbecue sauce,bottled,Refrigerator,After opening,Opening date,120.0,120.0
+FK0508,341,"Condiments, Sauces & Canned Goods",Not determined,Chutney,Not determined,Refrigerator,After opening,Opening date,30.0,60.0
+FK0509,343,"Condiments, Sauces & Canned Goods",Not determined,Dry gravy mixes,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,1.0,2.0
+FK0510,344,"Condiments, Sauces & Canned Goods",Not determined,Gravy,jars and cans,Refrigerator,After opening,Opening date,1.0,2.0
+FK0511,346,"Condiments, Sauces & Canned Goods",Not determined,Horseradish,in jar,Refrigerator,From date of purchase,Purchase date,360.0,360.0
+FK0512,346,"Condiments, Sauces & Canned Goods",Not determined,Horseradish,in jar,Refrigerator,After opening,Opening date,90.0,120.0
+FK0513,347,"Condiments, Sauces & Canned Goods",Not determined,"Jams, jellies, and preserves",Not determined,Refrigerator,After opening,Opening date,180.0,360.0
+FK0514,348,"Condiments, Sauces & Canned Goods",Not determined,"Ketchup, cocktail, or chili sauce",Not determined,Refrigerator,After opening,Opening date,180.0,180.0
+FK0515,349,"Condiments, Sauces & Canned Goods",Not determined,Marinades,Not determined,Refrigerator,After opening,Opening date,180.0,180.0
+FK0516,350,"Condiments, Sauces & Canned Goods",Not determined,Mayonnaise,commercial,Refrigerator,After opening,Opening date,60.0,60.0
+FK0517,351,"Condiments, Sauces & Canned Goods",Not determined,Mustard,Not determined,Refrigerator,After opening,Opening date,365.0,365.0
+FK0518,352,"Condiments, Sauces & Canned Goods",Not determined,Olives,black and green,Refrigerator,After opening,Opening date,14.0,14.0
+FK0519,353,"Condiments, Sauces & Canned Goods",Not determined,Pickles,Not determined,Refrigerator,After opening,Opening date,30.0,90.0
+FK0520,354,"Condiments, Sauces & Canned Goods",Not determined,Pesto,jarred,Refrigerator,From date of purchase,Purchase date,180.0,180.0
+FK0521,354,"Condiments, Sauces & Canned Goods",Not determined,Pesto,jarred,Refrigerator,After opening,Opening date,3.0,3.0
+FK0522,354,"Condiments, Sauces & Canned Goods",Not determined,Pesto,jarred,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,30.0
+FK0523,356,"Condiments, Sauces & Canned Goods",Not determined,Salad dressings,"commercial, bottled",Refrigerator,After opening,Opening date,30.0,90.0
+FK0524,357,"Condiments, Sauces & Canned Goods",Not determined,Salsa,picante and taco sauces,Refrigerator,After opening,Opening date,30.0,30.0
+FK0525,359,"Condiments, Sauces & Canned Goods",Not determined,Spaghetti sauce,in jars,Refrigerator,After opening,Opening date,4.0,4.0
+FK0526,360,"Condiments, Sauces & Canned Goods",Not determined,Soy sauce or teriyaki sauce,Not determined,Refrigerator,After opening,Opening date,30.0,30.0
+FK0527,363,Baby Food,Not determined,Jars or pouches,Not determined,Refrigerator,After opening,Opening date,2.0,3.0
+FK0528,364,Baby Food,Not determined,Fruit,Not determined,Refrigerator,After opening,Opening date,3.0,3.0
+FK0529,365,Baby Food,Not determined,Vegetables,Not determined,Refrigerator,After opening,Opening date,2.0,2.0
+FK0530,366,Baby Food,Not determined,Dinners,Not determined,Refrigerator,After opening,Opening date,2.0,2.0
+FK0531,368,Baby Food,Not determined,Formula,prepared,Refrigerator,After opening,Opening date,1.0,1.0
+FK0532,369,Baby Food,Not determined,Liquid concentrate or ready-to-feed formula,Not determined,Refrigerator,After opening,Opening date,2.0,2.0
+FK0533,370,Shelf Stable Foods,Not determined,Applesauce,commercial,Refrigerator,After opening,Opening date,7.0,10.0
+FK0534,372,Shelf Stable Foods,Not determined,Canned goods,"low acid (such as meat, poultry, fish, gravy, stew, soups, beans, carrots, corn, pasta, peas, potatoes, spinach)",Refrigerator,After opening,Opening date,3.0,4.0
+FK0535,373,Shelf Stable Foods,Not determined,Canned goods,"high acid (such as juices, fruit, pickles, sauerkraut, tomato soup, and foods in vinegar-based sauce)",Refrigerator,After opening,Opening date,5.0,7.0
+FK0536,376,Shelf Stable Foods,Not determined,Chocolate syrup,Not determined,Refrigerator,After opening,Opening date,180.0,180.0
+FK0537,377,Shelf Stable Foods,Not determined,Crackers,Not determined,Refrigerator,After opening,Opening date,90.0,120.0
+FK0538,377,Shelf Stable Foods,Not determined,Crackers,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,120.0
+FK0539,379,Shelf Stable Foods,Not determined,"Fruits, dried","raisins, apricots, mangoes, cranberries, etc.",Refrigerator,After opening,Opening date,180.0,180.0
+FK0540,383,Shelf Stable Foods,Not determined,Milk,canned evaporated or condensed,Refrigerator,After opening,Opening date,4.0,5.0
+FK0541,386,Shelf Stable Foods,Not determined,Nuts,jars or cans,Refrigerator,After opening,Opening date,120.0,180.0
+FK0542,386,Shelf Stable Foods,Not determined,Nuts,jars or cans,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,360.0
+FK0543,397,Shelf Stable Foods,Not determined,Sun dried tomatoes,jar,Refrigerator,After opening,Opening date,90.0,180.0
+FK0544,398,Shelf Stable Foods,Not determined,Syrup,Not determined,Refrigerator,After opening,Opening date,180.0,180.0
+FK0545,400,Beverages,Not determined,Coffee,whole beans,Refrigerator,After opening,Opening date,90.0,120.0
+FK0546,401,Beverages,Not determined,Coffee,"home ground, non-vacuum",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,365.0,730.0
+FK0547,404,Beverages,Not determined,"Fruit Juice in cartons, fruit drinks, punch",Not determined,Refrigerator,After opening,Opening date,8.0,12.0
+FK0548,405,Beverages,Not determined,"Juice, boxes",Not determined,Refrigerator,After opening,Opening date,8.0,12.0
+FK0549,407,Beverages,Not determined,Soda,"carbonated cola drinks, mixers, diet sodas; bottles or cans",Refrigerator,After opening,Opening date,2.0,3.0
+FK0550,408,Beverages,Not determined,Soy or rice beverage,Not determined,Refrigerator,After opening,Opening date,7.0,10.0
+FK0551,414,Produce,Fresh Fruits,Kumquats,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,21.0,21.0
+FK0552,415,Produce,Fresh Vegetables,Bagged greens,"leaf, spinach, lettuce, etc.",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,5.0
+FK0553,415,Produce,Fresh Vegetables,Bagged greens,"leaf, spinach, lettuce, etc.",Refrigerator,After opening,Opening date,2.0,2.0
+FK0554,416,"Condiments, Sauces & Canned Goods",Not determined,Tahini,Not determined,Refrigerator,After opening,Opening date,21.0,21.0
+FK0555,190,Deli & Prepared Foods,Not determined,Egg salad,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0556,191,Deli & Prepared Foods,Not determined,Potato salad,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,5.0
+FK0557,417,Deli & Prepared Foods,Not determined,Seafood salads,"(tuna salad, shrimp salad, salmon salad, mixed seafood salad, etc.)",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0558,418,Deli & Prepared Foods,Not determined,Chicken salad,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0559,419,Deli & Prepared Foods,Not determined,Ham salad,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0560,420,Deli & Prepared Foods,Not determined,Pasta salad,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,5.0
+FK0561,421,Dairy Products & Eggs,Not determined,Soy milk,Not determined,Refrigerator,After opening,Opening date,7.0,10.0
+FK0562,423,Produce,Fresh Vegetables,Kale,Not determined,Refrigerator,From date of purchase,Purchase date,3.0,5.0
+FK0563,423,Produce,Fresh Vegetables,Kale,Not determined,Freezer,From date of purchase,Purchase date,240.0,360.0
+FK0564,426,"Grains, Beans & Pasta",Not determined,Quinoa,cooked,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,6.0,7.0
+FK0565,426,"Grains, Beans & Pasta",Not determined,Quinoa,cooked,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,360.0
+FK0566,427,Dairy Products & Eggs,Not determined,Almond milk,Not determined,Refrigerator,After opening,Opening date,7.0,10.0
+FK0567,428,Dairy Products & Eggs,Not determined,Rice milk,Not determined,Refrigerator,After opening,Opening date,7.0,10.0
+FK0568,429,Dairy Products & Eggs,Not determined,Coconut milk,Not determined,Refrigerator,After opening,Opening date,7.0,10.0
+FK0569,431,Poultry,Cooked or Processed,Turkey bacon,Not determined,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0570,431,Poultry,Cooked or Processed,Turkey bacon,Not determined,Refrigerator,After opening,Opening date,7.0,7.0
+FK0571,431,Poultry,Cooked or Processed,Turkey bacon,Not determined,Freezer,From date of purchase,Purchase date,60.0,120.0
+FK0572,433,"Condiments, Sauces & Canned Goods",Not determined,Black bean sauce,Not determined,Refrigerator,After opening,Opening date,90.0,180.0
+FK0573,434,"Condiments, Sauces & Canned Goods",Not determined,Oyster sauce,Not determined,Refrigerator,After opening,Opening date,90.0,180.0
+FK0574,435,"Condiments, Sauces & Canned Goods",Not determined,Hoisin sauce,Not determined,Refrigerator,After opening,Opening date,90.0,180.0
+FK0575,436,Meat,Smoked or Processed,Pork roll,Not determined,Refrigerator,After opening,Opening date,7.0,7.0
+FK0576,437,Shelf Stable Foods,Not determined,Almonds ,shell,Refrigerator,From date of purchase,Purchase date,480.0,480.0
+FK0577,437,Shelf Stable Foods,Not determined,Almonds ,shell,Freezer,From date of purchase,Purchase date,600.0,600.0
+FK0578,438,Shelf Stable Foods,Not determined,Almonds ,no shell,Refrigerator,From date of purchase,Purchase date,240.0,240.0
+FK0579,438,Shelf Stable Foods,Not determined,Almonds ,no shell,Freezer,From date of purchase,Purchase date,300.0,300.0
+FK0580,439,Shelf Stable Foods,Not determined,Cashews,no shell,Refrigerator,From date of purchase,Purchase date,180.0,180.0
+FK0581,439,Shelf Stable Foods,Not determined,Cashews,no shell,Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0582,440,Shelf Stable Foods,Not determined,Macadamias,no shell,Refrigerator,From date of purchase,Purchase date,360.0,360.0
+FK0583,440,Shelf Stable Foods,Not determined,Macadamias,no shell,Freezer,From date of purchase,Purchase date,720.0,720.0
+FK0584,441,Shelf Stable Foods,Not determined,Peanuts,shell,Refrigerator,From date of purchase,Purchase date,360.0,360.0
+FK0585,441,Shelf Stable Foods,Not determined,Peanuts,shell,Freezer,From date of purchase,Purchase date,720.0,720.0
+FK0586,442,Shelf Stable Foods,Not determined,Peanuts,no shell,Refrigerator,From date of purchase,Purchase date,360.0,360.0
+FK0587,442,Shelf Stable Foods,Not determined,Peanuts,no shell,Freezer,From date of purchase,Purchase date,720.0,720.0
+FK0588,443,Shelf Stable Foods,Not determined,Pecans,shell,Refrigerator,From date of purchase,Purchase date,360.0,360.0
+FK0589,443,Shelf Stable Foods,Not determined,Pecans,shell,Freezer,From date of purchase,Purchase date,720.0,720.0
+FK0590,444,Shelf Stable Foods,Not determined,Pecans,no shell,Refrigerator,From date of purchase,Purchase date,270.0,270.0
+FK0591,444,Shelf Stable Foods,Not determined,Pecans,no shell,Freezer,From date of purchase,Purchase date,720.0,720.0
+FK0592,445,Shelf Stable Foods,Not determined,Pistachios,shell or no shell,Refrigerator,From date of purchase,Purchase date,360.0,360.0
+FK0593,445,Shelf Stable Foods,Not determined,Pistachios,shell or no shell,Freezer,From date of purchase,Purchase date,720.0,720.0
+FK0594,446,Shelf Stable Foods,Not determined,Walnuts,shell or no shell,Refrigerator,From date of purchase,Purchase date,270.0,360.0
+FK0595,446,Shelf Stable Foods,Not determined,Walnuts,shell or no shell,Freezer,From date of purchase,Purchase date,720.0,720.0
+FK0596,447,Beverages,Not determined,Lime juice,Not determined,Refrigerator,After opening,Opening date,60.0,60.0
+FK0597,448,Beverages,Not determined,Lemon juice,Not determined,Refrigerator,After opening,Opening date,60.0,60.0
+FK0598,449,Baked Goods,Bakery,Bagel,fresh baked,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0599,450,Baked Goods,Bakery,Bagel ,commercially frozen,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0600,451,Baked Goods,Bakery,Muffin,"homemade - including bran, blueberry, banana, corn, chocolate chip",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0601,452,Baked Goods,Bakery,Muffin,commercially packaged,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0602,455,Beverages,Not determined,Orange juice,commercially packaged carton,Refrigerator,After opening,Opening date,7.0,10.0
+FK0603,455,Beverages,Not determined,Orange juice,commercially packaged carton,Freezer,From date of purchase,Purchase date,240.0,360.0
+FK0604,456,Beverages,Not determined,Orange juice,commercially frozen concentrate,Freezer,From date of purchase,Purchase date,360.0,360.0
+FK0605,457,Beverages,Not determined,Orange juice,freshly squeezed,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,2.0,3.0
+FK0606,457,Beverages,Not determined,Orange juice,freshly squeezed,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,21.0
+FK0607,458,Shelf Stable Foods,Not determined,Roasted red peppers,jar,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,120.0,180.0
+FK0608,459,Baked Goods,Baking and Cooking,Whole wheat flour,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,730.0,730.0
+FK0609,459,Baked Goods,Baking and Cooking,Whole wheat flour,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,730.0,730.0
+FK0610,460,"Grains, Beans & Pasta",Not determined,Whole wheat bread,homemade,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0611,461,"Grains, Beans & Pasta",Not determined,Whole wheat bread,commercially baked & pre-sliced,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0612,462,Beverages,Not determined,Red wine,Not determined,Refrigerator,After opening,Opening date,1.0,3.0
+FK0613,463,Beverages,Not determined,White wine,Not determined,Refrigerator,After opening,Opening date,1.0,3.0
+FK0614,477,Dairy Products & Eggs,Not determined,Nacho cheese ,store bought,Refrigerator,After opening,Opening date,14.0,14.0
+FK0615,477,Dairy Products & Eggs,Not determined,Nacho cheese ,store bought,Freezer,From date of purchase,Purchase date,90.0,90.0
+FK0616,478,Produce,Fresh Fruits,Star fruit,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0617,478,Produce,Fresh Fruits,Star fruit,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,300.0,360.0
+FK0618,479,Produce,Fresh Fruits,Prickly pear ,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0619,479,Produce,Fresh Fruits,Prickly pear ,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,300.0,360.0
+FK0620,480,Produce,Fresh Fruits,Pitaya/dragon fruit,Not determined,Refrigerator,From date of purchase,Purchase date,14.0,21.0
+FK0621,480,Produce,Fresh Fruits,Pitaya/dragon fruit,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,300.0,360.0
+FK0622,481,Produce,Fresh Fruits,Strawberries,Not determined,Refrigerator,From date of purchase,Purchase date,2.0,3.0
+FK0623,481,Produce,Fresh Fruits,Strawberries,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,360.0
+FK0624,482,Produce,Fresh Fruits,Raspberries,Not determined,Refrigerator,From date of purchase,Purchase date,2.0,3.0
+FK0625,482,Produce,Fresh Fruits,Raspberries,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,360.0
+FK0626,483,Produce,Fresh Fruits,Cherries,Not determined,Refrigerator,From date of purchase,Purchase date,2.0,3.0
+FK0627,483,Produce,Fresh Fruits,Cherries,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,360.0
+FK0628,484,"Condiments, Sauces & Canned Goods",Not determined,Broth,homemade,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0629,484,"Condiments, Sauces & Canned Goods",Not determined,Broth,homemade,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0630,485,"Condiments, Sauces & Canned Goods",Not determined,Beef broth/stock/consommé ,commercially produced,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,7.0
+FK0631,485,"Condiments, Sauces & Canned Goods",Not determined,Beef broth/stock/consommé ,commercially produced,Refrigerator,After opening,Opening date,3.0,4.0
+FK0632,485,"Condiments, Sauces & Canned Goods",Not determined,Beef broth/stock/consommé ,commercially produced,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0633,486,"Condiments, Sauces & Canned Goods",Not determined,Chicken broth/stock/consommé ,commercially produced,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,7.0
+FK0634,486,"Condiments, Sauces & Canned Goods",Not determined,Chicken broth/stock/consommé ,commercially produced,Refrigerator,After opening,Opening date,3.0,4.0
+FK0635,486,"Condiments, Sauces & Canned Goods",Not determined,Chicken broth/stock/consommé ,commercially produced,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0636,487,"Condiments, Sauces & Canned Goods",Not determined,Vegetable stock/broth ,commercially produced,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,7.0
+FK0637,487,"Condiments, Sauces & Canned Goods",Not determined,Vegetable stock/broth ,commercially produced,Refrigerator,After opening,Opening date,3.0,4.0
+FK0638,487,"Condiments, Sauces & Canned Goods",Not determined,Vegetable stock/broth ,commercially produced,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0639,488,Shelf Stable Foods,Not determined,Peanut butter,"commercially produced, containing hydrogenated fat or other stabilizers",Refrigerator,From date of purchase,Purchase date,360.0,360.0
+FK0640,488,Shelf Stable Foods,Not determined,Peanut butter,"commercially produced, containing hydrogenated fat or other stabilizers",Refrigerator,After opening,Opening date,90.0,120.0
+FK0641,489,Shelf Stable Foods,Not determined,Peanut butter,natural,Refrigerator,From date of purchase,Purchase date,360.0,360.0
+FK0642,489,Shelf Stable Foods,Not determined,Peanut butter,natural,Refrigerator,After opening,Opening date,90.0,120.0
+FK0643,490,Dairy Products & Eggs,Not determined,Ricotta,Not determined,Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0644,490,Dairy Products & Eggs,Not determined,Ricotta,Not determined,Refrigerator,After opening,Opening date,7.0,7.0
+FK0645,491,Produce,Fresh Vegetables,Baby carrots,Not determined,Refrigerator,From date of purchase,Purchase date,28.0,28.0
+FK0646,491,Produce,Fresh Vegetables,Baby carrots,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0647,492,Produce,Fresh Vegetables,Jicama,fresh,Refrigerator,From date of purchase,Purchase date,14.0,21.0
+FK0648,493,Produce,Fresh Vegetables,Kimchi,Not determined,Refrigerator,From date of purchase,Purchase date,180.0,360.0
+FK0649,494,Produce,Fresh Vegetables,Kohlrabi,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0650,494,Produce,Fresh Vegetables,Kohlrabi,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,360.0
+FK0651,495,Produce,Fresh Fruits,Watermelon,Not determined,Refrigerator,From date of purchase,Purchase date,3.0,4.0
+FK0652,495,Produce,Fresh Fruits,Watermelon,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0653,496,Produce,Fresh Fruits,Cantaloupe,Not determined,Refrigerator,From date of purchase,Purchase date,5.0,15.0
+FK0654,496,Produce,Fresh Fruits,Cantaloupe,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0655,497,Produce,Fresh Fruits,Honeydew,Not determined,Refrigerator,From date of purchase,Purchase date,3.0,4.0
+FK0656,497,Produce,Fresh Fruits,Honeydew,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0657,498,"Grains, Beans & Pasta",Not determined,Peanuts ,"boiled, shelled",Refrigerator,After opening,Opening date,7.0,7.0
+FK0658,499,"Grains, Beans & Pasta",Not determined,Refried beans,Not determined,Refrigerator,After opening,Opening date,2.0,3.0
+FK0659,500,"Condiments, Sauces & Canned Goods",Not determined,Relish,Not determined,Refrigerator,From date of purchase,Purchase date,270.0,270.0
+FK0660,501,Shelf Stable Foods,Not determined,Tomato paste,Not determined,Refrigerator,After opening,Opening date,5.0,5.0
+FK0661,501,Shelf Stable Foods,Not determined,Tomato paste,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0662,502,Shelf Stable Foods,Not determined,Tapenade,Not determined,Refrigerator,From date of purchase,Purchase date,270.0,270.0
+FK0663,504,Shelf Stable Foods,Not determined,Flaxseed,ground,Refrigerator,From date of purchase,Purchase date,360.0,360.0
+FK0664,504,Shelf Stable Foods,Not determined,Flaxseed,ground,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0665,505,Produce,Fresh Vegetables,Lemongrass,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,9.0
+FK0666,505,Produce,Fresh Vegetables,Lemongrass,Not determined,Freezer,From date of purchase,Purchase date,180.0,180.0
+FK0667,506,Produce,Fresh Vegetables,Cilantro,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,21.0
+FK0668,507,Produce,Fresh Vegetables,Mint,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,21.0
+FK0669,509,Produce,Fresh Vegetables,Basil,fresh,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,10.0,10.0
+FK0670,510,Produce,Fresh Vegetables,Oregano,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,21.0
+FK0671,511,Produce,Fresh Vegetables,Rosemary,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,21.0
+FK0672,512,Produce,Fresh Vegetables,Chives,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,21.0
+FK0673,513,Produce,Fresh Vegetables,Thyme,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,21.0
+FK0674,514,Deli & Prepared Foods,Not determined,Turkey ,"pre-packaged, luncheon/deli meat",Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0675,514,Deli & Prepared Foods,Not determined,Turkey ,"pre-packaged, luncheon/deli meat",Refrigerator,After opening,Opening date,3.0,5.0
+FK0676,514,Deli & Prepared Foods,Not determined,Turkey ,"pre-packaged, luncheon/deli meat",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0677,515,Deli & Prepared Foods,Not determined,Ham,"pre-packaged, luncheon/deli meat",Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0678,515,Deli & Prepared Foods,Not determined,Ham,"pre-packaged, luncheon/deli meat",Refrigerator,After opening,Opening date,3.0,5.0
+FK0679,515,Deli & Prepared Foods,Not determined,Ham,"pre-packaged, luncheon/deli meat",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0680,516,Deli & Prepared Foods,Not determined,Salami ,"pre-packaged, luncheon/deli meat",Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0681,516,Deli & Prepared Foods,Not determined,Salami ,"pre-packaged, luncheon/deli meat",Refrigerator,After opening,Opening date,3.0,5.0
+FK0682,516,Deli & Prepared Foods,Not determined,Salami ,"pre-packaged, luncheon/deli meat",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0683,517,Deli & Prepared Foods,Not determined,Chicken,"pre-packaged, luncheon/deli meat",Refrigerator,From date of purchase,Purchase date,14.0,14.0
+FK0684,517,Deli & Prepared Foods,Not determined,Chicken,"pre-packaged, luncheon/deli meat",Refrigerator,After opening,Opening date,3.0,5.0
+FK0685,517,Deli & Prepared Foods,Not determined,Chicken,"pre-packaged, luncheon/deli meat",Freezer,From date of purchase,Purchase date,30.0,60.0
+FK0686,518,Deli & Prepared Foods,Not determined,Canadian bacon,whole,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,14.0
+FK0687,518,Deli & Prepared Foods,Not determined,Canadian bacon,whole,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,60.0
+FK0688,519,Deli & Prepared Foods,Not determined,Canadian bacon,sliced,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,10.0,10.0
+FK0689,519,Deli & Prepared Foods,Not determined,Canadian bacon,sliced,Refrigerator,From date of purchase,Purchase date,80.0,80.0
+FK0690,519,Deli & Prepared Foods,Not determined,Canadian bacon,sliced,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0691,521,Shelf Stable Foods,Not determined,Almond oil,Not determined,Refrigerator,From date of purchase,Purchase date,730.0,730.0
+FK0692,524,"Condiments, Sauces & Canned Goods",Not determined,Duck fat,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,30.0
+FK0693,525,"Condiments, Sauces & Canned Goods",Not determined,Bacon grease,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0694,525,"Condiments, Sauces & Canned Goods",Not determined,Bacon grease,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0695,526,"Condiments, Sauces & Canned Goods",Not determined,Frying oil,re-used,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,30.0
+FK0696,526,"Condiments, Sauces & Canned Goods",Not determined,Frying oil,re-used,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,270.0
+FK0697,534,Shelf Stable Foods,Not determined,"""Genuine"" Maple syrup","unopened, plastic",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,540.0,720.0
+FK0698,536,Beverages,Not determined,Lemon juice,fresh squeezed,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,6.0,6.0
+FK0699,536,Beverages,Not determined,Lemon juice,fresh squeezed,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0700,537,Beverages,Not determined,Apple juice,fresh squeezed,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,6.0,6.0
+FK0701,537,Beverages,Not determined,Apple juice,fresh squeezed,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0702,538,Beverages,Not determined,Carrot juice,fresh squeezed,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,6.0,6.0
+FK0703,538,Beverages,Not determined,Carrot juice,fresh squeezed,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0704,541,Beverages,Not determined,Coffee,"commercial ground, non-vacuum",Refrigerator,After opening,Opening date,30.0,30.0
+FK0705,541,Beverages,Not determined,Coffee,"commercial ground, non-vacuum",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,360.0
+FK0706,542,Baked Goods,Bakery,Macaroons,french,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0707,543,Dairy Products & Eggs,Not determined,Milk,lactose-free,Refrigerator,After opening,Opening date,7.0,7.0
+FK0708,544,Dairy Products & Eggs,Not determined,String Cheese,Not determined,Refrigerator,From date of purchase,Purchase date,150.0,150.0
+FK0709,545,Dairy Products & Eggs,Not determined,Vegan Cheddar Cheese,Not determined,Refrigerator,From date of purchase,Purchase date,120.0,120.0
+FK0710,545,Dairy Products & Eggs,Not determined,Vegan Cheddar Cheese,Not determined,Refrigerator,After opening,Opening date,3.0,7.0
+FK0711,546,Dairy Products & Eggs,Not determined,Quark,fresh cheese,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,10.0
+FK0712,547,Produce,Fresh Vegetables,Zucchini,"fresh, whole",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,7.0
+FK0713,547,Produce,Fresh Vegetables,Zucchini,"fresh, whole",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,300.0,300.0
+FK0714,548,Produce,Fresh Vegetables,Hot peppers,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,7.0
+FK0715,548,Produce,Fresh Vegetables,Hot peppers,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,270.0,270.0
+FK0716,549,Produce,Fresh Vegetables,Bean sprouts,Not determined,Refrigerator,From date of purchase,Purchase date,5.0,10.0
+FK0717,550,Produce,Fresh Vegetables,Swiss chard,Not determined,Refrigerator,From date of purchase,Purchase date,7.0,14.0
+FK0718,551,Baked Goods,Refrigerated Dough,Puff pastry,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0719,553,"Grains, Beans & Pasta",Not determined,Tortillas,corn,Refrigerator,From date of purchase,Purchase date,60.0,90.0
+FK0720,554,Baked Goods,Refrigerated Dough,Pie crust,refrigerated,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,60.0
+FK0721,558,Beverages,Not determined,Nutrition supplement drinks,canned,Refrigerator,After opening,Opening date,2.0,2.0
+FK0722,560,"Condiments, Sauces & Canned Goods",Not determined,Thai red curry paste,Not determined,Refrigerator,After opening,Opening date,5.0,5.0
+FK0723,561,Baked Goods,Baking and Cooking,Yeast,packaged,Refrigerator,After opening,Opening date,120.0,120.0
+FK0724,561,Baked Goods,Baking and Cooking,Yeast,packaged,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0725,562,Produce,Fresh Fruits,Applesauce,homemade,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,21.0,21.0
+FK0726,562,Produce,Fresh Fruits,Applesauce,homemade,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,360.0
+FK0727,563,Meat,Smoked or Processed,Pate,meat ,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,7.0
+FK0728,564,Poultry,Cooked or Processed,Pate,poultry,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,7.0
+FK0729,565,"Condiments, Sauces & Canned Goods",Not determined,Cranberry sauce,canned,Refrigerator,After opening,Opening date,7.0,14.0
+FK0730,566,"Condiments, Sauces & Canned Goods",Not determined,Cranberry sauce,homemade,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,10.0
+FK0731,568,Beverages,Not determined,Vegetable juice,"commercial, sold refrigerated",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,30.0
+FK0732,569,Beverages,Not determined,Vegetable juice,homemade,Refrigerator,After opening,Opening date,3.0,5.0
+FK0733,570,Produce,Fresh Vegetables,Marinated vegetables,in oil,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0734,571,Food Purchased Frozen,Not determined,Pizza,frozen,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0735,571,Food Purchased Frozen,Not determined,Pizza,frozen,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0736,572,Deli & Prepared Foods,Not determined,Salsa,fresh,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,4.0,7.0
+FK0737,574,Baked Goods,Bakery,Bread,homemade,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0738,575,"Grains, Beans & Pasta",Not determined,Amaranth,whole grain,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,240.0
+FK0739,576,Baked Goods,Baking and Cooking,Amaranth,"flour, meal",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,120.0,120.0
+FK0740,577,"Grains, Beans & Pasta",Not determined,Barley,whole grain,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0741,578,Baked Goods,Baking and Cooking,Barley,"flour, meal",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0742,579,"Grains, Beans & Pasta",Not determined,Buckwheat,whole grain,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,120.0,120.0
+FK0743,580,Baked Goods,Baking and Cooking,Buckwheat,"flour, meal",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,60.0
+FK0744,581,"Grains, Beans & Pasta",Not determined,Farro,whole grain,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0745,582,Baked Goods,Baking and Cooking,Farro,"flour, meal",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0746,583,"Grains, Beans & Pasta",Not determined,Millet,whole grain,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,120.0,120.0
+FK0747,584,Baked Goods,Baking and Cooking,Millet,"flour, meal",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,60.0
+FK0748,585,"Grains, Beans & Pasta",Not determined,Oats,whole grain,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,240.0
+FK0749,586,Baked Goods,Baking and Cooking,Oats,"flour, meal",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,120.0,120.0
+FK0750,587,"Grains, Beans & Pasta",Not determined,Rye,whole grain,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0751,588,Baked Goods,Baking and Cooking,Rye,"flour, meal",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0752,589,"Grains, Beans & Pasta",Not determined,Sorghum,whole grain,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,240.0
+FK0753,590,Baked Goods,Baking and Cooking,Sorghum,"flour, meal",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,120.0,120.0
+FK0754,591,"Grains, Beans & Pasta",Not determined,Spelt,whole grain,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0755,592,Baked Goods,Baking and Cooking,Spelt,"flour, meal",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0756,593,"Grains, Beans & Pasta",Not determined,Teff,whole grain,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,240.0,240.0
+FK0757,594,Baked Goods,Baking and Cooking,Teff,"flour, meal",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,120.0,120.0
+FK0758,595,Meat,Fresh,Rabbit,"whole, fresh",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,2.0,2.0
+FK0759,595,Meat,Fresh,Rabbit,"whole, fresh",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,270.0,270.0
+FK0760,596,Produce,Fresh Vegetables,Spaghetti squash,whole,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,14.0
+FK0761,597,Produce,Fresh Vegetables,Spaghetti squash,cut,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,4.0,5.0
+FK0762,599,"Condiments, Sauces & Canned Goods",Not determined,Tomato sauce,"spaghetti, pizza",Refrigerator,After opening,Opening date,3.0,5.0
+FK0763,600,Produce,Fresh Vegetables,Cherry tomatoes,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,5.0,5.0
+FK0764,601,Shelf Stable Foods,Not determined,Coconut cream,canned,Refrigerator,After opening,Opening date,4.0,4.0
+FK0765,601,Shelf Stable Foods,Not determined,Coconut cream,canned,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0766,602,Shelf Stable Foods,Not determined,Coconut milk,canned,Refrigerator,After opening,Opening date,4.0,4.0
+FK0767,602,Shelf Stable Foods,Not determined,Coconut milk,canned,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0768,603,Deli & Prepared Foods,Not determined,Coleslaw,"homemade, prepared",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,5.0
+FK0769,604,Shelf Stable Foods,Not determined,Pumpkin seeds,"raw, no shell",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0770,609,Shelf Stable Foods,Not determined,Sunflower seeds,"roasted, no shell",Refrigerator,After opening,Opening date,210.0,240.0
+FK0771,611,Produce,Fresh Vegetables,Parsley,fresh,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,2.0,3.0
+FK0772,611,Produce,Fresh Vegetables,Parsley,fresh,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,120.0
+FK0773,616,Shelf Stable Foods,Not determined,"Roasted nuts (peanuts, cashews, almonds)",Not determined,Refrigerator,After opening,Opening date,28.0,28.0
+FK0774,617,Shelf Stable Foods,Not determined,Tuna,packet,Refrigerator,After opening,Opening date,3.0,4.0
+FK0775,619,Shelf Stable Foods,Not determined,Seafood,canned,Refrigerator,After opening,Opening date,1.0,2.0
+FK0776,620,Dairy Products & Eggs,Not determined,Pimento cheese,packaged,Refrigerator,After opening,Opening date,28.0,28.0
+FK0777,621,Meat,Fresh,Bison,whole,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,5.0
+FK0778,621,Meat,Fresh,Bison,whole,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,270.0
+FK0779,622,Meat,Fresh,Bison,ground,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,1.0,2.0
+FK0780,622,Meat,Fresh,Bison,ground,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,120.0
+FK0781,623,"Condiments, Sauces & Canned Goods",Not determined,Salad dressing,creamy,Refrigerator,After opening,Opening date,21.0,28.0
+FK0782,624,"Condiments, Sauces & Canned Goods",Not determined,Salad dressing,"vinaigrette,homemade",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,21.0
+FK0783,625,"Condiments, Sauces & Canned Goods",Not determined,Salad dressing,vinaigrette,Refrigerator,After opening,Opening date,28.0,28.0
+FK0784,626,"Condiments, Sauces & Canned Goods",Not determined,Salad dressing,"dry,packaged",Refrigerator,After opening,Opening date,28.0,28.0
+FK0785,628,Dairy Products & Eggs,Not determined,Cheese Curds,"fresh, unaged",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,14.0
+FK0786,628,Dairy Products & Eggs,Not determined,Cheese Curds,"fresh, unaged",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,120.0,120.0
+FK0787,629,Deli & Prepared Foods,Not determined,Vegetable soup,homemade,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0788,629,Deli & Prepared Foods,Not determined,Vegetable soup,homemade,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0789,630,Meat,Fresh,Chorizo,fresh,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,1.0,2.0
+FK0790,630,Meat,Fresh,Chorizo,fresh,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0791,631,Meat,Smoked or Processed,Chorizo,"smoked and processed, uncooked",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,7.0
+FK0792,631,Meat,Smoked or Processed,Chorizo,"smoked and processed, uncooked",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,60.0
+FK0793,632,Meat,Smoked or Processed,Chorizo,"smoked and processed, cooked",Refrigerator,After opening,Opening date,30.0,30.0
+FK0794,632,Meat,Smoked or Processed,Chorizo,"smoked and processed, cooked",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0795,633,Shelf Stable Foods,Not determined,Beets,pickled,Refrigerator,After opening,Opening date,30.0,60.0
+FK0796,635,Baked Goods,Baking and Cooking,Cinnamon rolls,baked,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0797,638,Meat,Fresh,Bratwurst,fresh,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,2.0,3.0
+FK0798,638,Meat,Fresh,Bratwurst,fresh,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0799,639,Meat,Smoked or Processed,Bratwurst,smoked and processed,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,5.0,7.0
+FK0800,639,Meat,Smoked or Processed,Bratwurst,smoked and processed,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0801,640,Produce,Fresh Vegetables,Edamame,fresh,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,4.0,5.0
+FK0802,641,Food Purchased Frozen,Not determined,Edamame,frozen,Refrigerator,After thawing,Thawing date,7.0,7.0
+FK0803,641,Food Purchased Frozen,Not determined,Edamame,frozen,Freezer,From date of purchase,Purchase date,730.0,730.0
+FK0804,642,Shelf Stable Foods,Not determined,Edamame,"salted, dry roasted, out of pod",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0805,644,Shelf Stable Foods,Not determined,Milk ,shelf-stable,Refrigerator,After opening,Opening date,5.0,7.0
+FK0806,645,Deli & Prepared Foods,Not determined,Salsa,"homemade, fresh",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,5.0,7.0
+FK0807,645,Deli & Prepared Foods,Not determined,Salsa,"homemade, fresh",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0808,649,Dairy Products & Eggs,Not determined,Ghee,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,365.0,730.0
+FK0809,653,Shelf Stable Foods,Not determined,Pine nuts,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,90.0
+FK0810,653,Shelf Stable Foods,Not determined,Pine nuts,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,270.0,270.0
+FK0811,654,Baked Goods,Baking and Cooking,Coconut flour,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,270.0,360.0
+FK0812,654,Baked Goods,Baking and Cooking,Coconut flour,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,270.0,360.0
+FK0813,655,Shelf Stable Foods,Not determined,Pecans,chopped,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0814,655,Shelf Stable Foods,Not determined,Pecans,chopped,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,730.0,730.0
+FK0815,656,Shelf Stable Foods,Not determined,Polenta,shelf-stable,Refrigerator,After opening,Opening date,5.0,7.0
+FK0816,657,Food Purchased Frozen,Not determined,Polenta,frozen,Refrigerator,After thawing,Thawing date,5.0,5.0
+FK0817,657,Food Purchased Frozen,Not determined,Polenta,frozen,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,360.0,360.0
+FK0818,659,Shelf Stable Foods,Not determined,Milk ,ultra-pasteurized,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,90.0
+FK0819,659,Shelf Stable Foods,Not determined,Milk ,ultra-pasteurized,Refrigerator,After opening,Opening date,7.0,10.0
+FK0820,660,Beverages,Not determined,Coconut water,Not determined,Refrigerator,After opening,Opening date,1.0,2.0
+FK0821,661,Produce,Fresh Vegetables,Celery root,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,7.0,7.0
+FK0822,662,Beverages,Not determined,Apple cider,fresh,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,21.0
+FK0823,663,Beverages,Not determined,Yuzu juice,Not determined,Refrigerator,From date of purchase,Purchase date,270.0,360.0
+FK0824,663,Beverages,Not determined,Yuzu juice,Not determined,Refrigerator,After opening,Opening date,90.0,120.0
+FK0825,663,Beverages,Not determined,Yuzu juice,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,365.0,730.0
+FK0826,664,Beverages,Not determined,Yuzu,"fruit, fresh",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,5.0,7.0
+FK0827,665,Meat,Smoked or Processed,Pastrami,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,40.0,40.0
+FK0828,666,Food Purchased Frozen,Not determined,Kugel,commercial,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,365.0,365.0
+FK0829,667,Deli & Prepared Foods,Not determined,Kugel,homemade,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0830,667,Deli & Prepared Foods,Not determined,Kugel,homemade,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,30.0
+FK0831,669,"Condiments, Sauces & Canned Goods",Not determined,Balsamic vinegar,Not determined,Refrigerator,After opening,Opening date,540.0,540.0
+FK0832,670,"Condiments, Sauces & Canned Goods",Not determined,Aioli,homemade,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0833,671,"Condiments, Sauces & Canned Goods",Not determined,Salad dressing,homemade,Refrigerator,After opening,Opening date,14.0,14.0
+FK0834,673,"Condiments, Sauces & Canned Goods",Not determined,Anchovies,canned,Refrigerator,After opening,Opening date,3.0,4.0
+FK0835,673,"Condiments, Sauces & Canned Goods",Not determined,Anchovies,canned,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,60.0
+FK0836,674,Produce,Fresh Vegetables,Radicchio,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,14.0,21.0
+FK0837,675,Meat,Smoked or Processed,Prosciutto,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,60.0,90.0
+FK0838,675,Meat,Smoked or Processed,Prosciutto,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,30.0,30.0
+FK0839,676,Meat,Smoked or Processed,Ham ,"uncured, fresh, cooked",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,4.0
+FK0840,676,Meat,Smoked or Processed,Ham ,"uncured, fresh, cooked",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,90.0,120.0
+FK0841,677,Meat,Fresh,Ham ,"uncured, fresh, uncooked",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,5.0
+FK0842,677,Meat,Fresh,Ham ,"uncured, fresh, uncooked",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,180.0,180.0
+FK0843,678,Produce,Fresh Vegetables,Arugula,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,3.0,7.0
+FK0844,679,"Grains, Beans & Pasta",Not determined,Mung bean,sprouts,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,28.0,42.0
+FK0845,680,"Grains, Beans & Pasta",Not determined,Mung bean,"dry, food-grade bags",Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,365.0,365.0
+FK0846,680,"Grains, Beans & Pasta",Not determined,Mung bean,"dry, food-grade bags",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,365.0,365.0
+FK0847,682,Shelf Stable Foods,Not determined,Croutons,Not determined,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,150.0,180.0
+FK0848,682,Shelf Stable Foods,Not determined,Croutons,Not determined,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,330.0,360.0
+FK0849,683,Meat,Smoked or Processed,Bacon,uncured,Refrigerator,General / start unspecified,Use a documented storage start date; source does not specify the start event,4.0,7.0
+FK0850,683,Meat,Smoked or Processed,Bacon,uncured,Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,21.0,28.0
+FK0851,684,Shelf Stable Foods,Not determined,Mustard,"dried, ground",Freezer,General / start unspecified,Use a documented storage start date; source does not specify the start event,365.0,730.0
