@@ -19,10 +19,10 @@ import androidx.webkit.WebViewFeature;
 /** Simple native shell: all food records are packaged with the APK and stay local. */
 public class MainActivity extends Activity {
     private WebView browser;
-    private static final String HOME = "https://appassets.androidplatform.net/assets/index.html?kv=4-fridge-priority";
+    private static final String HOME = "https://appassets.androidplatform.net/assets/index.html?kv=6-ui-refresh";
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(Color.rgb(247,246,241));
+        getWindow().setStatusBarColor(Color.rgb(232,238,242));
         getWindow().getDecorView().setSystemUiVisibility(android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
@@ -36,7 +36,7 @@ public class MainActivity extends Activity {
         }
         browser = new WebView(this);
         browser.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        browser.setBackgroundColor(Color.rgb(247,246,241));
+        browser.setBackgroundColor(Color.rgb(232,238,242));
         WebSettings cfg = browser.getSettings();
         cfg.setJavaScriptEnabled(true);
         cfg.setDomStorageEnabled(true);

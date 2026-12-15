@@ -97,11 +97,11 @@ function sourceDateDescription(ctx){return ({'After opening':'Enter the date you
 function entryDateLabel(ctx){return ({'After opening':'Opening date','After thawing':'Thawing date','From date of purchase':'Purchase date','General / start unspecified':'Documented storage start date'})[ctx]||'Start date'}
 function option(value,label=value,selected=false){return `<option value="${escapeHtml(value)}" ${selected?'selected':''}>${escapeHtml(label)}</option>`}
 function layout(body){
- const titles={fridge:'Fridge',categories:'Food categories',entry:'Add food',priority:'Priority',trash:'Trash'};
+ const titles={fridge:'Fridge',categories:'Choose a category',entry:'Add food',priority:'Priority foods',trash:'Trash'};
  const canExit=page!=='fridge';
- return `<div class="app-shell"><div class="topbar"><div><div class="brandline">KULKAS VIRTUAL</div><h1>${titles[page]||'Fridge'}</h1></div><div class="top-actions">${canExit?'<button class="iconbtn exitbtn" data-action="home" aria-label="Close and return to fridge">✕</button>':''}<button class="iconbtn" aria-label="About the app" data-action="about">ⓘ</button></div></div><main class="content">${body}</main><nav class="nav-bottom" aria-label="Main navigation"><button class="navbtn ${page==='trash'?'active':''}" data-action="trash" data-drop-trash="true" aria-label="Open trash or drag food here"><span class="navicon">🗑</span>Trash${trash.length?` <span class="nav-count">${trash.length}</span>`:''}</button><button class="addbtn" data-action="browse" aria-label="Add food and browse categories">+</button><button class="navbtn ${page==='priority'?'active':''}" data-action="priority" aria-label="Open priority list"><span class="navicon">◷</span>Priority</button></nav></div>`;
+ return `<div class="app-shell"><div class="topbar"><div><div class="brandline">KULKAS VIRTUAL</div><h1>${titles[page]||'Fridge'}</h1></div><div class="top-actions"><button class="iconbtn" aria-label="About the app" data-action="about">ⓘ</button></div></div>${canExit?`<div class="content page-back-wrap"><button class="backlink" data-action="home">← Back to fridge</button></div>`:''}<main class="content">${body}</main>${page==='fridge'?`<button class="addbtn modest-fab" data-action="browse" aria-label="Add food and browse categories">+</button>`:''}</div>`;
 }
-function splashView(){return `<div class="app-shell splash-shell"><div class="splash"><div class="eyebrow">A happier way to keep track</div><div class="hero-fridge"><div class="hero-freezer">❄️</div><div class="hero-cool">🥬</div><div class="hero-handle"></div></div><h1>Fridge.</h1><p>Track food, find USDA FoodKeeper storage guidance, and see what to use first.</p><button class="primary" data-action="home">Open fridge &nbsp;→</button><div class="tiny-disclaimer">Recommended storage dates are estimates, not food-safety guarantees.</div></div></div>`}
+function splashView(){return `<div class="app-shell splash-shell"><div class="splash"><div class="eyebrow">A friendlier way to organize food</div><div class="hero-fridge"><div class="hero-freezer">❄️</div><div class="hero-cool">🥬</div><div class="hero-handle"></div></div><h1>Kulkas Virtual</h1><p>Keep track of your food, find what you need, and make the most of every shelf.</p><button class="primary" data-action="home">Open fridge &nbsp;→</button><div class="tiny-disclaimer">Recommended storage dates are estimates, not food-safety guarantees.</div></div></div>`}
 const SHELF_COUNTS={Freezer:1,Refrigerator:4};
 function shelfCount(location){return SHELF_COUNTS[location]||4;}
 function ensureShelfPositions(){
@@ -119,7 +119,8 @@ function defaultShelfFor(location){
 }
 function tileView(item){
  const icon=catIcons[item.category]||'🍽️';const label=escapeHtml(item.name),status=statusClass(item);
- return `<button type="button" draggable="true" class="food-tile" data-food-id="${escapeHtml(item.uid)}" data-action="detail" title="${label}: Best Before ${asDate(item.bestBefore)}" aria-label="${label}, Best Before ${asDate(item.bestBefore)}. Hold and drag to move."><span class="dot ${status}"></span><span class="food-emoji" aria-hidden="true">${icon}</span><div class="food-name">${label}</div><span class="food-tooltip">${label}<br>Best Before: ${asDate(item.bestBefore)}</span></button>`;
+ const statusText=status==='past'?'Check immediately / passed earliest guidance date':status==='soon'?'Check soon':'Within guidance range';
+ return `<button type="button" draggable="true" class="food-tile" data-food-id="${escapeHtml(item.uid)}" data-action="detail" title="${label}: Best Before ${asDate(item.bestBefore)} · ${statusText}" aria-label="${label}, Best Before ${asDate(item.bestBefore)}, ${statusText}. Hold and drag to move."><span class="dot ${status}"></span><span class="food-emoji" aria-hidden="true">${icon}</span><div class="food-name">${label}</div><span class="food-tooltip">${label}<br>Best Before: ${asDate(item.bestBefore)}<br>Status: ${statusText}</span></button>`;
 }
 function zoneContents(items,location){
  const all=items.filter(x=>x.location===location);
@@ -133,12 +134,17 @@ function fridgeView(){
  ensureShelfPositions();
  const soon=inventory.filter(x=>daysBetween(x.bestBefore)<=3).length;
  return layout(`<div class="fridge-summary"><span>${inventory.length} food${inventory.length===1?'':'s'} saved</span><span>${soon?`${soon} to check soon`:'No urgent items'}</span></div>
- <div class="fridge-showcase"><div class="fridge-cabinet">
+ <div class="fridge-toolbar" aria-label="Fridge quick actions">
+   <button class="quick-action priority-action" data-action="priority" aria-label="Open priority foods"><span class="quick-action-icon" aria-hidden="true">⏱️</span><span class="quick-action-main"><b>Priority foods</b><small>${soon?`${soon} to check`:'What to use first'}</small></span><span class="quick-action-chevron" aria-hidden="true">›</span></button>
+   <button class="quick-action trash-action" data-action="trash" data-drop-trash="true" aria-label="Open trash; drop food here to remove it"><span class="quick-action-icon" aria-hidden="true">🗑️</span><span class="quick-action-main"><b>Trash${trash.length?` (${trash.length})`:''}</b><small>Removed items</small></span><span class="quick-action-chevron" aria-hidden="true">›</span></button>
+ </div>
+ <div class="status-legend" aria-label="Food status legend"><span><i class="legend-dot ok"></i> Green = later than 3 days</span><span><i class="legend-dot soon"></i> Yellow = within 3 days</span><span><i class="legend-dot past"></i> Red = past earliest date</span></div>
+ <div class="fridge-showcase"><div class="pet-lane pet-lane-top" aria-hidden="true"><span class="pet food-pet berry-pet">🍓</span></div><div class="fridge-cabinet">
  <section class="storage-zone freezer" data-drop-zone="Freezer" aria-label="Freezer compartment"><div class="zone-label"><div class="zone-title">❄ FREEZER</div><span class="zone-sub">Frozen section</span></div>${zoneContents(inventory,'Freezer')}</section>
  <div class="compartment-divider" aria-hidden="true"></div>
  <section class="storage-zone refrigerator" data-drop-zone="Refrigerator" aria-label="Refrigerator compartment"><div class="zone-label"><div class="zone-title">FRIDGE</div><span class="zone-sub">Chilled shelves</span></div>${zoneContents(inventory,'Refrigerator')}</section>
- </div><div class="cabinet-feet" aria-hidden="true"><span></span><span></span></div></div>
- <p class="hint-under">Hold and drag food to any shelf · Tap to view details · Move between fridge/freezer with date confirmation.</p>`, 'fridge');
+ </div><div class="cabinet-feet" aria-hidden="true"><span></span><span></span></div><div class="pet-lane pet-lane-bottom" aria-hidden="true"><span class="pet food-pet bread-pet">🍞</span><span class="pet food-pet orange-pet">🍊</span></div></div>
+ <p class="hint-under">Hold and drag food to any shelf · Tap to view details · Moving between fridge/freezer may change the storage guidance you need.</p>`, 'fridge');
 }
 function priorityLabel(item){const n=daysBetween(item.bestBefore);return n<0?'Past earliest guidance date':n===0?'Due today':n===1?'Tomorrow':`${n} days remaining`}
 function priorityCard(item){return `<button class="priority-card" data-action="detail" data-food-id="${escapeHtml(item.uid)}"><span class="priority-emoji">${catIcons[item.category]||'🍽️'}</span><span class="priority-description"><b>${escapeHtml(item.name)}${item.variant?` — ${escapeHtml(item.variant)}`:''}</b><small>${item.location==='Freezer'?'Freezer':'Fridge'} · Earliest recommended date ${asDate(item.bestBefore)}</small></span><span class="priority-days ${statusClass(item)}">${escapeHtml(priorityLabel(item))}</span></button>`}
@@ -176,16 +182,14 @@ function aiStatus(){return `<span class="ai-status ready">✦ MiniLM required ·
 function aiControl(){return `<div class="ai-runtime-status" aria-live="polite">${aiStatus()}</div>`}
 function bootView(){
  const failed=ai.status==='failed';
- const stage=escapeHtml(ai.stage||(failed?'MiniLM could not initialize.':'Preparing the required model…'));
- const percentage=typeof ai.progress==='number'?Math.max(0,Math.min(100,Math.round(ai.progress))):null;
  return `<div class="app-shell ai-gate"><div class="ai-gate-content">
- <div class="ai-gate-mark">❄</div><div class="eyebrow">KULKAS VIRTUAL · REQUIRED AI</div>
- <h1>${failed?'MiniLM setup incomplete':'Setting up MiniLM'}</h1>
- <p>${failed?'Food search is unavailable until MiniLM is installed and working.':'Downloading and loading the English MiniLM model and its inference components before opening the app.'}</p>
- <div class="ai-gate-stage" role="status" aria-live="polite">${stage}</div>
- ${percentage===null?'':`<div class="ai-gate-progress" role="progressbar" aria-valuenow="${percentage}" aria-valuemin="0" aria-valuemax="100"><div style="width:${percentage}%"></div></div><div class="ai-gate-percent">${percentage}% of current file</div>`}
- ${failed?`<button class="primary" data-action="retry-ai">Retry MiniLM setup</button><p class="ai-gate-error">${escapeHtml(ai.reason||'Please connect to the internet and retry.')}</p>`:''}
- <p class="ai-gate-help">First launch requires internet and enough free storage for the model. Downloaded model files are cached when supported. If the download fails, the app will not switch to ordinary text search.</p>
+  <div class="ai-gate-mark" aria-hidden="true">❄</div>
+  <div class="eyebrow">KULKAS VIRTUAL</div>
+  <h1>Kulkas Virtual</h1>
+  ${failed?`<p>Unable to load Kulkas Virtual. Check your internet connection and try again.</p>
+    <button class="primary retry-button" data-action="retry-ai">Try again</button>`:
+    `<p role="status" aria-live="polite">Kulkas Virtual is loading...</p>
+     <div class="loading-progress" role="progressbar" aria-label="Loading Kulkas Virtual"><span></span></div>`}
  </div></div>`;
 }
 function categoriesView(){
@@ -193,7 +197,7 @@ function categoriesView(){
  const popularity=categories.slice().sort((a,b)=>stats[b]-stats[a]).slice(0,6);
  const rec=recents.filter(x=>categories.includes(x)).slice(0,5);
  const catCard=c=>`<button class="cat-card" data-action="category" data-category="${escapeHtml(c)}"><span class="cat-emoji">${catIcons[c]||'🍽️'}</span><span class="cat-name">${escapeHtml(c)}</span><span class="cat-count">${stats[c]} foods</span></button>`;
- return layout(`<div class="page-head"><p>Choose from all 14 categories. MiniLM searches for food names only inside the selected category.</p></div>${aiControl()}${rec.length?`<div class="section-title">Recent categories</div><div class="recent-row">${rec.map(c=>`<button class="recent-chip" data-action="category" data-category="${escapeHtml(c)}"><span>${catIcons[c]}</span>${escapeHtml(c)}</button>`).join('')}</div>`:''}<div class="section-title">Food categories</div><div class="cat-grid" id="category-grid">${categories.map(catCard).join('')}</div><div class="section-title">Popular categories</div><div class="recent-row">${popularity.map(c=>`<button class="recent-chip" data-action="category" data-category="${escapeHtml(c)}"><span>${catIcons[c]}</span>${escapeHtml(c)}</button>`).join('')}</div><div class="padbelow"></div>`);
+ return layout(`<div class="page-head"><p>Choose a category to see foods you can add.</p></div>${rec.length?`<div class="section-title">Recent categories</div><div class="recent-row">${rec.map(c=>`<button class="recent-chip" data-action="category" data-category="${escapeHtml(c)}"><span>${catIcons[c]}</span>${escapeHtml(c)}</button>`).join('')}</div>`:''}<div class="section-title">Food categories</div><div class="cat-grid" id="category-grid">${categories.map(catCard).join('')}</div><div class="section-title">Popular categories</div><div class="recent-row">${popularity.map(c=>`<button class="recent-chip" data-action="category" data-category="${escapeHtml(c)}"><span>${catIcons[c]}</span>${escapeHtml(c)}</button>`).join('')}</div><div class="padbelow"></div>`);
 }
 function selectedNameMark(){return entry.name?`<span class="selection-pill">✓ ${escapeHtml(entry.name)}</span>`:''}
 function selectedVariantMark(){return entry.variant!==null?`<span class="selection-pill">✓ ${entry.variant?escapeHtml(entry.variant):'No specific variant'}</span>`:''}
@@ -203,7 +207,7 @@ function entryView(){
  <div class="form-card"><div class="stephead">01 · Food identification</div>
  <label class="form-label" for="foodQuery">Food name</label><input class="form-control" id="foodQuery" autocomplete="off" placeholder="Search food names" value="${escapeHtml(entry.foodQuery)}">
  <div id="nameMatchResults" class="match-results"></div><span id="chosenName">${selectedNameMark()}</span>
- <div class="form-hint">Choose and confirm a FoodKeeper result. MiniLM searches only this category.</div>
+ <div class="form-hint">Choose and confirm the food that matches what you have.</div>
  ${foodHelperHtml()}
  <div style="height:18px"></div>
  <label class="form-label" for="variantQuery">Food variant <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
@@ -247,7 +251,7 @@ function formatSuggestions(results,kind){
  }
  const shown=results.filter(x=>x.score>=searchThreshold(kind)).slice(0,3);
  const action=kind==='name'?'choose-name':'choose-variant';
- target.innerHTML=shown.map(x=>`<button class="match-btn" data-action="${action}" data-value="${escapeHtml(x.label)}"><span><span class="main">${escapeHtml(x.label)}</span><span class="desc" style="display:block">MiniLM suggestion · Tap to confirm</span></span><span class="chevron">›</span></button>`).join('');
+ target.innerHTML=shown.map(x=>`<button class="match-btn" data-action="${action}" data-value="${escapeHtml(x.label)}"><span><span class="main">${escapeHtml(x.label)}</span><span class="desc" style="display:block">Suggested match · Tap to confirm</span></span><span class="chevron">›</span></button>`).join('');
 }
 
 let searchTimers={name:null,variant:null};
@@ -263,9 +267,9 @@ function refreshSearchDisplay(kind){
  const requestId=++searchSequences[kind];
  if(!q.trim()){formatSuggestions([],kind);return;}
  const target=$('#'+(kind==='name'?'nameMatchResults':'variantMatchResults'));
- if(target)target.innerHTML='<div class="form-hint" role="status">MiniLM is finding matching FoodKeeper entries…</div>';
+ if(target)target.innerHTML='<div class="form-hint" role="status">Finding matching foods…</div>';
  if(ai.status!=='ready'||!ai.extractor){
-   if(target)target.innerHTML='<div class="no-match">MiniLM is not ready.</div>';
+   if(target)target.innerHTML='<div class="no-match">Search is not ready yet.</div>';
    return;
  }
  searchTimers[kind]=setTimeout(async()=>{
@@ -334,7 +338,7 @@ function moveFood(uid,target=null,targetShelf=0){
   persist();closeModal();render();toast(`Moved to ${target==='Freezer'?'freezer':'fridge'} shelf ${targetShelf+1}. Dates recalculated.`);
  };
 }
-function about(){showDialog('About Kulkas Virtual',`<p class="modal-copy">Category-restricted food matching uses the required, pretrained English MiniLM (all-MiniLM-L6-v2), run locally once its model and runtime have loaded. If AI initialization fails, food search remains locked.</p><p class="modal-copy">USDA FoodKeeper provides the recorded refrigerator/freezer storage ranges; MiniLM never predicts shelf life. The user confirms an exact catalog record before saving it.</p><p class="modal-copy"><b>Model:</b> ${AI_MODEL_ID}. The first launch downloads model and runtime components, which are cached when the device supports it.</p><p class="modal-copy"><b>Storage dates:</b> The displayed earliest guidance endpoint is not a printed expiration date or a food-safety guarantee.</p><p class="fineprint">851 FoodKeeper records · Inventory and Trash saved locally · Arrange food on shelves freely · No grocery list</p>`,[{label:'Close'}])}
+function about(){showDialog('About Kulkas Virtual',`<p class="modal-copy">Category-restricted food matching uses the required, pretrained English MiniLM (all-MiniLM-L6-v2), run locally once its model and runtime have loaded. If AI initialization fails, food search remains locked.</p><p class="modal-copy">USDA FoodKeeper provides the recorded refrigerator/freezer storage ranges; MiniLM never predicts shelf life. The user confirms an exact catalog record before saving it.</p><p class="modal-copy"><b>Model:</b> ${AI_MODEL_ID}. The first launch downloads model and runtime components, which are cached when the device supports it.</p><p class="modal-copy"><b>Storage dates:</b> The displayed earliest guidance endpoint is not a printed expiration date or a food-safety guarantee.</p><p class="fineprint">851 FoodKeeper records · Inventory and Trash saved locally · Arrange food on shelves freely · Mascot animations stay off the fridge itself · No grocery list</p>`,[{label:'Close'}])}
 let aiInitPromise=null;
 let lastProgressUpdate=0;
 function updateAiStage(stage,progress=null){

@@ -1,20 +1,15 @@
-# Kulkas Virtual — Fridge & Priority UX update (v4)
+# Kulkas Virtual — v0.6 UI update
 
-- Removed the stray decorative grey arch above the freezer, keeping the grey cabinet frame.
-- Replaced the top title “My little fridge” with “Fridge”; splash and navigation no longer use “My fridge”.
-- Bottom dock: Trash, central + (opens all categories), Priority. Removed redundant My Fridge and Categories nav.
-- Added X close button on Categories, Add Food, Priority and Trash to return to Fridge; back arrow in Add Food still returns to categories.
-- Removed search box on the 14-category screen. Category cards, recent, popular remain.
-- Food-name helpers now randomly sample existing FoodKeeper food names on each category visit. Tap “Show different foods” to reshuffle. No fabricated foods.
-- Added shelf and order positions to local inventory. On Android touch and desktop drag, rearrange within shelves or drag to a different shelf without changing storage dates. Cross-compartment moves still require storage-context/date confirmation, with no made-up records. A Move shelf dialog supports accessible repositioning.
-- Added Trash view. Drag food to Trash or use Trash in the food detail dialog; select Used/Consumed, Spoiled, No Longer Needed or Other. Restore and permanently empty functions save locally.
-- Added Priority view grouping inventory by earliest FoodKeeper storage guidance date, with clearer statements that this is guidance, not a guaranteed spoilage/expiry date.
-- Retained required MiniLM startup/inference, optional variant handling, category restriction, and exact FoodKeeper lookup.
+- Priority foods is the prominent left action above the fridge; Trash is the prominent right action, both visibly styled.
+- One modest central + is the only bottom control and opens the unchanged category chooser.
+- Splash uses the app name **Kulkas Virtual**. No more "My little fridge" or standalone "Fridge." splash text.
+- Startup now tells the user only "Kulkas Virtual is loading..."; model download and verification remain mandatory behind the scenes. Failure offers a plain-language retry.
+- Applied palette #E8EEF2, #D6C9C9, #C7D3DD, #77B6EA, #37393A.
+- Back to fridge is a textual navigation action on secondary screens.
+- Status dots have an explicit date-based legend; they are not indicators of food safety.
+- Three small animated food emoji companions (strawberry, bread, orange) move occasionally in dedicated strips above/below the cabinet. They cannot overlap the fridge or buttons.
+- Trash remains a drop target (now the top-right action); Priority and Trash features remain functional.
+- Food-name random helpers, optional variants, strict category filtering, FoodKeeper lookup, shelf drag-and-drop, and MiniLM-required startup are preserved.
+- The service worker's cached shell asset versions now match index.html, avoiding the earlier version mismatch.
 
-## Local tests
-
-Run `node tests/test_search_and_dates.cjs`, `node tests/test_required_ai.cjs`, `node tests/test_render_smoke.cjs`, `node tests/test_variant_optional.cjs`, `node tests/test_v4_features.cjs`.
-
-## Deploy
-
-Replace the existing GitHub repository files with this project and commit to main. The GitHub Actions APK build should run automatically. Actual APK build and live on-device MiniLM inference still require testing.
+Run `node tests/test_v6_ui.cjs`, `node tests/test_search_and_dates.cjs`, `node tests/test_variant_optional.cjs`, `node tests/test_required_ai.cjs`, and `node tests/test_render_smoke.cjs`.

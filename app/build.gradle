@@ -7,8 +7,8 @@ android {
         applicationId 'com.kulkasvirtual.app'
         minSdk 24
         targetSdk 35
-        versionCode 4
-        versionName '0.4.0-fridge-priority'
+        versionCode 6
+        versionName '0.6.0-ui-refresh'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

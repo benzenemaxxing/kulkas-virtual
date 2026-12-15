@@ -1,8 +1,8 @@
-# Kulkas Virtual v0.4 — MiniLM-required Android prototype
+# Kulkas Virtual v0.6 — MiniLM-required Android prototype
 
 This repository contains the Android source and web assets, not a compiled APK. **MiniLM is required** at startup: the application downloads the `Xenova/all-MiniLM-L6-v2` model and its runtime components, runs a real 384-dimensional inference check and only then opens. There is no automatic fuzzy-search fallback. Model download/inference on Android must be tested on the target phone.
 
-## What changed in v0.4
+## What changed in v0.6
 
 - Opening screen title: **Fridge**; the unwanted decorative arch above the freezer has been removed while retaining the surrounding gray frame.
 - Bottom controls: **Trash**, centered **+** (opens category selection), and **Priority**. No separate My Fridge or Categories navigation tabs. Each secondary screen has an X to return to Fridge.
@@ -33,3 +33,6 @@ node tests/test_v4_features.cjs
 ```
 
 The test suite includes a **simulated** MiniLM runtime for startup behaviors; it does not replace real on-device inference validation. A separate browser smoke test covers category browsing, random helper refresh, shelf positioning, Priority, Trash, and Restore. The app intentionally does not guess FoodKeeper durations.
+
+## v0.6 UI changes
+See `UPDATE_NOTES.md`. The source still requires a real MiniLM inference test before the app unlocks.

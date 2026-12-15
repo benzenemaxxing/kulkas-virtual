@@ -18,3 +18,6 @@
 8. Tap food → Trash, choose reason. Open Trash and restore. Try drag-to-trash with a touch gesture.
 9. Verify X buttons return to Fridge. Bottom + returns to Categories; there is no My Fridge/Categories nav tab.
 10. Check data preservation before installing another debug APK; different GitHub debug signatures may require uninstall and erase local data.
+
+## v0.6
+Run `node tests/test_v6_ui.cjs` to verify the layout and messaging. `node tests/test_required_ai.cjs` tests the locked startup with a simulated inference runtime (not a live Android model download).

@@ -7,8 +7,8 @@ The free **GitHub Desktop** application offers the least confusing way to apply 
 1. Download and extract the **full updated Android source ZIP**.
 2. Install GitHub Desktop (free) from https://desktop.github.com/. Sign in to the same GitHub account.
 3. In GitHub Desktop choose **File → Clone repository**, select `benzenemaxxing/kulkas-virtual`, and choose a folder.
-4. Open that local cloned folder (Repository → Show in Explorer). Copy the **contents** of the extracted v0.4 source folder into the clone, replacing files of the same names. Keep all nested folders intact (including `.github`).
-5. Return to GitHub Desktop. Review changes; use summary `Update fridge, priority, trash and shelf layout`.
+4. Open that local cloned folder (Repository → Show in Explorer). Copy the **contents** of the extracted v0.6 source folder into the clone, replacing files of the same names. Keep all nested folders intact (including `.github`).
+5. Return to GitHub Desktop. Review changes; use summary `Update Kulkas Virtual palette, actions, loading screen, and food emoji pets`.
 6. Click **Commit to main → Push origin**. GitHub Actions should start building automatically.
 7. On GitHub open **Actions → Build Android debug APK**. A green run has an artifact called `KulkasVirtual-debug-apk`, containing `app-debug.apk`.
 
