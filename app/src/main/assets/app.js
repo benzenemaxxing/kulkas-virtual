@@ -35,7 +35,44 @@ function plusDays(iso,delta){const d=new Date(iso+'T12:00:00');d.setDate(d.getDa
 function asDate(iso){ if(!validDateString(iso))return '—';const [y,m,d]=iso.split('-');return `${d}/${m}/${y}`; }
 function daysBetween(iso){if(!validDateString(iso))return 0;return Math.round((new Date(iso+'T12:00:00').getTime()-new Date(todayIso()+'T12:00:00').getTime())/86400000)}
 function statusClass(item){const days=daysBetween(item.bestBefore);return days<0?'past':days<=3?'soon':'ok';}
-function persist(){kvStorage.setItem('kv-inventory',JSON.stringify(inventory));kvStorage.setItem('kv-recents',JSON.stringify(recents));kvStorage.setItem('kv-trash',JSON.stringify(trash));}
+function syncAndroidInventory(){
+ const bridge=window.KVAndroid;
+ if(!bridge||typeof bridge.saveInventory!=='function')return;
+ try{bridge.saveInventory(JSON.stringify({inventory,trash}));}catch(e){console.warn('Could not sync Android reminders',e);}
+}
+function persist(){kvStorage.setItem('kv-inventory',JSON.stringify(inventory));kvStorage.setItem('kv-recents',JSON.stringify(recents));kvStorage.setItem('kv-trash',JSON.stringify(trash));syncAndroidInventory();}
+function autoArchiveExpired(items){
+ let moved=0;
+ for(const record of items){
+  const item=inventory.find(x=>x.uid===record.uid);
+  if(!item || item.autoArchivePaused || !validDateString(item.bestBefore) || item.bestBefore!==record.bestBefore || item.bestBefore>=todayIso())continue;
+  inventory=inventory.filter(x=>x.uid!==item.uid);
+  if(!trash.some(x=>x.uid===item.uid))trash.push({...item,removedAt:new Date().toISOString(),disposalReason:'Past recommended storage date (automatically archived)',autoArchived:true});
+  moved++;
+ }
+ if(moved)persist();
+ return moved;
+}
+function reconcileAndroidReminders(){
+ const bridge=window.KVAndroid;
+ if(bridge && typeof bridge.processNow==='function'){
+  let moved=0;
+  for(let pass=0;pass<2;pass++){
+   if(pass===1)syncAndroidInventory();
+   let pending=[];
+   try{pending=JSON.parse(bridge.processNow()||'[]');}catch(e){console.warn('Android reminder check failed',e)}
+   if(!Array.isArray(pending))pending=[];
+   moved+=autoArchiveExpired(pending);
+   try{if(typeof bridge.acknowledge==='function')bridge.acknowledge(JSON.stringify(pending));}catch(e){console.warn('Reminder acknowledgement failed',e)}
+  }
+  syncAndroidInventory();
+  return moved;
+ }
+ // Browser demo: archive when open/resumed; Android background reminders require the native shell.
+ const old=inventory.filter(x=>!x.autoArchivePaused&&validDateString(x.bestBefore)&&x.bestBefore<todayIso()).map(x=>({uid:x.uid,bestBefore:x.bestBefore}));
+ return autoArchiveExpired(old);
+}
+
 function norm(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
 function unique(arr){return [...new Set(arr)]}
 function namesForCategory(category){return unique(catalog.filter(r=>r.category===category).map(r=>r.name)).sort((a,b)=>a.localeCompare(b))}
@@ -147,11 +184,11 @@ function fridgeView(){
    <span><i class="legend-dot soon" aria-hidden="true"></i> Within 3 days</span>
    <span><i class="legend-dot past" aria-hidden="true"></i> Date passed</span>
  </div>
- <div class="fridge-showcase"><div class="pet-lane pet-lane-top" aria-hidden="true"><span class="pet food-pet berry-pet">🍓</span></div><div class="fridge-cabinet">
+ <div class="fridge-showcase"><div class="pet-lane pet-lane-top" aria-hidden="true"></div><div class="fridge-cabinet">
    <section class="storage-zone freezer" data-drop-zone="Freezer" aria-label="Freezer compartment"><div class="zone-label"><div class="zone-title">❄ FREEZER</div><span class="zone-sub">Frozen section</span></div>${zoneContents(inventory,'Freezer')}</section>
    <div class="compartment-divider" aria-hidden="true"></div>
    <section class="storage-zone refrigerator" data-drop-zone="Refrigerator" aria-label="Refrigerator compartment"><div class="zone-label"><div class="zone-title">FRIDGE</div><span class="zone-sub">Scroll shelves ↓</span></div><div class="fridge-shelf-scroll" tabindex="0" aria-label="Scrollable refrigerator shelves">${zoneContents(inventory,'Refrigerator')}</div></section>
- </div><div class="cabinet-feet" aria-hidden="true"><span></span><span></span></div><div class="pet-lane pet-lane-bottom" aria-hidden="true"><span class="pet food-pet bread-pet">🍞</span><span class="pet food-pet orange-pet">🍊</span></div></div>`, 'fridge');
+ </div><div class="cabinet-feet" aria-hidden="true"><span></span><span></span></div><div class="pet-lane pet-lane-bottom" aria-hidden="true"></div></div>`, 'fridge');
 }
 function priorityLabel(item){const n=daysBetween(item.bestBefore);return n<0?'Past earliest guidance date':n===0?'Due today':n===1?'Tomorrow':`${n} days remaining`}
 function priorityCard(item){return `<button class="priority-card" data-action="detail" data-food-id="${escapeHtml(item.uid)}"><span class="priority-emoji">${catIcons[item.category]||'🍽️'}</span><span class="priority-description"><b>${escapeHtml(item.name)}${item.variant?` — ${escapeHtml(item.variant)}`:''}</b><small>${item.location==='Freezer'?'Freezer':'Fridge'} · Earliest recommended date ${asDate(item.bestBefore)}</small></span><span class="priority-days ${statusClass(item)}">${escapeHtml(priorityLabel(item))}</span></button>`}
@@ -167,7 +204,7 @@ function priorityView(){
  return layout(`<div class="focus-intro"><p>Food sorted by the <b>earliest USDA FoodKeeper recommended storage date</b>, so you know what to check first.</p><div class="focus-warning">These dates help you organize food. They do not confirm spoilage, freshness, or safety.</div></div>${body}<div class="padbelow"></div>`);
 }
 function trashView(){
- const body=trash.length?`<div class="trash-list">${trash.slice().reverse().map(item=>`<div class="trash-row"><span class="trash-emoji">${catIcons[item.category]||'🍽️'}</span><div class="trash-description"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.disposalReason||'Removed')} · ${asDate((item.removedAt||'').slice(0,10))}</small></div><button class="trash-restore" data-action="restore" data-food-id="${escapeHtml(item.uid)}">Restore</button></div>`).join('')}</div><button class="secondary wide" data-action="empty-trash" style="margin:18px 0">Empty trash permanently</button>`:`<div class="empty-focus"><span>🗑️</span><b>Trash is empty</b><p>Items you remove from the fridge will appear here, where you can restore them.</p></div>`;
+ const body=trash.length?`<div class="trash-list">${trash.slice().reverse().map(item=>`<div class="trash-row"><span class="trash-emoji">${catIcons[item.category]||'🍽️'}</span><div class="trash-description"><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.disposalReason||'Removed')} · ${asDate((item.removedAt||'').slice(0,10))}</small></div><button class="trash-restore" data-action="restore" data-food-id="${escapeHtml(item.uid)}">Restore</button></div>`).join('')}</div><button class="secondary wide" data-action="empty-trash" style="margin:18px 0">Empty trash permanently</button>`:`<div class="empty-focus"><span>🗑️</span><b>Trash is empty</b><p>Items you remove, or that pass their recommended storage date, appear here and can be restored.</p></div>`;
  return layout(`<div class="focus-intro"><p>Remove food that was used, spoiled, or is no longer needed. Restore an item if you remove it by accident.</p></div>${body}<div class="padbelow"></div>`);
 }
 function disposeFood(uid){
@@ -175,7 +212,7 @@ function disposeFood(uid){
  showDialog('Move food to trash',`<p class="modal-copy">Remove <b>${escapeHtml(item.name)}</b> from the fridge?</p><label class="form-label" for="disposalReason">Reason</label><select id="disposalReason" class="form-control"><option value="Used / consumed">Used / consumed</option><option value="Spoiled">Spoiled</option><option value="No longer needed">No longer needed</option><option value="Other">Other</option></select><p class="fineprint">This item can be restored later from Trash.</p>`,[{label:'Cancel',secondary:true},{label:'Move to trash',do:()=>{}}]);
  const root=$('#modal-root');root.querySelector('[data-modal-index="1"]').onclick=()=>{const reason=root.querySelector('#disposalReason').value;inventory=inventory.filter(x=>x.uid!==uid);trash.push({...item,removedAt:new Date().toISOString(),disposalReason:reason});persist();closeModal();render();toast(`${item.name} moved to Trash.`)};
 }
-function restoreFood(uid){const item=trash.find(x=>x.uid===uid);if(!item)return;trash=trash.filter(x=>x.uid!==uid);const restored={...item};delete restored.removedAt;delete restored.disposalReason;if(!Number.isInteger(restored.shelf))restored.shelf=defaultShelfFor(restored.location);inventory.push(restored);persist();render();toast(`${item.name} restored.`)}
+function restoreFood(uid){const item=trash.find(x=>x.uid===uid);if(!item)return;trash=trash.filter(x=>x.uid!==uid);const restored={...item,autoArchivePaused:!!item.autoArchived};delete restored.removedAt;delete restored.disposalReason;delete restored.autoArchived;if(!Number.isInteger(restored.shelf))restored.shelf=defaultShelfFor(restored.location);inventory.push(restored);persist();render();toast(`${item.name} restored.`)}
 function emptyTrash(){if(!trash.length)return;showDialog('Empty trash permanently?',`<p class="modal-copy">Permanently delete ${trash.length} item${trash.length===1?'':'s'}? This cannot be undone.</p>`,[{label:'Cancel',secondary:true},{label:'Delete permanently',do:()=>{trash=[];persist();render()}}])}
 function repositionFood(uid,location,shelf,beforeId=null){
  const item=inventory.find(x=>x.uid===uid);if(!item||item.location!==location)return;
@@ -234,13 +271,32 @@ function entryView(){
 
 function previewHtml(r){if(!r)return `<div class="form-hint" style="text-align:center;margin:17px 5px">${!entry.name?'Confirm a food name to see its storage options.':!entry.location||!entry.context?'Choose its storage location and context.':entry.variantQuery.trim()?'Confirm a suggested variant or clear the field above.':'Confirm the specific FoodKeeper variant above to show its storage recommendation.'}</div>`;if(!validDateString(entry.startDate))return `<div class="no-match">Select a valid starting date.</div>`;let min=plusDays(entry.startDate,r.minDays),max=plusDays(entry.startDate,r.maxDays);return `<div class="preview-card"><div class="date-label">Best Before (earliest guidance date)</div><div class="date-big">${asDate(min)}</div><div style="margin-top:9px;font-size:12px">FoodKeeper range: <b>${r.minDays}–${r.maxDays} days</b><br>Calculated endpoints: ${asDate(min)} – ${asDate(max)}</div><div class="fineprint" style="margin-top:9px">Not a guaranteed expiration or food-safety date. Follow packaging instructions and discard spoiled foods.</div></div>`}
 let savedShelfScroll=0;
+let petsLayer=null;
+function updatePersistentPets(){
+ if(typeof document==='undefined'||!document.body||typeof document.body.appendChild!=='function')return;
+ const cabinet=document.querySelector('.fridge-cabinet');
+ if(!petsLayer){
+  petsLayer=document.createElement('div');petsLayer.className='persistent-pets';petsLayer.setAttribute('aria-hidden','true');
+  petsLayer.innerHTML='<span class="pet berry-pet">🍓</span><span class="pet bread-pet">🍞</span><span class="pet orange-pet">🍊</span>';
+  document.body.appendChild(petsLayer);
+ }
+ if(page!=='fridge'||ai.status!=='ready'||!cabinet||typeof cabinet.getBoundingClientRect!=='function'){petsLayer.style.visibility='hidden';return;}
+ const box=cabinet.getBoundingClientRect();
+ petsLayer.style.visibility='visible';
+ const top=Math.max(12,box.top-27),bottom=Math.min((window.innerHeight||900)-50,box.bottom+8);
+ const x1=box.left+Math.max(12,box.width*.13),x2=box.left+Math.max(20,box.width*.22),x3=box.right-Math.max(35,box.width*.22);
+ const set=(q,x,y)=>{const node=petsLayer.querySelector(q);if(node){node.style.left=Math.round(x)+'px';node.style.top=Math.round(y)+'px';}};
+ set('.berry-pet',x1,top);set('.bread-pet',x2,bottom);set('.orange-pet',x3,bottom);
+}
+if(typeof window!=='undefined')window.addEventListener('resize',()=>updatePersistentPets());
 function render(){
- if(ai.status!=='ready'){$('#app').innerHTML=bootView();return;}
+ if(ai.status!=='ready'){$('#app').innerHTML=bootView();updatePersistentPets();return;}
  if(page==='fridge'){const previous=$('.fridge-shelf-scroll');if(previous)savedShelfScroll=previous.scrollTop;}
  const html=page==='splash'?splashView():page==='fridge'?fridgeView():page==='categories'?categoriesView():page==='priority'?priorityView():page==='trash'?trashView():entryView();
  $('#app').innerHTML=html;
  if(page==='fridge'){const shelfScroll=$('.fridge-shelf-scroll');if(shelfScroll)shelfScroll.scrollTop=savedShelfScroll;}
  if(page==='entry'){refreshSearchDisplay('name');refreshSearchDisplay('variant')}
+ updatePersistentPets();
 }
 function enterPage(p){if(ai.status!=='ready')return;page=p;window.scrollTo(0,0);render()}
 function chooseCategory(c){if(!categories.includes(c))return;searchSequences.name++;searchSequences.variant++;activeCategory=c;entry=freshEntry();newHelperSuggestions();recents=[c,...recents.filter(x=>x!==c)].slice(0,6);persist();enterPage('entry')}
@@ -354,7 +410,8 @@ function about(){showDialog('How to use Kulkas Virtual',
  <p><b>2.</b> Search for a food, confirm its match, then choose the storage details and date.</p>
  <p><b>3.</b> Swipe up or down <b>inside the fridge shelves</b> to see more shelves. The freezer stays at the top.</p>
  <p><b>4.</b> Hold and drag food between shelves, or tap a food item and select <b>Move shelf</b>.</p>
- <p><b>5.</b> Check <b>Priority foods</b> to see what needs attention, or use <b>Trash</b> to remove and restore items.</p>
+ <p><b>5.</b> Check <b>Priority foods</b> for food nearing its recommended storage date. Android reminders are sent at most once per calendar day when enabled.</p>
+ <p><b>6.</b> Food past its earliest recommended date is automatically moved to recoverable <b>Trash</b>. You can restore it. These dates do <b>not</b> prove that food has spoiled.</p>
  <p class="help-note">Moving food between fridge and freezer may change the recommended storage dates and requires confirmation. FoodKeeper dates are storage guidance, not a guarantee of safety or spoilage.</p></div>`,
  [{label:'Back to fridge',do:()=>enterPage('fridge')}]);}
 let aiInitPromise=null;
@@ -525,6 +582,7 @@ async function init(){
    inventory=inventory.filter(i=>i&&typeof i.name==='string'&&validDateString(i.bestBefore));
    page=kvStorage.getItem('kv-visited')==='yes'?'fridge':'splash';
    ensureShelfPositions();
+   reconcileAndroidReminders();
    // This caches first-party app files; Transformers.js separately caches model assets.
    if('serviceWorker' in navigator && location.protocol.startsWith('http')){
      try{
@@ -548,4 +606,6 @@ async function init(){
 }
 const previousEnter=enterPage;enterPage=function(p){if(p==='fridge'||p==='categories'||p==='priority'||p==='trash')kvStorage.setItem('kv-visited','yes');previousEnter(p)};
 init();
+window.kvReconcileNative=()=>{const moved=reconcileAndroidReminders();if(moved&&ai.status==='ready'){render();toast(`${moved} food item${moved===1?'':'s'} moved to Trash after the recommended date.`);}return moved;};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)window.kvReconcileNative();});
 window.kvAndroidBack=()=>{if($('#modal-root')?.innerHTML){closeModal();return true}if(page==='entry'){enterPage('categories');return true}if(['categories','priority','trash'].includes(page)){enterPage('fridge');return true}return false};

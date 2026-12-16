@@ -17,9 +17,9 @@ assert(fridge.includes('data-drop-trash="true"'),'Top Trash must support drag to
 assert(fridge.includes('aria-label="Add food and browse categories"'),'Centered plus is present');
 assert(!fridge.includes('class="nav-bottom"'),'No bottom nav tabs');
 assert(fridge.includes('4+ days left')&&fridge.includes('Within 3 days')&&fridge.includes('Date passed'));
-assert(fridge.includes('🍓')&&fridge.includes('🍞')&&fridge.includes('🍊'));
+assert(code.includes('🍓')&&code.includes('🍞')&&code.includes('🍊')); // Pets persist outside the #app redraw root
 assert(fridge.includes('pet-lane-top')&&fridge.includes('pet-lane-bottom'));
-assert((fridge.match(/class="pet food-pet/g)||[]).length===3,'Only 3 food-emoji pets');
+assert((code.match(/class=\"pet (?:berry|bread|orange)-pet/g)||[]).length===3,'Only 3 persistent food-emoji pets');
 const categories=ctx.T.setPage('categories');assert((categories.match(/class="cat-card"/g)||[]).length===14);
 assert(categories.includes('Back to fridge'));
 const css=fs.readFileSync(root+'/style.css','utf8');

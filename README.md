@@ -1,15 +1,18 @@
-# Kulkas Virtual Android prototype — v0.7
+# Kulkas Virtual — Android source (v0.8)
 
-The Android app is a Java WebView wrapper around the offline-installed HTML/CSS/JavaScript application. The food catalog ships with the APK. On startup the app **requires** the free English `all-MiniLM-L6-v2` model and its JS runtime for semantic text matching. A successful first-launch download plus real inference are required to open the app; no fuzzy-only fallback exists. FoodKeeper, not MiniLM, provides storage periods.
+Kulkas Virtual is a local-first fridge/freezer organizer with category-restricted MiniLM food search, USDA FoodKeeper storage recommendations, customizable shelves, Priority, and recoverable Trash.
 
-The UI has category-first search, optional food variants, confirmation of matching records, refrigerator/freezer tracking, independent fridge-shelf scrolling (nine shelves), Priority foods, Trash/restoration, and movable emoji food companions.
+**MiniLM is mandatory.** The app downloads its free English pretrained model on first use and verifies inference before unlocking search. The model identifies catalog foods; it does not predict storage duration. FoodKeeper's reference periods are used to calculate guidance dates.
 
-### Free APK build via GitHub
+**New in v0.8:** persistent food-emoji animations that do not reset after changing shelves; consistent page widths; Android background reminders once per calendar day at most; automatic movement of past-guidance-date items to recoverable Trash.
 
-1. Upload or push the source tree to a public GitHub repository; include the `.github` folder at the repository root.
-2. Go to GitHub → Actions → Build Android debug APK → Run workflow on `main`.
-3. Download `KulkasVirtual-debug-apk` from the successful run. Extract the ZIP and install `app-debug.apk` on Android.
+### Free Android build
 
-The workflow compiles the APK; a successful build does **not** prove that model files will download and run on an Android device. Test on hardware before distribution. MiniLM is not a food-safety classifier; display dates are storage guidance, not a guarantee of edibility.
+1. Upload this project's contents (not the ZIP) to the root of your public GitHub repository.
+2. Open **Actions → Build Android debug APK → Run workflow**.
+3. Download the artifact from the successful build, extract it, and install `app-debug.apk` on Android.
+4. Allow Android notification permission if prompted. On Android 13+, you may enable it later in **Android Settings → Apps → Kulkas Virtual → Notifications**.
 
-See `UPDATE_NOTES_v7.md` for this release's changes.
+No paid domain, server, Play Store, or AI API is required. Android notification scheduling uses WorkManager, which is subject to phone battery restrictions. The browser version cannot send the same background Android notifications.
+
+**Storage dates are guidance, not evidence of spoilage.** Foods past the earliest recommended date are moved only from the app's active inventory into recoverable Trash. See `UPDATE_NOTES_v8.md` for full details.

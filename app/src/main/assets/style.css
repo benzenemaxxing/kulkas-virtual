@@ -270,3 +270,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  .fridge-page .modest-fab{bottom:calc(7px + env(safe-area-inset-bottom))}
 }
 @media(min-width:700px){body:has(.fridge-page){padding:0!important}}
+
+/* V0.8 — persistent, unclipped, above-UI food-emoji companions. */
+.persistent-pets{position:fixed;inset:0;pointer-events:none;overflow:visible;z-index:101;visibility:hidden;isolation:isolate;}
+.persistent-pets .pet{position:absolute;bottom:auto;right:auto;font-size:23px;line-height:1.1;display:block;transform-origin:center bottom;}
+.persistent-pets .berry-pet{animation:berry-walk-v7 12s linear infinite;}
+.persistent-pets .bread-pet{animation:bread-walk-v7 16s linear infinite;}
+.persistent-pets .orange-pet{animation:orange-walk-v7 14s linear infinite;}
+@media(prefers-reduced-motion:reduce){.persistent-pets .pet{animation:none!important}}
+
+/* Keep every screen the same comfortable width; previously body flex shrink-to-fit
+   made the fridge page narrower than category pages on some Android WebViews. */
+body{display:block}
+#app{width:100%;min-height:100dvh;display:flex;justify-content:center}
+.app-shell{width:min(100%,600px);max-width:600px;flex:0 0 auto}
+.fridge-page{width:min(100%,600px);max-width:600px}
