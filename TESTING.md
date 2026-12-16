@@ -38,3 +38,6 @@ The Java/Android WorkManager code was source-reviewed but not compiled locally; 
 - In an Android browser, open Categories using the + button, choose a category, return to Categories, then Back to fridge. These page changes should slide/fade subtly (about 0.28 s).
 - Move a food between shelves; the screen should **not** play a page transition and the persistent mascots should continue moving.
 - In Android accessibility settings, enable reduced motion if supported and confirm the page transitions are suppressed.
+
+## v1.0.3
+Run `node tests/test_v9_speech.cjs`. Verify randomized first delay is 15–25 seconds and subsequent delay 50–80 seconds after the previous bubble hides. The speech stops when leaving the fridge and is not synchronized to food-shelf redraws.

@@ -2,9 +2,9 @@
 
 Kulkas Virtual is a local-first fridge/freezer organizer with mandatory category-restricted MiniLM food search, USDA FoodKeeper storage recommendations, independently scrollable shelves, Priority, and recoverable Trash.
 
-**v0.9 feature retained:** The two food-emoji companions below the refrigerator occasionally show small Clippy-style dialogue bubbles. There are 12 distinct lines when the fridge is empty and 14 templates mentioning a saved food. Their speech is decorative, not AI-generated or network-dependent. The emoji above the fridge does not speak.
+**Shimeji dialogue:** The two food-emoji companions below the refrigerator occasionally show small Clippy-style dialogue bubbles. There are 12 distinct lines when the fridge is empty and 10 templates mentioning a saved food. Their speech is decorative, not AI-generated or network-dependent. The emoji above the fridge does not speak.
 
-A first comment appears after approximately 24–40 seconds on the fridge screen. Later comments are spaced approximately 90–145 seconds apart and disappear after 3.9 seconds. Comments pause while a toast or confirmation appears and do not block any input. Shelf changes do not restart the mascot animations.
+A first comment appears after approximately 15–25 seconds on the fridge screen. Later comments are spaced approximately 50–80 seconds apart and disappear after 3.9 seconds. Comments pause while a toast or confirmation appears and do not block any input. Shelf changes do not restart the mascot animations.
 
 **MiniLM is mandatory.** The free pretrained English model is downloaded on first use and tested before food search is available. Its embedding search is used only to find an existing FoodKeeper food; dates are retrieved from the catalog, never AI-predicted. The updated web shell reuses the v0.8 model asset cache so a UI update does not intentionally force another model download.
 
@@ -22,3 +22,7 @@ Storage dates are FoodKeeper recommendations rather than proof of spoilage or fo
 
 ## v1.0.1
 Navigation transitions are horizontal-only and the bottom food emojis use ten custom food dialogue lines. See `UPDATE_NOTES_v1.0.1.md`.
+
+## v1.0.3 — speech timing
+
+The bottom food emojis now speak for the first time after 15–25 seconds on the Fridge screen and roughly every 50–80 seconds following the previous 3.9-second bubble. Their dialogue content, persistent animation, required MiniLM, FoodKeeper, and Android notifications are unchanged. No new permissions or services.

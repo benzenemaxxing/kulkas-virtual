@@ -1,9 +1,9 @@
 /* Kulkas Virtual: cache model/runtime resources only after successful network fetch.
    First-party shell assets use network-first to prevent stale code bypassing AI gate. */
-const SHELL_CACHE='kulkas-shell-v12-icon-update';
+const SHELL_CACHE='kulkas-shell-v13-dialog-timing';
 const AI_CACHE='kulkas-minilm-assets-v8';
-const SHELL=['./','./index.html','./style.css?v=12-icon-update',
-  './app.js?v=12-icon-update','./catalog.json',
+const SHELL=['./','./index.html','./style.css?v=13-dialog-timing',
+  './app.js?v=13-dialog-timing','./catalog.json',
   './icon-192.png','./icon-512.png','./manifest.webmanifest'];
 self.addEventListener('install', event=>event.waitUntil(
   caches.open(SHELL_CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())

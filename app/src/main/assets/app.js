@@ -357,8 +357,8 @@ function showMascotSpeech(){
 }
 function scheduleMascotSpeech(initial){
  if(mascotSpeechTimer!==null||mascotHideTimer!==null||!mascotSpeechAvailable())return;
- // First line after 24–40 seconds; subsequent lines 90–145 seconds apart.
- const wait=initial?24000+Math.floor(Math.random()*16000):90000+Math.floor(Math.random()*55000);
+ // First line after 15–25 seconds; subsequent lines 50–80 seconds apart.
+ const wait=initial?15000+Math.floor(Math.random()*10000):50000+Math.floor(Math.random()*30000);
  mascotSpeechTimer=setTimeout(showMascotSpeech,wait);
  if(typeof mascotSpeechTimer?.unref==='function')mascotSpeechTimer.unref();
 }

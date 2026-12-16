@@ -19,6 +19,6 @@ const css=fs.readFileSync(root+'/style.css','utf8');
 assert(css.includes('kv-enter-from-right')&&css.includes('kv-enter-from-left'));
 assert(!css.includes('::view-transition-old')&&!css.includes('view-transition-name:'));
 const navCss=css.split('/* v1.0.1 — horizontal-only')[1];assert(!navCss.includes('scale(')&&!navCss.includes('translateY('));
-const html=fs.readFileSync(root+'/index.html','utf8');assert(html.includes('v=11-motion-fix'));
-const gradle=fs.readFileSync(path.resolve(root,'../../../build.gradle'),'utf8');assert(gradle.includes("versionName '1.0.1'")&&gradle.includes('versionCode 11'));
+const html=fs.readFileSync(root+'/index.html','utf8');assert(html.includes('v=13-dialog-timing'));
+const gradle=fs.readFileSync(path.resolve(root,'../../../build.gradle'),'utf8');assert(gradle.includes("versionName '1.0.3'")&&gradle.includes('versionCode 13'));
 console.log('v1.0.1 transitions verified: forward/back horizontal-only, no native snapshots, same-page redraw, reduced motion, cache and version.');
