@@ -1,39 +1,24 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
 const root=path.resolve(__dirname,'../app/src/main/assets');
-let source=fs.readFileSync(root+'/app.js','utf8').replace(/\ninit\(\);\n/,'\n');
-source+='\n;globalThis.__v10={set:(p)=>{ai.status="ready";page=p},get:()=>page,go:enterPage,render,getPending:()=>pendingPageEntrance};';
-const local={};
-let transitions=0,updates=0;
-function classes(){const s=new Set();return {add(...names){names.forEach(x=>s.add(x))},remove(...names){names.forEach(x=>s.delete(x))},contains:x=>s.has(x)};}
-const rootClasses=classes(),shellClasses=classes();
-const app={innerHTML:'',querySelector:()=>null};
-let fakePets=null;
-const doc={
-  documentElement:{classList:rootClasses},
-  querySelector(q){if(q==='#app')return app;if(q==='#app .app-shell')return {classList:shellClasses};return null},
-  querySelectorAll:()=>[],
-  addEventListener(){},
-  body:{appendChild(node){fakePets=node}},
-  createElement(){return {style:{},setAttribute(){},classList:classes(),querySelector(){return null}}},
-  startViewTransition(fn){transitions++;fn();return {finished:Promise.resolve()}}
-};
-const win={localStorage:{getItem:k=>local[k]||null,setItem:(k,v)=>{local[k]=v}},matchMedia:()=>({matches:false}),scrollTo(){},addEventListener(){},innerHeight:800,innerWidth:390};
-const context={window:win,document:doc,console,JSON,Date,Math,setTimeout,clearTimeout,navigator:{}};
-vm.createContext(context);vm.runInContext(source,context);
-const test=context.__v10;
-test.set('fridge');test.render();
-assert.strictEqual(transitions,0,'Initial render does not animate');
-test.go('categories');assert.strictEqual(test.get(),'categories');assert.strictEqual(transitions,1);assert(rootClasses.contains('kv-nav-forward'));
-test.go('priority');assert.strictEqual(test.get(),'priority');assert.strictEqual(transitions,2);
-test.render();assert.strictEqual(transitions,2,'A normal redraw does not start navigation animation');
-test.go('fridge');assert.strictEqual(test.get(),'fridge');assert.strictEqual(transitions,3);assert(rootClasses.contains('kv-nav-back'));
-test.go('fridge');assert.strictEqual(transitions,3,'Same screen is not animated');
-// Force CSS fallback for older Android WebViews.
-delete doc.startViewTransition;
-test.go('trash');assert.strictEqual(test.get(),'trash');assert(shellClasses.contains('kv-screen-enter'));assert(shellClasses.contains('kv-direction-forward'));assert.strictEqual(transitions,3);
-// Prefer-reduced-motion disables both native view transitions and CSS entrance animation.
-win.matchMedia=()=>({matches:true});test.go('fridge');assert.strictEqual(test.get(),'fridge');assert.strictEqual(test.getPending(),'');assert.strictEqual(transitions,3);
-const css=fs.readFileSync(root+'/style.css','utf8');assert(css.includes('::view-transition-old(kv-screen)'));assert(css.includes('prefers-reduced-motion:reduce'));
-const html=fs.readFileSync(root+'/index.html','utf8');assert(html.includes('app.js?v=10-transitions'));
-const gradle=fs.readFileSync(path.resolve(root,'../../../build.gradle'),'utf8');assert(gradle.includes("versionName '1.0.0'")&&gradle.includes('versionCode 10'));
-console.log('v1.0 transition checks passed: forward/back page navigation, native API, CSS fallback, redraw exclusion, reduced-motion, cache/version.');
+let src=fs.readFileSync(root+'/app.js','utf8').replace(/\ninit\(\);\n/,'\n');
+src+='\n;globalThis.__navigationTest={set:(p)=>{ai.status="ready";page=p},get:()=>page,go:enterPage,render,pending:()=>pendingPageEntrance};';
+const classSet=()=>{const s=new Set();return {add:(...args)=>args.forEach(x=>s.add(x)),remove:(...args)=>args.forEach(x=>s.delete(x)),contains:x=>s.has(x)}};
+const shellClass=classSet();const app={innerHTML:''};const local={};let nativeTransitions=0;
+const doc={documentElement:{classList:classSet()},querySelector(q){if(q==='#app')return app;if(q==='#app .app-shell')return {classList:shellClass};return null},querySelectorAll:()=>[],addEventListener(){},body:{appendChild(){}},createElement(){return {style:{},setAttribute(){},classList:classSet(),querySelector(){return null}}},startViewTransition(fn){nativeTransitions++;fn();return {finished:Promise.resolve()}}};
+const win={localStorage:{getItem:k=>local[k]||null,setItem:(k,v)=>local[k]=v},matchMedia:()=>({matches:false}),scrollTo(){},addEventListener(){},innerHeight:800,innerWidth:390};
+const c={window:win,document:doc,console,JSON,Date,Math,setTimeout,clearTimeout,navigator:{}};vm.createContext(c);vm.runInContext(src,c);
+const nav=c.__navigationTest;nav.set('fridge');nav.render();
+nav.go('categories');assert.strictEqual(nav.get(),'categories');assert(shellClass.contains('kv-direction-forward'));
+nav.go('entry');assert.strictEqual(nav.get(),'entry');assert(shellClass.contains('kv-direction-forward'));
+nav.render();assert.strictEqual(nativeTransitions,0,'No native snapshot transitions during redraw');
+nav.go('fridge');assert.strictEqual(nav.get(),'fridge');assert(shellClass.contains('kv-direction-back'));
+nav.go('fridge');assert.strictEqual(nativeTransitions,0);
+win.matchMedia=()=>({matches:true});nav.go('trash');assert.strictEqual(nav.get(),'trash');assert.strictEqual(nav.pending(),'');
+assert.strictEqual(nativeTransitions,0,'Never call heavy native screenshot/morph path');
+const css=fs.readFileSync(root+'/style.css','utf8');
+assert(css.includes('kv-enter-from-right')&&css.includes('kv-enter-from-left'));
+assert(!css.includes('::view-transition-old')&&!css.includes('view-transition-name:'));
+const navCss=css.split('/* v1.0.1 — horizontal-only')[1];assert(!navCss.includes('scale(')&&!navCss.includes('translateY('));
+const html=fs.readFileSync(root+'/index.html','utf8');assert(html.includes('v=11-motion-fix'));
+const gradle=fs.readFileSync(path.resolve(root,'../../../build.gradle'),'utf8');assert(gradle.includes("versionName '1.0.1'")&&gradle.includes('versionCode 11'));
+console.log('v1.0.1 transitions verified: forward/back horizontal-only, no native snapshots, same-page redraw, reduced motion, cache and version.');

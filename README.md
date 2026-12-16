@@ -19,3 +19,6 @@ A first comment appears after approximately 24–40 seconds on the fridge screen
 On debug builds, signatures can differ across GitHub-hosted builds. Do not uninstall a previous copy without backing up or considering locally saved foods.
 
 Storage dates are FoodKeeper recommendations rather than proof of spoilage or food safety. The Android background reminder system remains unchanged from v0.8.
+
+## v1.0.1
+Navigation transitions are horizontal-only and the bottom food emojis use ten custom food dialogue lines. See `UPDATE_NOTES_v1.0.1.md`.

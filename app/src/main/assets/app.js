@@ -19,7 +19,6 @@ let trash = safeJson(kvStorage.getItem('kv-trash'), []);
 let page = 'splash';
 // A screen transition happens only when navigating between pages, not on shelf moves.
 let pendingPageEntrance = '';
-let navigationVersion = 0;
 let activeCategory = '';
 let entry = freshEntry();
 let suppressClickUntil = 0;
@@ -278,34 +277,30 @@ let petsLayer=null;
 // The bottom food emojis may occasionally say a brief, decorative line.
 // These sentences use names already saved in the fridge; no AI generation or remote service is needed.
 const EMPTY_MASCOT_LINES = [
-  'Room for a tasty surprise!',
-  'Anyone bringing snacks?',
-  'So much shelf space!',
-  'A fresh start for the fridge!',
-  'I wonder what comes next!',
-  'Hello, empty shelves!',
-  'Maybe some fruit today?',
-  'Plenty of room to share!',
-  'I like a tidy fridge!',
-  'Waiting for a food friend!',
-  'No groceries to greet yet!',
-  'The shelves look peaceful!'
+  'Room for a tasty surprise! (˶ᵔ ᵕ ᵔ˶)',
+  'Anyone bringing snacks? (╭ರ_•́)',
+  'So much shelf space!! (..◜ᴗ◝..)',
+  'A fresh start for the fridge! ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧',
+  'I wonder what comes next! (˶ᵔ ᵕ ᵔ˶)',
+  'Hello, empty shelves! ( ദ്ദി ˙ᗜ˙ )',
+  'Maybe some fruit today? (ᵔ⤙ᵔ)',
+  'Plenty of room to share! (..◜ᴗ◝..)',
+  'I like a tidy fridge! (˶ᵔ ᵕ ᵔ˶)',
+  'Waiting for a food friend! (╥‸╥)',
+  'No groceries to greet yet!! (╭ರ_•́)',
+  'The shelves look peaceful (..◜ᴗ◝..)'
 ];
 const FOOD_MASCOT_LINES = [
-  'Hey, I like {food}!',
-  'Oh, {food}! Nice!',
-  '{food} looks cozy here!',
-  'I spy some {food}!',
-  'Good to see {food}!',
-  'Someone brought {food}!',
-  'Hello there, {food}!',
-  '{food} has a shelf now!',
-  'I noticed your {food}!',
-  'A little hello to {food}!',
-  'Look, {food} is here!',
-  '{food}? That sounds good!',
-  'Hope you enjoy {food}!',
-  '{food} joined the fridge!'
+  'omg i love {food}!',
+  'that {food} looks nice (..◜ᴗ◝..)',
+  'any plans on what to make with {food}? (╭ರ_•́)',
+  'i think i\'d make an excellent pairing with {food}! ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧',
+  'remember to keep an eye on {food}! ( ദ്ദಿ ˙ᗜ˙ )',
+  'i remember when {food} wasn\'t consumed on time once (╥‸╥)',
+  'woa!! {food}!!!',
+  'nom nom nom i love {food} (ᵔ⤙ᵔ)',
+  'can we have more of {food}? (˶ᵔ ᵕ ᵔ˶)',
+  'is {food} your favorite?'
 ];
 let mascotSpeechTimer=null;
 let mascotHideTimer=null;
@@ -410,28 +405,15 @@ function enterPage(p){
  if(ai.status!=='ready')return;
  if(page===p){render();return;}
  const direction=navigationDirection(page,p);
- const changeScreen=()=>{page=p;window.scrollTo(0,0);render();};
  const reduced=typeof window.matchMedia==='function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const root=document.documentElement;
- // Modern Chromium/Android WebView: real old/new screen transition, with pets outside
- // the transitioning shell so their animation timeline is unaffected.
- if(!reduced && typeof document.startViewTransition==='function' && root?.classList){
-  const id=++navigationVersion;
-  root.classList.remove('kv-nav-forward','kv-nav-back');
-  root.classList.add('kv-nav-'+direction);
-  let transition;
-  try{transition=document.startViewTransition(changeScreen)}catch(error){
-   root.classList.remove('kv-nav-forward','kv-nav-back');
-   pendingPageEntrance=direction;changeScreen();return;
-  }
-  const clear=()=>{if(id===navigationVersion)root.classList.remove('kv-nav-forward','kv-nav-back');};
-  if(transition?.finished&&typeof transition.finished.then==='function')transition.finished.then(clear,clear);
-  else clear();
- }else{
-  // Older WebView: a short directional fade-and-slide. No extra dependencies.
-  if(!reduced)pendingPageEntrance=direction;
-  changeScreen();
- }
+ // Lightweight, single-axis entrance: avoid snapshotting and morphing the old/new
+ // layouts, which caused a diagonal path and noticeable jank on Android WebView.
+ // Reusing the normal render path also preserves the separate shimeji layer.
+ pendingPageEntrance=reduced?'':direction;
+ page=p;
+ // Reset the page scroll immediately, not as part of the animation.
+ if(typeof window.scrollTo==='function')window.scrollTo(0,0);
+ render();
 }
 function chooseCategory(c){if(!categories.includes(c))return;searchSequences.name++;searchSequences.variant++;activeCategory=c;entry=freshEntry();newHelperSuggestions();recents=[c,...recents.filter(x=>x!==c)].slice(0,6);persist();enterPage('entry')}
 function searchCandidates(kind){if(kind==='name')return namesForCategory(activeCategory);if(!entry.name)return [];return variantsForName().filter(v=>v.length>0)}

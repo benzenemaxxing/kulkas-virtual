@@ -303,25 +303,22 @@ body{display:block}
 @media(prefers-reduced-motion:reduce){.persistent-pets .pet-speech.is-visible{animation:none!important}}
 
 
-/* v1.0 — understated Figma-like screen transitions. Only page navigation animates.
-   Food/shelf updates reuse the normal render path; bottom food emojis stay persistent. */
-.app-shell {view-transition-name:kv-screen;}
-@keyframes kv-open-forward {from {opacity:.42;transform:translate3d(24px,0,0) scale(.992)}to {opacity:1;transform:translate3d(0,0,0) scale(1)}}
-@keyframes kv-open-back {from {opacity:.42;transform:translate3d(-24px,0,0) scale(.992)}to {opacity:1;transform:translate3d(0,0,0) scale(1)}}
-.kv-screen-enter.kv-direction-forward {animation:kv-open-forward 260ms cubic-bezier(.22,.75,.2,1) both;}
-.kv-screen-enter.kv-direction-back {animation:kv-open-back 260ms cubic-bezier(.22,.75,.2,1) both;}
-@keyframes kv-old-forward {to {opacity:.15;transform:translate3d(-20px,0,0) scale(.994)}}
-@keyframes kv-new-forward {from {opacity:.18;transform:translate3d(26px,0,0) scale(.992)}}
-@keyframes kv-old-back {to {opacity:.15;transform:translate3d(20px,0,0) scale(.994)}}
-@keyframes kv-new-back {from {opacity:.18;transform:translate3d(-26px,0,0) scale(.992)}}
-html.kv-nav-forward::view-transition-old(kv-screen){animation:kv-old-forward 190ms ease-in both;}
-html.kv-nav-forward::view-transition-new(kv-screen){animation:kv-new-forward 280ms cubic-bezier(.2,.7,.2,1) both;}
-html.kv-nav-back::view-transition-old(kv-screen){animation:kv-old-back 190ms ease-in both;}
-html.kv-nav-back::view-transition-new(kv-screen){animation:kv-new-back 280ms cubic-bezier(.2,.7,.2,1) both;}
-::view-transition-group(kv-screen){animation-duration:280ms;}
+/* v1.0.1 — horizontal-only, compositor-friendly navigation.
+   Do not animate whole-page snapshot dimensions or scales. This avoids diagonal
+   motion when switching between the fixed-height fridge and taller pages. */
+@keyframes kv-enter-from-right {
+ from {opacity:.72;transform:translate3d(14px,0,0)}
+ to   {opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes kv-enter-from-left {
+ from {opacity:.72;transform:translate3d(-14px,0,0)}
+ to   {opacity:1;transform:translate3d(0,0,0)}
+}
+.kv-screen-enter {will-change:transform,opacity;backface-visibility:hidden;}
+.kv-screen-enter.kv-direction-forward {animation:kv-enter-from-right 175ms ease-out both}
+.kv-screen-enter.kv-direction-back {animation:kv-enter-from-left 175ms ease-out both}
+/* The larger kaomoji messages wrap within a short, compact dialogue bubble. */
+.persistent-pets .pet-speech {max-width:min(218px,calc(100vw - 24px));overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){
- .kv-screen-enter.kv-direction-forward,.kv-screen-enter.kv-direction-back{animation:none!important;}
- html.kv-nav-forward::view-transition-old(kv-screen),html.kv-nav-forward::view-transition-new(kv-screen),
- html.kv-nav-back::view-transition-old(kv-screen),html.kv-nav-back::view-transition-new(kv-screen){animation:none!important;}
- ::view-transition-group(kv-screen){animation-duration:0.01ms!important;}
+ .kv-screen-enter.kv-direction-forward,.kv-screen-enter.kv-direction-back{animation:none!important;will-change:auto}
 }
