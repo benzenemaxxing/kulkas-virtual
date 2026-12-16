@@ -1,6 +1,6 @@
-# Kulkas Virtual — Panduan Instalasi Android
+# Kulkas Virtual
 
-## Cara Mengunduh dan Memasang Aplikasi
+## Cara Mengunduh Kulkas Virtual
 
 1. Buka repositori GitHub Kulkas Virtual.
 2. Pilih tab **Actions**.
@@ -11,5 +11,7 @@
 7. Buka dan instal file `app-debug.apk` pada perangkat Android.
 8. Jika diperlukan, izinkan instalasi aplikasi dari sumber tidak dikenal.
 9. Buka aplikasi Kulkas Virtual.
+
+Atau, click bagian releases di bagian kanan.
 
 **Catatan:** Koneksi internet diperlukan saat penggunaan pertama untuk mengunduh model AI MiniLM.
