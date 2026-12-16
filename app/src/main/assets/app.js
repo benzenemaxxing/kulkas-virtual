@@ -17,6 +17,9 @@ let inventory = safeJson(kvStorage.getItem('kv-inventory'), []);
 let recents = safeJson(kvStorage.getItem('kv-recents'), []);
 let trash = safeJson(kvStorage.getItem('kv-trash'), []);
 let page = 'splash';
+// A screen transition happens only when navigating between pages, not on shelf moves.
+let pendingPageEntrance = '';
+let navigationVersion = 0;
 let activeCategory = '';
 let entry = freshEntry();
 let suppressClickUntil = 0;
@@ -272,21 +275,114 @@ function entryView(){
 function previewHtml(r){if(!r)return `<div class="form-hint" style="text-align:center;margin:17px 5px">${!entry.name?'Confirm a food name to see its storage options.':!entry.location||!entry.context?'Choose its storage location and context.':entry.variantQuery.trim()?'Confirm a suggested variant or clear the field above.':'Confirm the specific FoodKeeper variant above to show its storage recommendation.'}</div>`;if(!validDateString(entry.startDate))return `<div class="no-match">Select a valid starting date.</div>`;let min=plusDays(entry.startDate,r.minDays),max=plusDays(entry.startDate,r.maxDays);return `<div class="preview-card"><div class="date-label">Best Before (earliest guidance date)</div><div class="date-big">${asDate(min)}</div><div style="margin-top:9px;font-size:12px">FoodKeeper range: <b>${r.minDays}–${r.maxDays} days</b><br>Calculated endpoints: ${asDate(min)} – ${asDate(max)}</div><div class="fineprint" style="margin-top:9px">Not a guaranteed expiration or food-safety date. Follow packaging instructions and discard spoiled foods.</div></div>`}
 let savedShelfScroll=0;
 let petsLayer=null;
+// The bottom food emojis may occasionally say a brief, decorative line.
+// These sentences use names already saved in the fridge; no AI generation or remote service is needed.
+const EMPTY_MASCOT_LINES = [
+  'Room for a tasty surprise!',
+  'Anyone bringing snacks?',
+  'So much shelf space!',
+  'A fresh start for the fridge!',
+  'I wonder what comes next!',
+  'Hello, empty shelves!',
+  'Maybe some fruit today?',
+  'Plenty of room to share!',
+  'I like a tidy fridge!',
+  'Waiting for a food friend!',
+  'No groceries to greet yet!',
+  'The shelves look peaceful!'
+];
+const FOOD_MASCOT_LINES = [
+  'Hey, I like {food}!',
+  'Oh, {food}! Nice!',
+  '{food} looks cozy here!',
+  'I spy some {food}!',
+  'Good to see {food}!',
+  'Someone brought {food}!',
+  'Hello there, {food}!',
+  '{food} has a shelf now!',
+  'I noticed your {food}!',
+  'A little hello to {food}!',
+  'Look, {food} is here!',
+  '{food}? That sounds good!',
+  'Hope you enjoy {food}!',
+  '{food} joined the fridge!'
+];
+let mascotSpeechTimer=null;
+let mascotHideTimer=null;
+let mascotLastLine='';
+let mascotSpeaker=null;
+function mascotSpeechAvailable(){
+ return ai.status==='ready'&&page==='fridge'&&petsLayer?.style.visibility==='visible';
+}
+function hideMascotSpeech(){
+ if(mascotHideTimer!==null){clearTimeout(mascotHideTimer);mascotHideTimer=null;}
+ if(!petsLayer)return;
+ const speech=petsLayer.querySelector('.pet-speech');
+ if(speech){speech.classList.remove('is-visible');speech.setAttribute('aria-hidden','true');}
+ if(mascotSpeaker?.classList)mascotSpeaker.classList.remove('pet-chatting');
+ mascotSpeaker=null;
+}
+function nextMascotLine(){
+ const item=inventory.length?inventory[Math.floor(Math.random()*inventory.length)]:null;
+ const pool=item?FOOD_MASCOT_LINES:EMPTY_MASCOT_LINES;
+ let chosen=pool[Math.floor(Math.random()*pool.length)];
+ if(pool.length>1&&chosen===mascotLastLine){
+  const index=pool.indexOf(chosen);chosen=pool[(index+1+Math.floor(Math.random()*(pool.length-1)))%pool.length];
+ }
+ mascotLastLine=chosen;
+ if(!item)return chosen;
+ const name=String(item.name||'food').trim().slice(0,24)+(String(item.name||'').length>24?'…':'');
+ return chosen.replace('{food}',name);
+}
+function showMascotSpeech(){
+ mascotSpeechTimer=null;
+ if(!mascotSpeechAvailable())return;
+ const speech=petsLayer.querySelector('.pet-speech');
+ const speakers=['.bread-pet','.orange-pet'].map(q=>petsLayer.querySelector(q)).filter(Boolean);
+ if(!speech||!speakers.length||typeof speech.getBoundingClientRect!=='function'){
+  scheduleMascotSpeech(false);return;
+ }
+ const speaker=speakers[Math.floor(Math.random()*speakers.length)];
+ if(typeof speaker.getBoundingClientRect!=='function'){
+  scheduleMascotSpeech(false);return;
+ }
+ mascotSpeaker=speaker;
+ if(speaker.classList)speaker.classList.add('pet-chatting');
+ speech.textContent=nextMascotLine(); // textContent prevents catalog names becoming HTML.
+ speech.style.left='0px';speech.style.top='0px';
+ speech.classList.add('is-visible');speech.setAttribute('aria-hidden','false');
+ const box=speaker.getBoundingClientRect(),dialog=speech.getBoundingClientRect();
+ const width=window.innerWidth||400;
+ // Keep the speech bubble within the viewport, even on narrow Android screens.
+ const x=Math.max(9,Math.min(width-dialog.width-9,box.left+box.width/2-dialog.width/2));
+ const y=Math.max(12,box.top-dialog.height-13);
+ speech.style.left=Math.round(x)+'px';speech.style.top=Math.round(y)+'px';
+ mascotHideTimer=setTimeout(()=>{hideMascotSpeech();scheduleMascotSpeech(false);},3900);
+ if(typeof mascotHideTimer?.unref==='function')mascotHideTimer.unref();
+}
+function scheduleMascotSpeech(initial){
+ if(mascotSpeechTimer!==null||mascotHideTimer!==null||!mascotSpeechAvailable())return;
+ // First line after 24–40 seconds; subsequent lines 90–145 seconds apart.
+ const wait=initial?24000+Math.floor(Math.random()*16000):90000+Math.floor(Math.random()*55000);
+ mascotSpeechTimer=setTimeout(showMascotSpeech,wait);
+ if(typeof mascotSpeechTimer?.unref==='function')mascotSpeechTimer.unref();
+}
 function updatePersistentPets(){
  if(typeof document==='undefined'||!document.body||typeof document.body.appendChild!=='function')return;
  const cabinet=document.querySelector('.fridge-cabinet');
  if(!petsLayer){
   petsLayer=document.createElement('div');petsLayer.className='persistent-pets';petsLayer.setAttribute('aria-hidden','true');
-  petsLayer.innerHTML='<span class="pet berry-pet">🍓</span><span class="pet bread-pet">🍞</span><span class="pet orange-pet">🍊</span>';
+  petsLayer.innerHTML='<span class="pet berry-pet">🍓</span><span class="pet bread-pet">🍞</span><span class="pet orange-pet">🍊</span><span class="pet-speech" aria-hidden="true"></span>';
   document.body.appendChild(petsLayer);
  }
- if(page!=='fridge'||ai.status!=='ready'||!cabinet||typeof cabinet.getBoundingClientRect!=='function'){petsLayer.style.visibility='hidden';return;}
+ if(page!=='fridge'||ai.status!=='ready'||!cabinet||typeof cabinet.getBoundingClientRect!=='function'){petsLayer.style.visibility='hidden';if(mascotSpeechTimer!==null){clearTimeout(mascotSpeechTimer);mascotSpeechTimer=null;}hideMascotSpeech();return;}
  const box=cabinet.getBoundingClientRect();
  petsLayer.style.visibility='visible';
  const top=Math.max(12,box.top-27),bottom=Math.min((window.innerHeight||900)-50,box.bottom+8);
  const x1=box.left+Math.max(12,box.width*.13),x2=box.left+Math.max(20,box.width*.22),x3=box.right-Math.max(35,box.width*.22);
  const set=(q,x,y)=>{const node=petsLayer.querySelector(q);if(node){node.style.left=Math.round(x)+'px';node.style.top=Math.round(y)+'px';}};
  set('.berry-pet',x1,top);set('.bread-pet',x2,bottom);set('.orange-pet',x3,bottom);
+ scheduleMascotSpeech(true);
 }
 if(typeof window!=='undefined')window.addEventListener('resize',()=>updatePersistentPets());
 function render(){
@@ -294,11 +390,49 @@ function render(){
  if(page==='fridge'){const previous=$('.fridge-shelf-scroll');if(previous)savedShelfScroll=previous.scrollTop;}
  const html=page==='splash'?splashView():page==='fridge'?fridgeView():page==='categories'?categoriesView():page==='priority'?priorityView():page==='trash'?trashView():entryView();
  $('#app').innerHTML=html;
+ // CSS fallback for older Android WebViews: animate only the newly opened screen.
+ // Ordinary render() calls (including moving food between shelves) don't animate.
+ if(pendingPageEntrance){
+  const shell=$('#app .app-shell');
+  if(shell?.classList) shell.classList.add('kv-screen-enter','kv-direction-'+pendingPageEntrance);
+  pendingPageEntrance='';
+ }
  if(page==='fridge'){const shelfScroll=$('.fridge-shelf-scroll');if(shelfScroll)shelfScroll.scrollTop=savedShelfScroll;}
  if(page==='entry'){refreshSearchDisplay('name');refreshSearchDisplay('variant')}
  updatePersistentPets();
 }
-function enterPage(p){if(ai.status!=='ready')return;page=p;window.scrollTo(0,0);render()}
+function navigationDirection(from,to){
+ if(from==='splash')return 'forward';
+ if(to==='fridge'||(from==='entry'&&to==='categories'))return 'back';
+ return 'forward';
+}
+function enterPage(p){
+ if(ai.status!=='ready')return;
+ if(page===p){render();return;}
+ const direction=navigationDirection(page,p);
+ const changeScreen=()=>{page=p;window.scrollTo(0,0);render();};
+ const reduced=typeof window.matchMedia==='function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const root=document.documentElement;
+ // Modern Chromium/Android WebView: real old/new screen transition, with pets outside
+ // the transitioning shell so their animation timeline is unaffected.
+ if(!reduced && typeof document.startViewTransition==='function' && root?.classList){
+  const id=++navigationVersion;
+  root.classList.remove('kv-nav-forward','kv-nav-back');
+  root.classList.add('kv-nav-'+direction);
+  let transition;
+  try{transition=document.startViewTransition(changeScreen)}catch(error){
+   root.classList.remove('kv-nav-forward','kv-nav-back');
+   pendingPageEntrance=direction;changeScreen();return;
+  }
+  const clear=()=>{if(id===navigationVersion)root.classList.remove('kv-nav-forward','kv-nav-back');};
+  if(transition?.finished&&typeof transition.finished.then==='function')transition.finished.then(clear,clear);
+  else clear();
+ }else{
+  // Older WebView: a short directional fade-and-slide. No extra dependencies.
+  if(!reduced)pendingPageEntrance=direction;
+  changeScreen();
+ }
+}
 function chooseCategory(c){if(!categories.includes(c))return;searchSequences.name++;searchSequences.variant++;activeCategory=c;entry=freshEntry();newHelperSuggestions();recents=[c,...recents.filter(x=>x!==c)].slice(0,6);persist();enterPage('entry')}
 function searchCandidates(kind){if(kind==='name')return namesForCategory(activeCategory);if(!entry.name)return [];return variantsForName().filter(v=>v.length>0)}
 function searchThreshold(kind){return kind==='name'?.35:.33}
@@ -371,7 +505,7 @@ function validateEntry(){const r=selectedRecord();if(!r)return {error:'Confirm a
 function addFood(){const v=validateEntry();if(v.error){toast(v.error);return}const r=v.record;const min=plusDays(entry.startDate,r.minDays),max=plusDays(entry.startDate,r.maxDays);inventory.push({uid:'food-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),rid:r.rid,productId:r.productId,category:r.category,name:r.name,variant:r.variant,location:r.location,context:r.context,sourceDateBasis:r.dateBasis, startDate:entry.startDate,bestBefore:min,lastSuggestedDate:max,minDays:r.minDays,maxDays:r.maxDays,shelf:defaultShelfFor(r.location),order:Date.now(),addedAt:new Date().toISOString()});persist();enterPage('fridge');const tile=document.querySelector(`[data-food-id=\"${inventory[inventory.length-1].uid}\"]`);if(tile)tile.classList.add('just-added');toast(`${r.name} added to ${r.location==='Freezer'?'freezer':'fridge'}.`)}
 function showDialog(title,body,actions){const root=$('#modal-root');root.innerHTML=`<div class="modal-overlay" role="presentation"><section role="dialog" aria-modal="true" aria-label="${escapeHtml(title)}" class="modal-sheet"><div class="modal-handle"></div><div class="modal-title">${escapeHtml(title)}</div>${body}<div class="modal-actions">${actions.map((a,i)=>`<button data-modal-index="${i}" class="${a.secondary?'secondary':'primary'}">${escapeHtml(a.label)}</button>`).join('')}</div></section></div>`;root.querySelectorAll('[data-modal-index]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.modalIndex);const fn=actions[i].do;root.innerHTML='';fn?.();});root.querySelector('.modal-overlay').addEventListener('click',e=>{if(e.target.classList.contains('modal-overlay'))root.innerHTML=''});}
 function closeModal(){$('#modal-root').innerHTML=''}
-function toast(text){const div=document.createElement('div');div.textContent=text;Object.assign(div.style,{position:'fixed',zIndex:'120',left:'50%',bottom:'95px',transform:'translateX(-50%)',borderRadius:'13px',padding:'12px 16px',background:'#243e35',color:'white',fontSize:'12px',fontWeight:'750',maxWidth:'90vw',boxShadow:'0 10px 30px #173b3044',textAlign:'center'});document.body.append(div);setTimeout(()=>div.remove(),3300)}
+function toast(text){hideMascotSpeech();if(mascotSpeechTimer!==null){clearTimeout(mascotSpeechTimer);mascotSpeechTimer=null;}scheduleMascotSpeech(false);const div=document.createElement('div');div.textContent=text;Object.assign(div.style,{position:'fixed',zIndex:'120',left:'50%',bottom:'95px',transform:'translateX(-50%)',borderRadius:'13px',padding:'12px 16px',background:'#243e35',color:'white',fontSize:'12px',fontWeight:'750',maxWidth:'90vw',boxShadow:'0 10px 30px #173b3044',textAlign:'center'});document.body.append(div);setTimeout(()=>div.remove(),3300)}
 function showDetails(uid){
  const item=inventory.find(x=>x.uid===uid);if(!item)return;
  const status=statusClass(item);const days=daysBetween(item.bestBefore);

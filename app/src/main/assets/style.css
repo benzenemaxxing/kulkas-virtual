@@ -285,3 +285,43 @@ body{display:block}
 #app{width:100%;min-height:100dvh;display:flex;justify-content:center}
 .app-shell{width:min(100%,600px);max-width:600px;flex:0 0 auto}
 .fridge-page{width:min(100%,600px);max-width:600px}
+
+/* v0.9 — infrequent, short Clippy-like lines from bottom food emoji companions only. */
+.persistent-pets .pet.pet-chatting{animation-play-state:paused!important}
+.persistent-pets .pet-speech{
+ position:absolute;display:none;max-width:min(178px,calc(100vw - 20px));width:max-content;
+ font:750 11px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;
+ padding:8px 11px;border-radius:13px 13px 13px 4px;
+ color:#37393A;background:#fff;border:1.5px solid #94b3c8;
+ box-shadow:0 5px 16px rgba(55,57,58,.16);
+ text-align:center;white-space:normal;word-wrap:break-word;pointer-events:none;
+ z-index:103;transform-origin:50% 100%;
+}
+.persistent-pets .pet-speech.is-visible{display:block;animation:mascot-speech-pop .22s ease-out both}
+.persistent-pets .pet-speech::after{content:'';position:absolute;bottom:-6px;left:50%;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:#fff;border-right:1.5px solid #94b3c8;border-bottom:1.5px solid #94b3c8;}
+@keyframes mascot-speech-pop{from{opacity:0;transform:translateY(5px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.persistent-pets .pet-speech.is-visible{animation:none!important}}
+
+
+/* v1.0 — understated Figma-like screen transitions. Only page navigation animates.
+   Food/shelf updates reuse the normal render path; bottom food emojis stay persistent. */
+.app-shell {view-transition-name:kv-screen;}
+@keyframes kv-open-forward {from {opacity:.42;transform:translate3d(24px,0,0) scale(.992)}to {opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes kv-open-back {from {opacity:.42;transform:translate3d(-24px,0,0) scale(.992)}to {opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.kv-screen-enter.kv-direction-forward {animation:kv-open-forward 260ms cubic-bezier(.22,.75,.2,1) both;}
+.kv-screen-enter.kv-direction-back {animation:kv-open-back 260ms cubic-bezier(.22,.75,.2,1) both;}
+@keyframes kv-old-forward {to {opacity:.15;transform:translate3d(-20px,0,0) scale(.994)}}
+@keyframes kv-new-forward {from {opacity:.18;transform:translate3d(26px,0,0) scale(.992)}}
+@keyframes kv-old-back {to {opacity:.15;transform:translate3d(20px,0,0) scale(.994)}}
+@keyframes kv-new-back {from {opacity:.18;transform:translate3d(-26px,0,0) scale(.992)}}
+html.kv-nav-forward::view-transition-old(kv-screen){animation:kv-old-forward 190ms ease-in both;}
+html.kv-nav-forward::view-transition-new(kv-screen){animation:kv-new-forward 280ms cubic-bezier(.2,.7,.2,1) both;}
+html.kv-nav-back::view-transition-old(kv-screen){animation:kv-old-back 190ms ease-in both;}
+html.kv-nav-back::view-transition-new(kv-screen){animation:kv-new-back 280ms cubic-bezier(.2,.7,.2,1) both;}
+::view-transition-group(kv-screen){animation-duration:280ms;}
+@media(prefers-reduced-motion:reduce){
+ .kv-screen-enter.kv-direction-forward,.kv-screen-enter.kv-direction-back{animation:none!important;}
+ html.kv-nav-forward::view-transition-old(kv-screen),html.kv-nav-forward::view-transition-new(kv-screen),
+ html.kv-nav-back::view-transition-old(kv-screen),html.kv-nav-back::view-transition-new(kv-screen){animation:none!important;}
+ ::view-transition-group(kv-screen){animation-duration:0.01ms!important;}
+}

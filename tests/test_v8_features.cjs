@@ -49,7 +49,7 @@ assert(css.includes('.persistent-pets{position:fixed'));
 assert(css.includes('z-index:101'));
 assert(css.includes('#app{width:100%'));
 const gradle=fs.readFileSync(path.resolve(root,'../../../build.gradle'),'utf8');
-assert(gradle.includes("work-runtime:2.10.2")&&gradle.includes('versionCode 8'));
+assert(gradle.includes("work-runtime:2.10.2")&&gradle.includes('versionCode 10'));
 const manifest=fs.readFileSync(path.resolve(root,'../AndroidManifest.xml'),'utf8');
 assert(manifest.includes('POST_NOTIFICATIONS'));
 const main=fs.readFileSync(path.resolve(root,'../java/com/kulkasvirtual/app/MainActivity.java'),'utf8');

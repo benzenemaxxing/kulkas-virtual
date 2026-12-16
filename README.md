@@ -1,18 +1,21 @@
-# Kulkas Virtual — Android source (v0.8)
+# Kulkas Virtual — Android source (v1.0)
 
-Kulkas Virtual is a local-first fridge/freezer organizer with category-restricted MiniLM food search, USDA FoodKeeper storage recommendations, customizable shelves, Priority, and recoverable Trash.
+Kulkas Virtual is a local-first fridge/freezer organizer with mandatory category-restricted MiniLM food search, USDA FoodKeeper storage recommendations, independently scrollable shelves, Priority, and recoverable Trash.
 
-**MiniLM is mandatory.** The app downloads its free English pretrained model on first use and verifies inference before unlocking search. The model identifies catalog foods; it does not predict storage duration. FoodKeeper's reference periods are used to calculate guidance dates.
+**v0.9 feature retained:** The two food-emoji companions below the refrigerator occasionally show small Clippy-style dialogue bubbles. There are 12 distinct lines when the fridge is empty and 14 templates mentioning a saved food. Their speech is decorative, not AI-generated or network-dependent. The emoji above the fridge does not speak.
 
-**New in v0.8:** persistent food-emoji animations that do not reset after changing shelves; consistent page widths; Android background reminders once per calendar day at most; automatic movement of past-guidance-date items to recoverable Trash.
+A first comment appears after approximately 24–40 seconds on the fridge screen. Later comments are spaced approximately 90–145 seconds apart and disappear after 3.9 seconds. Comments pause while a toast or confirmation appears and do not block any input. Shelf changes do not restart the mascot animations.
 
-### Free Android build
+**MiniLM is mandatory.** The free pretrained English model is downloaded on first use and tested before food search is available. Its embedding search is used only to find an existing FoodKeeper food; dates are retrieved from the catalog, never AI-predicted. The updated web shell reuses the v0.8 model asset cache so a UI update does not intentionally force another model download.
 
-1. Upload this project's contents (not the ZIP) to the root of your public GitHub repository.
-2. Open **Actions → Build Android debug APK → Run workflow**.
-3. Download the artifact from the successful build, extract it, and install `app-debug.apk` on Android.
-4. Allow Android notification permission if prompted. On Android 13+, you may enable it later in **Android Settings → Apps → Kulkas Virtual → Notifications**.
+**New in v1.0:** Each new screen has a brief slide-and-fade transition. Forward navigation moves from the right, while returning to the fridge/categories moves from the left. Modern Android WebView uses the View Transitions API for a real outgoing/incoming screen transition; older WebViews use a lightweight CSS entrance animation. The fridge re-render after moving a food does not trigger a screen transition, and the persistent shimejis keep moving. Reduced-motion accessibility preferences disable transitions. No paid libraries or services are needed.
 
-No paid domain, server, Play Store, or AI API is required. Android notification scheduling uses WorkManager, which is subject to phone battery restrictions. The browser version cannot send the same background Android notifications.
+## Free Android build
 
-**Storage dates are guidance, not evidence of spoilage.** Foods past the earliest recommended date are moved only from the app's active inventory into recoverable Trash. See `UPDATE_NOTES_v8.md` for full details.
+1. Upload the contents of the update ZIP into the existing repository, preserving paths, or copy and push them using GitHub Desktop.
+2. From GitHub Actions open **Build Android debug APK**.
+3. On a successful run download the `KulkasVirtual-debug-apk` artifact, extract and install `app-debug.apk`.
+
+On debug builds, signatures can differ across GitHub-hosted builds. Do not uninstall a previous copy without backing up or considering locally saved foods.
+
+Storage dates are FoodKeeper recommendations rather than proof of spoilage or food safety. The Android background reminder system remains unchanged from v0.8.
