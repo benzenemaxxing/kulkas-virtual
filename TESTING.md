@@ -1,23 +1,15 @@
-# Testing Kulkas Virtual v0.4
+# Kulkas Virtual v0.7 testing
 
-## Local validations performed
+From the repository root, using Node.js 18+:
 
-- JavaScript syntax and all Node.js tests pass.
-- Browser test using a **simulated AI runtime** passed: navigate + to 14 categories, refresh random suggestions, return with X, move a food by dialog and by desktop drag to another shelf without altering its storage date, open Priority, send to Trash and restore.
-- The actual MiniLM model download/inference was not performed in these tests, and this environment has no Android SDK to compile/verify an APK.
+```bash
+node tests/test_search_and_dates.cjs
+node tests/test_required_ai.cjs
+node tests/test_variant_optional.cjs
+node tests/test_v4_features.cjs
+node tests/test_v6_ui.cjs
+node tests/test_v7_features.cjs
+node tests/test_render_smoke.cjs
+```
 
-## On-phone checks after GitHub APK build
-
-1. Ensure the required MiniLM model downloads, initializes and completes its inference test. Verify offline/failure blocks the app, not switches to text matching.
-2. Tap +: all 14 categories appear, no search bar, category cards still work.
-3. Open the same category several times: see different FoodKeeper food-name helper suggestions; variant suggestions stay within the selected food. Confirm an actual match via MiniLM.
-4. Add a food where FoodKeeper has an unambiguous refrigerator record. Confirm the date range uses the catalog's stored Min_Days and Max_Days.
-5. Hold and drag food to different refrigerator shelves. Verify new shelf position survives restart; guidance date remains unchanged.
-6. Try moving food to freezer: verify the app asks for matching storage context and relevant date, or blocks if no source record exists.
-7. Open Priority: confirm items are ordered by earliest guidance date and grouped correctly.
-8. Tap food → Trash, choose reason. Open Trash and restore. Try drag-to-trash with a touch gesture.
-9. Verify X buttons return to Fridge. Bottom + returns to Categories; there is no My Fridge/Categories nav tab.
-10. Check data preservation before installing another debug APK; different GitHub debug signatures may require uninstall and erase local data.
-
-## v0.6
-Run `node tests/test_v6_ui.cjs` to verify the layout and messaging. `node tests/test_required_ai.cjs` tests the locked startup with a simulated inference runtime (not a live Android model download).
+Smoke-tested visually in headless Chromium with simulated AI readiness at phone and tablet sizes. The 390×844 viewport had a 240px-high internal shelf viewport containing nine 110px shelves, allowing scrolling without document scrolling. On 360×640 the shelf viewport was 181px. A loading-preview screenshot at 48% showed the intended centered no-card design. Actual model inference, HTTPS download/cache operation, shelf dragging on a physical Android phone, APK signing, and full accessibility checks are NOT verified in this environment.

@@ -201,3 +201,72 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @keyframes orange-stroll{0%,30%,100%{transform:translate(0,0)}37%{transform:translate(-15px,0)}40%{transform:translate(-17px,-4px)}43%{transform:translate(-20px,0)}68%{transform:translate(-35px,0)}}
 @media(max-width:370px){.quick-action{padding:9px 7px;gap:6px}.quick-action-main b{font-size:12px}.quick-action-icon{min-width:28px;height:31px}.quick-action-chevron{display:none}}
 @media(prefers-reduced-motion:reduce){.pet,.loading-progress span{animation:none!important}.modest-fab,.quick-action{transition:none}}
+
+
+/* V0.7 — actual loading progress, balanced header and scrollable fridge shelves. */
+.ai-loading-screen{width:100vw;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#E8EEF2;padding:28px 24px;box-shadow:none}
+.ai-loading-screen .ai-gate-content{width:min(100%,360px);min-height:0;max-width:360px;margin:0;gap:14px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ai-loading-screen .ai-gate-mark{font-size:50px;line-height:1.15;background:#C7D3DD;color:#37393A;border-radius:23px;padding:14px 23px;margin-bottom:6px}
+.ai-loading-screen h1{font-size:28px;margin:0;color:#37393A;letter-spacing:-.5px}
+.ai-loading-screen p{font-size:14px;color:#52616d;margin:0;line-height:1.55}
+.ai-loading-screen .loading-progress{width:min(100%,300px);height:11px;margin:17px 0 0;background:#C7D3DD;border:1px solid #b2c3d0;border-radius:999px;overflow:hidden}
+.ai-loading-screen .loading-progress>span{width:0;height:100%;display:block;background:#77B6EA;transition:width .18s linear;animation:none!important;border-radius:999px}
+.loading-percentage{font-size:16px;font-weight:850;color:#37393A;min-width:3ch;font-variant-numeric:tabular-nums}
+.fridge-page{height:100dvh;min-height:0;max-height:100dvh!important;display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:0!important}
+.fridge-page .topbar{flex:0 0 auto;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:9px}
+.fridge-page .fridge-main{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(72px + env(safe-area-inset-bottom));}
+.fridge-summary{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);align-items:stretch;gap:12px;border:1px solid #bacbd6;background:#f9fbfd!important;border-radius:15px;padding:9px 13px!important;margin:0 0 10px;box-shadow:0 3px 10px rgba(55,57,58,.05);color:#37393A!important}
+.summary-separator{width:1px;background:#c9d8e0;align-self:stretch}
+.summary-stat{display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;text-align:center;min-width:0}
+.summary-caption{font-size:10px;font-weight:750;letter-spacing:.2px;color:#627785}
+.summary-stat strong{font-size:14px;font-weight:900;line-height:1.3;color:#37393A;overflow-wrap:anywhere}
+.fridge-toolbar{flex:0 0 auto;margin:0 0 10px;gap:9px}
+.quick-action{min-height:62px;padding:9px 10px}
+.status-legend{flex:0 0 auto;display:flex;align-items:center;justify-content:center;text-align:center;gap:7px 13px;flex-wrap:wrap;padding:10px 8px;margin:0 0 9px;min-height:46px;background:#f9fbfd}
+.status-legend>span{justify-content:center;text-align:center;font-size:10.5px;font-weight:750;white-space:nowrap}
+.fridge-page .fridge-showcase{width:min(100%,420px);margin:0 auto;padding:0 4px 4px;flex:1;min-height:0;display:flex;flex-direction:column}
+.fridge-page .fridge-cabinet{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:7px;padding-bottom:7px;overflow:hidden}
+.fridge-page .storage-zone.freezer{flex:0 0 auto;min-height:0;padding-top:9px;padding-bottom:5px}
+.fridge-page .freezer .shelf-row{min-height:72px;padding:9px 6px 12px}
+.fridge-page .compartment-divider{flex:0 0 auto;height:11px;margin:2px -11px 5px}
+.fridge-page .storage-zone.refrigerator{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:8px 7px 0}
+.fridge-page .zone-label{flex:0 0 auto;margin-bottom:4px}
+.fridge-shelf-scroll{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#94b3c8 #e6eef4;touch-action:pan-y;padding:0 4px 6px;position:relative}
+.fridge-shelf-scroll:focus-visible{outline:3px solid #77B6EA;outline-offset:-3px}
+.fridge-shelf-scroll .shelf-row{min-height:110px;padding:12px 5px 14px;flex-shrink:0}
+.fridge-page .cabinet-feet{flex:0 0 auto;height:11px}
+.fridge-page .pet-lane-top{flex:0 0 26px;margin-bottom:2px}
+.fridge-page .pet-lane-bottom{flex:0 0 30px;margin-top:5px}
+.fridge-page .modest-fab{bottom:calc(13px + env(safe-area-inset-bottom))}
+/* Food mascots take short, visible linear walks with discrete hops, only outside the cabinet. */
+.berry-pet{animation:berry-walk-v7 12s linear infinite}
+.bread-pet{animation:bread-walk-v7 16s linear infinite}
+.orange-pet{animation:orange-walk-v7 14s linear infinite}
+@keyframes berry-walk-v7{0%,8%{transform:translate(0,0)}35%{transform:translate(53px,0)}39%{transform:translate(58px,-13px)}43%{transform:translate(62px,0)}60%,68%{transform:translate(83px,0)}92%,100%{transform:translate(0,0)}}
+@keyframes bread-walk-v7{0%,15%{transform:translate(0,0)}38%{transform:translate(38px,0)}42%{transform:translate(41px,-12px)}46%{transform:translate(44px,0)}69%,75%{transform:translate(75px,0)}100%{transform:translate(0,0)}}
+@keyframes orange-walk-v7{0%,10%{transform:translate(0,0)}38%{transform:translate(-48px,0)}42%{transform:translate(-52px,-12px)}46%{transform:translate(-56px,0)}72%,79%{transform:translate(-80px,0)}100%{transform:translate(0,0)}}
+.help-steps{font-size:13px;line-height:1.65;color:#465965}
+.help-steps p{margin:0 0 11px}
+.help-steps .help-note{font-size:11px;margin-top:13px;padding:10px 12px;background:#eef5fa;border-radius:11px;color:#5b6570}
+@media(max-height:680px){.fridge-page .freezer .shelf-row{min-height:59px}.fridge-page .pet-lane-top{flex-basis:20px}.fridge-page .pet-lane-bottom{flex-basis:23px}.fridge-page .topbar{padding-bottom:5px}.status-legend{margin-bottom:5px;padding:7px 6px}.quick-action{min-height:56px}}
+@media(max-width:360px){.fridge-summary{padding:8px!important}.status-legend{gap:5px 8px}.status-legend>span{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){.berry-pet,.bread-pet,.orange-pet{animation:none!important}.ai-loading-screen .loading-progress>span{transition:none!important}}
+
+/* Compact devices keep a meaningful shelf viewport instead of shrinking it to a strip. */
+@media(max-height:740px){
+ .fridge-page .topbar{padding-top:calc(7px + env(safe-area-inset-top));padding-bottom:3px}
+ .fridge-page .fridge-main{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+ .fridge-summary{margin-bottom:6px;padding:6px 9px!important}
+ .fridge-toolbar{margin-bottom:6px}
+ .quick-action{min-height:47px;padding:6px 8px}
+ .quick-action-icon{min-width:27px;height:30px;font-size:17px}
+ .quick-action-main b{font-size:12px}.quick-action-main small{font-size:9px}
+ .status-legend{min-height:0;margin-bottom:3px;padding:6px 5px}
+ .fridge-page .pet-lane-top{flex-basis:17px}
+ .fridge-page .pet-lane-bottom{flex-basis:19px;margin-top:1px}
+ .fridge-page .storage-zone.freezer{padding-top:5px;padding-bottom:2px}
+ .fridge-page .freezer .shelf-row{min-height:43px;padding:5px 6px 7px}
+ .fridge-page .compartment-divider{height:8px;margin:2px -11px 3px}
+ .fridge-page .modest-fab{bottom:calc(7px + env(safe-area-inset-bottom))}
+}
+@media(min-width:700px){body:has(.fridge-page){padding:0!important}}

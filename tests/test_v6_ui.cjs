@@ -16,7 +16,7 @@ assert(fridge.includes('class="quick-action priority-action"')&&fridge.includes(
 assert(fridge.includes('data-drop-trash="true"'),'Top Trash must support drag to delete');
 assert(fridge.includes('aria-label="Add food and browse categories"'),'Centered plus is present');
 assert(!fridge.includes('class="nav-bottom"'),'No bottom nav tabs');
-assert(fridge.includes('Green = later than 3 days')&&fridge.includes('Yellow = within 3 days')&&fridge.includes('Red = past earliest date'));
+assert(fridge.includes('4+ days left')&&fridge.includes('Within 3 days')&&fridge.includes('Date passed'));
 assert(fridge.includes('🍓')&&fridge.includes('🍞')&&fridge.includes('🍊'));
 assert(fridge.includes('pet-lane-top')&&fridge.includes('pet-lane-bottom'));
 assert((fridge.match(/class="pet food-pet/g)||[]).length===3,'Only 3 food-emoji pets');
@@ -27,4 +27,4 @@ for(const hex of ['#E8EEF2','#D6C9C9','#C7D3DD','#77B6EA','#37393A'])assert(css.
 assert(css.includes('prefers-reduced-motion'));
 const manifest=JSON.parse(fs.readFileSync(root+'/manifest.webmanifest','utf8'));
 assert.strictEqual(manifest.theme_color,'#77B6EA');
-console.log('V6 UI tests passed: strong top actions in correct order, centered plus, plain-language loading, five-color palette, exactly three food-emoji pets, legends and unchanged category grid.');
+console.log('V7 compatibility UI tests passed: strong top actions in correct order, centered plus, plain-language loading, five-color palette, exactly three food-emoji pets, legends and unchanged category grid.');

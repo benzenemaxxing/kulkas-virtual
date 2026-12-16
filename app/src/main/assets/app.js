@@ -25,7 +25,7 @@ const AI_MODEL_ID = 'Xenova/all-MiniLM-L6-v2';
 // Fixed version: avoid silently changing the shipped AI runtime between releases.
 const AI_RUNTIME_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/+esm';
 const ai = { status: 'loading', extractor: null, embeddingCache: new Map(),
-  reason: '', stage: 'Preparing Kulkas Virtual…', progress: null };
+  reason: '', stage: 'Preparing Kulkas Virtual…', progress: 0 };
 function safeJson(raw, fallback){ try{ const v=JSON.parse(raw);return Array.isArray(v)?v:fallback }catch{return fallback} }
 function freshEntry(){ return {name:null, variant:null, foodQuery:'', variantQuery:'', location:'', context:'', startDate:todayIso()}; }
 let helperSuggestions=[];
@@ -99,10 +99,10 @@ function option(value,label=value,selected=false){return `<option value="${escap
 function layout(body){
  const titles={fridge:'Fridge',categories:'Choose a category',entry:'Add food',priority:'Priority foods',trash:'Trash'};
  const canExit=page!=='fridge';
- return `<div class="app-shell"><div class="topbar"><div><div class="brandline">KULKAS VIRTUAL</div><h1>${titles[page]||'Fridge'}</h1></div><div class="top-actions"><button class="iconbtn" aria-label="About the app" data-action="about">ⓘ</button></div></div>${canExit?`<div class="content page-back-wrap"><button class="backlink" data-action="home">← Back to fridge</button></div>`:''}<main class="content">${body}</main>${page==='fridge'?`<button class="addbtn modest-fab" data-action="browse" aria-label="Add food and browse categories">+</button>`:''}</div>`;
+ return `<div class="app-shell${page==='fridge'?' fridge-page':''}"><div class="topbar"><div><div class="brandline">KULKAS VIRTUAL</div><h1>${titles[page]||'Fridge'}</h1></div><div class="top-actions"><button class="iconbtn" aria-label="About the app" data-action="about">ⓘ</button></div></div>${canExit?`<div class="content page-back-wrap"><button class="backlink" data-action="home">← Back to fridge</button></div>`:''}<main class="content${page==='fridge'?' fridge-main':''}">${body}</main>${page==='fridge'?`<button class="addbtn modest-fab" data-action="browse" aria-label="Add food and browse categories">+</button>`:''}</div>`;
 }
 function splashView(){return `<div class="app-shell splash-shell"><div class="splash"><div class="eyebrow">A friendlier way to organize food</div><div class="hero-fridge"><div class="hero-freezer">❄️</div><div class="hero-cool">🥬</div><div class="hero-handle"></div></div><h1>Kulkas Virtual</h1><p>Keep track of your food, find what you need, and make the most of every shelf.</p><button class="primary" data-action="home">Open fridge &nbsp;→</button><div class="tiny-disclaimer">Recommended storage dates are estimates, not food-safety guarantees.</div></div></div>`}
-const SHELF_COUNTS={Freezer:1,Refrigerator:4};
+const SHELF_COUNTS={Freezer:1,Refrigerator:9};
 function shelfCount(location){return SHELF_COUNTS[location]||4;}
 function ensureShelfPositions(){
  for(const location of ['Freezer','Refrigerator']){
@@ -132,19 +132,26 @@ function zoneContents(items,location){
 }
 function fridgeView(){
  ensureShelfPositions();
- const soon=inventory.filter(x=>daysBetween(x.bestBefore)<=3).length;
- return layout(`<div class="fridge-summary"><span>${inventory.length} food${inventory.length===1?'':'s'} saved</span><span>${soon?`${soon} to check soon`:'No urgent items'}</span></div>
+ const urgent=inventory.filter(x=>daysBetween(x.bestBefore)<=3).length;
+ return layout(`<div class="fridge-summary" aria-label="Food inventory summary">
+   <div class="summary-stat"><span class="summary-caption">Saved foods</span><strong>${inventory.length}</strong></div>
+   <div class="summary-separator" aria-hidden="true"></div>
+   <div class="summary-stat"><span class="summary-caption">Needs attention</span><strong>${urgent?`${urgent} to check soon`:'No urgent items'}</strong></div>
+ </div>
  <div class="fridge-toolbar" aria-label="Fridge quick actions">
-   <button class="quick-action priority-action" data-action="priority" aria-label="Open priority foods"><span class="quick-action-icon" aria-hidden="true">⏱️</span><span class="quick-action-main"><b>Priority foods</b><small>${soon?`${soon} to check`:'What to use first'}</small></span><span class="quick-action-chevron" aria-hidden="true">›</span></button>
+   <button class="quick-action priority-action" data-action="priority" aria-label="Open priority foods"><span class="quick-action-icon" aria-hidden="true">⏱️</span><span class="quick-action-main"><b>Priority foods</b><small>${urgent?`${urgent} to check`:'What to use first'}</small></span><span class="quick-action-chevron" aria-hidden="true">›</span></button>
    <button class="quick-action trash-action" data-action="trash" data-drop-trash="true" aria-label="Open trash; drop food here to remove it"><span class="quick-action-icon" aria-hidden="true">🗑️</span><span class="quick-action-main"><b>Trash${trash.length?` (${trash.length})`:''}</b><small>Removed items</small></span><span class="quick-action-chevron" aria-hidden="true">›</span></button>
  </div>
- <div class="status-legend" aria-label="Food status legend"><span><i class="legend-dot ok"></i> Green = later than 3 days</span><span><i class="legend-dot soon"></i> Yellow = within 3 days</span><span><i class="legend-dot past"></i> Red = past earliest date</span></div>
+ <div class="status-legend" aria-label="Food status legend">
+   <span><i class="legend-dot ok" aria-hidden="true"></i> 4+ days left</span>
+   <span><i class="legend-dot soon" aria-hidden="true"></i> Within 3 days</span>
+   <span><i class="legend-dot past" aria-hidden="true"></i> Date passed</span>
+ </div>
  <div class="fridge-showcase"><div class="pet-lane pet-lane-top" aria-hidden="true"><span class="pet food-pet berry-pet">🍓</span></div><div class="fridge-cabinet">
- <section class="storage-zone freezer" data-drop-zone="Freezer" aria-label="Freezer compartment"><div class="zone-label"><div class="zone-title">❄ FREEZER</div><span class="zone-sub">Frozen section</span></div>${zoneContents(inventory,'Freezer')}</section>
- <div class="compartment-divider" aria-hidden="true"></div>
- <section class="storage-zone refrigerator" data-drop-zone="Refrigerator" aria-label="Refrigerator compartment"><div class="zone-label"><div class="zone-title">FRIDGE</div><span class="zone-sub">Chilled shelves</span></div>${zoneContents(inventory,'Refrigerator')}</section>
- </div><div class="cabinet-feet" aria-hidden="true"><span></span><span></span></div><div class="pet-lane pet-lane-bottom" aria-hidden="true"><span class="pet food-pet bread-pet">🍞</span><span class="pet food-pet orange-pet">🍊</span></div></div>
- <p class="hint-under">Hold and drag food to any shelf · Tap to view details · Moving between fridge/freezer may change the storage guidance you need.</p>`, 'fridge');
+   <section class="storage-zone freezer" data-drop-zone="Freezer" aria-label="Freezer compartment"><div class="zone-label"><div class="zone-title">❄ FREEZER</div><span class="zone-sub">Frozen section</span></div>${zoneContents(inventory,'Freezer')}</section>
+   <div class="compartment-divider" aria-hidden="true"></div>
+   <section class="storage-zone refrigerator" data-drop-zone="Refrigerator" aria-label="Refrigerator compartment"><div class="zone-label"><div class="zone-title">FRIDGE</div><span class="zone-sub">Scroll shelves ↓</span></div><div class="fridge-shelf-scroll" tabindex="0" aria-label="Scrollable refrigerator shelves">${zoneContents(inventory,'Refrigerator')}</div></section>
+ </div><div class="cabinet-feet" aria-hidden="true"><span></span><span></span></div><div class="pet-lane pet-lane-bottom" aria-hidden="true"><span class="pet food-pet bread-pet">🍞</span><span class="pet food-pet orange-pet">🍊</span></div></div>`, 'fridge');
 }
 function priorityLabel(item){const n=daysBetween(item.bestBefore);return n<0?'Past earliest guidance date':n===0?'Due today':n===1?'Tomorrow':`${n} days remaining`}
 function priorityCard(item){return `<button class="priority-card" data-action="detail" data-food-id="${escapeHtml(item.uid)}"><span class="priority-emoji">${catIcons[item.category]||'🍽️'}</span><span class="priority-description"><b>${escapeHtml(item.name)}${item.variant?` — ${escapeHtml(item.variant)}`:''}</b><small>${item.location==='Freezer'?'Freezer':'Fridge'} · Earliest recommended date ${asDate(item.bestBefore)}</small></span><span class="priority-days ${statusClass(item)}">${escapeHtml(priorityLabel(item))}</span></button>`}
@@ -182,14 +189,15 @@ function aiStatus(){return `<span class="ai-status ready">✦ MiniLM required ·
 function aiControl(){return `<div class="ai-runtime-status" aria-live="polite">${aiStatus()}</div>`}
 function bootView(){
  const failed=ai.status==='failed';
- return `<div class="app-shell ai-gate"><div class="ai-gate-content">
-  <div class="ai-gate-mark" aria-hidden="true">❄</div>
-  <div class="eyebrow">KULKAS VIRTUAL</div>
-  <h1>Kulkas Virtual</h1>
-  ${failed?`<p>Unable to load Kulkas Virtual. Check your internet connection and try again.</p>
-    <button class="primary retry-button" data-action="retry-ai">Try again</button>`:
-    `<p role="status" aria-live="polite">Kulkas Virtual is loading...</p>
-     <div class="loading-progress" role="progressbar" aria-label="Loading Kulkas Virtual"><span></span></div>`}
+ const pct=Number.isFinite(ai.progress)?Math.max(0,Math.min(100,Math.round(ai.progress))):0;
+ return `<div class="ai-loading-screen"><div class="ai-gate-content">
+   <div class="ai-gate-mark" aria-hidden="true">❄</div>
+   <h1>Kulkas Virtual</h1>
+   ${failed?`<p>Unable to load Kulkas Virtual. Check your internet connection and try again.</p>
+      <button class="primary retry-button" data-action="retry-ai">Try again</button>`:
+     `<p role="status" aria-live="polite">Kulkas Virtual is loading...</p>
+      <div class="loading-progress" role="progressbar" aria-label="Loading Kulkas Virtual" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+      <div class="loading-percentage" aria-live="off">${pct}%</div>`}
  </div></div>`;
 }
 function categoriesView(){
@@ -225,10 +233,13 @@ function entryView(){
 }
 
 function previewHtml(r){if(!r)return `<div class="form-hint" style="text-align:center;margin:17px 5px">${!entry.name?'Confirm a food name to see its storage options.':!entry.location||!entry.context?'Choose its storage location and context.':entry.variantQuery.trim()?'Confirm a suggested variant or clear the field above.':'Confirm the specific FoodKeeper variant above to show its storage recommendation.'}</div>`;if(!validDateString(entry.startDate))return `<div class="no-match">Select a valid starting date.</div>`;let min=plusDays(entry.startDate,r.minDays),max=plusDays(entry.startDate,r.maxDays);return `<div class="preview-card"><div class="date-label">Best Before (earliest guidance date)</div><div class="date-big">${asDate(min)}</div><div style="margin-top:9px;font-size:12px">FoodKeeper range: <b>${r.minDays}–${r.maxDays} days</b><br>Calculated endpoints: ${asDate(min)} – ${asDate(max)}</div><div class="fineprint" style="margin-top:9px">Not a guaranteed expiration or food-safety date. Follow packaging instructions and discard spoiled foods.</div></div>`}
+let savedShelfScroll=0;
 function render(){
  if(ai.status!=='ready'){$('#app').innerHTML=bootView();return;}
+ if(page==='fridge'){const previous=$('.fridge-shelf-scroll');if(previous)savedShelfScroll=previous.scrollTop;}
  const html=page==='splash'?splashView():page==='fridge'?fridgeView():page==='categories'?categoriesView():page==='priority'?priorityView():page==='trash'?trashView():entryView();
  $('#app').innerHTML=html;
+ if(page==='fridge'){const shelfScroll=$('.fridge-shelf-scroll');if(shelfScroll)shelfScroll.scrollTop=savedShelfScroll;}
  if(page==='entry'){refreshSearchDisplay('name');refreshSearchDisplay('variant')}
 }
 function enterPage(p){if(ai.status!=='ready')return;page=p;window.scrollTo(0,0);render()}
@@ -338,7 +349,14 @@ function moveFood(uid,target=null,targetShelf=0){
   persist();closeModal();render();toast(`Moved to ${target==='Freezer'?'freezer':'fridge'} shelf ${targetShelf+1}. Dates recalculated.`);
  };
 }
-function about(){showDialog('About Kulkas Virtual',`<p class="modal-copy">Category-restricted food matching uses the required, pretrained English MiniLM (all-MiniLM-L6-v2), run locally once its model and runtime have loaded. If AI initialization fails, food search remains locked.</p><p class="modal-copy">USDA FoodKeeper provides the recorded refrigerator/freezer storage ranges; MiniLM never predicts shelf life. The user confirms an exact catalog record before saving it.</p><p class="modal-copy"><b>Model:</b> ${AI_MODEL_ID}. The first launch downloads model and runtime components, which are cached when the device supports it.</p><p class="modal-copy"><b>Storage dates:</b> The displayed earliest guidance endpoint is not a printed expiration date or a food-safety guarantee.</p><p class="fineprint">851 FoodKeeper records · Inventory and Trash saved locally · Arrange food on shelves freely · Mascot animations stay off the fridge itself · No grocery list</p>`,[{label:'Close'}])}
+function about(){showDialog('How to use Kulkas Virtual',
+ `<div class="help-steps"><p><b>1.</b> Tap <b>+</b> to choose a food category and add food.</p>
+ <p><b>2.</b> Search for a food, confirm its match, then choose the storage details and date.</p>
+ <p><b>3.</b> Swipe up or down <b>inside the fridge shelves</b> to see more shelves. The freezer stays at the top.</p>
+ <p><b>4.</b> Hold and drag food between shelves, or tap a food item and select <b>Move shelf</b>.</p>
+ <p><b>5.</b> Check <b>Priority foods</b> to see what needs attention, or use <b>Trash</b> to remove and restore items.</p>
+ <p class="help-note">Moving food between fridge and freezer may change the recommended storage dates and requires confirmation. FoodKeeper dates are storage guidance, not a guarantee of safety or spoilage.</p></div>`,
+ [{label:'Back to fridge',do:()=>enterPage('fridge')}]);}
 let aiInitPromise=null;
 let lastProgressUpdate=0;
 function updateAiStage(stage,progress=null){
@@ -352,7 +370,7 @@ async function initializeRequiredAI(){
  if(aiInitPromise)return aiInitPromise;
  aiInitPromise=(async()=>{
    ai.status='loading';ai.reason='';ai.extractor=null;ai.embeddingCache.clear();
-   updateAiStage('Loading MiniLM inference library…');render();
+   updateAiStage('Preparing application components…',Math.max(12,Number(ai.progress)||0));render();
    try{
      // This module plus the tokenizer, ONNX weights and WASM backend must all load.
      // The pipeline resolves only after its essential model components are fetched.
@@ -363,18 +381,31 @@ async function initializeRequiredAI(){
      // Cache ONNX WASM assets where this Transformers.js version supports it.
      lib.env.useWasmCache=true;
      if(lib.env.backends?.onnx?.wasm){lib.env.backends.onnx.wasm.numThreads=1;}
-     updateAiStage('Downloading MiniLM tokenizer and model weights…');render();
+     updateAiStage('Preparing food search…',22);render();
+     const modelFiles=new Map();
+     function updateMeasuredModelDownload(p){
+       const file=String(p.file||'').trim();if(!file)return;
+       const current=modelFiles.get(file)||{loaded:0,total:0};
+       if(Number.isFinite(p.total)&&p.total>0)current.total=p.total;
+       if(Number.isFinite(p.loaded)&&p.loaded>=0)current.loaded=p.loaded;
+       else if(Number.isFinite(p.progress)&&current.total>0)current.loaded=current.total*Math.min(100,p.progress)/100;
+       if(p.status==='done'&&current.total>0)current.loaded=current.total;
+       modelFiles.set(file,current);
+       let loaded=0,total=0;
+       for(const x of modelFiles.values())if(x.total>0){loaded+=Math.min(x.loaded,x.total);total+=x.total;}
+       // Percentages are event-driven. The final 10% is reserved for model setup
+       // and a successful inference, so 100% never means only 'downloaded'.
+       if(total>0){const candidate=22+Math.floor(65*loaded/total);
+         updateAiStage('Preparing food search…',Math.max(Number(ai.progress)||0,Math.min(87,candidate)));}
+     }
      const extractor=await lib.pipeline('feature-extraction',AI_MODEL_ID,{
        dtype:'q8',device:'wasm',
        progress_callback: (p)=>{
          if(ai.status!=='loading')return;
-         const filename=String(p.file||'model component').split('/').pop();
-         if(p.status==='progress')updateAiStage(`Downloading ${filename}…`,Number.isFinite(p.progress)?p.progress:null);
-         else if(p.status==='initiate')updateAiStage(`Preparing ${filename}…`);
-         else if(p.status==='done')updateAiStage(`Loaded ${filename}`);
+         if(['progress','initiate','done'].includes(p.status))updateMeasuredModelDownload(p);
        }
      });
-     updateAiStage('Verifying MiniLM inference on your device…');render();
+     updateAiStage('Finishing setup…',92);render();
      // A successful network download alone is insufficient: prove the ONNX model executes.
      const smoke=await extractor(['milk','boneless chicken'],{pooling:'mean',normalize:true});
      const vectors=smoke.tolist();
@@ -382,7 +413,7 @@ async function initializeRequiredAI(){
      if(!Array.isArray(vec)||vec.length!==384||!vec.every(Number.isFinite)){
        throw new Error('The downloaded MiniLM model failed its 384-dimensional inference test.');
      }
-     ai.extractor=extractor;ai.status='ready';ai.stage='MiniLM is ready';ai.progress=100;
+     ai.extractor=extractor;ai.status='ready';ai.stage='Ready';ai.progress=100;
      render();
    }catch(err){
      console.error('Required MiniLM setup failed',err);
@@ -471,18 +502,25 @@ document.addEventListener('drop',e=>{e.preventDefault();const uid=draggedId||e.d
 document.addEventListener('dragend',()=>{clearDropTargets();draggedId=null});
 let touchDrag=null;
 document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const tile=e.target.closest('[data-food-id]');if(!tile||page!=='fridge')return;touchDrag={id:tile.dataset.foodId,x:e.clientX,y:e.clientY,dragging:false,tile};});
-document.addEventListener('pointermove',e=>{if(!touchDrag||e.pointerType!=='touch')return;const t=touchDrag;const dx=e.clientX-t.x,dy=e.clientY-t.y;if(!t.dragging&&Math.hypot(dx,dy)>15){t.dragging=true;t.tile.classList.add('dragging')}if(t.dragging){e.preventDefault();t.tile.style.transform=`translate(${dx}px,${dy}px) scale(1.06)`;if(e.clientY>window.innerHeight-110)window.scrollBy(0,15);else if(e.clientY<95)window.scrollBy(0,-15);clearDropTargets();const target=dropTargetForPoint(e.clientX,e.clientY);if(target){const el=target.trash?document.querySelector('[data-drop-trash]'):document.querySelector(`[data-drop-zone="${target.location}"][data-drop-shelf="${target.shelf}"]`);if(el)el.classList.add('drop-target')}}},{passive:false});
+document.addEventListener('pointermove',e=>{if(!touchDrag||e.pointerType!=='touch')return;const t=touchDrag;const dx=e.clientX-t.x,dy=e.clientY-t.y;if(!t.dragging&&Math.hypot(dx,dy)>15){t.dragging=true;t.tile.classList.add('dragging')}if(t.dragging){e.preventDefault();t.tile.style.transform=`translate(${dx}px,${dy}px) scale(1.06)`;const shelfScroll=document.querySelector('.fridge-shelf-scroll');
+    if(shelfScroll){const r=shelfScroll.getBoundingClientRect();
+      if(e.clientX>=r.left-18&&e.clientX<=r.right+18){
+        if(e.clientY>r.bottom-45&&e.clientY<r.bottom+24)shelfScroll.scrollTop+=17;
+        else if(e.clientY<r.top+45&&e.clientY>r.top-24)shelfScroll.scrollTop-=17;
+      }}
+    clearDropTargets();const target=dropTargetForPoint(e.clientX,e.clientY);if(target){const el=target.trash?document.querySelector('[data-drop-trash]'):document.querySelector(`[data-drop-zone="${target.location}"][data-drop-shelf="${target.shelf}"]`);if(el)el.classList.add('drop-target')}}},{passive:false});
 document.addEventListener('pointerup',e=>{if(!touchDrag)return;const t=touchDrag;touchDrag=null;const target=t.dragging?dropTargetForPoint(e.clientX,e.clientY):null;t.tile.classList.remove('dragging');t.tile.style.transform='';clearDropTargets();if(t.dragging){suppressClickUntil=Date.now()+500;if(target)finishDrop(t.id,target)}});
 document.addEventListener('pointercancel',()=>{if(touchDrag){touchDrag.tile.classList.remove('dragging');touchDrag.tile.style.transform='';touchDrag=null}clearDropTargets()});
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 async function init(){
  try{
    render();
-   updateAiStage('Loading FoodKeeper catalog…');
+   updateAiStage('Preparing food catalog…',4);
    if(Array.isArray(window.__KV_CATALOG__))catalog=window.__KV_CATALOG__;
    else{const res=await fetch('./catalog.json');if(!res.ok)throw new Error('FoodKeeper catalog could not be loaded.');catalog=await res.json();}
    if(!Array.isArray(catalog)||!catalog.length)throw new Error('FoodKeeper catalog is empty.');
    categories=unique(catalog.map(r=>r.category)).sort((a,b)=>a.localeCompare(b));
+   updateAiStage('Food catalog ready',12);
    if(!Array.isArray(inventory))inventory=[];
    inventory=inventory.filter(i=>i&&typeof i.name==='string'&&validDateString(i.bestBefore));
    page=kvStorage.getItem('kv-visited')==='yes'?'fridge':'splash';
