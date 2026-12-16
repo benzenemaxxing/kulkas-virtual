@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit;
 /** Local-first Android shell; Android reminders do not require an account, payment, or server. */
 public class MainActivity extends Activity {
     private WebView browser;
-    private static final String HOME = "https://appassets.androidplatform.net/assets/index.html?kv=8-reminders";
+    private static final String HOME = "https://appassets.androidplatform.net/assets/index.html?kv=12-icon-update";
     private static final int NOTIFICATION_PERMISSION = 602;
 
     /** The loaded app is an APK-bundled page; only local inventory/reminder methods are exposed. */

@@ -230,7 +230,7 @@ function bootView(){
  const failed=ai.status==='failed';
  const pct=Number.isFinite(ai.progress)?Math.max(0,Math.min(100,Math.round(ai.progress))):0;
  return `<div class="ai-loading-screen"><div class="ai-gate-content">
-   <div class="ai-gate-mark" aria-hidden="true">❄</div>
+   <img class="ai-gate-logo" src="./icon-192.png" alt="" aria-hidden="true" />
    <h1>Kulkas Virtual</h1>
    ${failed?`<p>Unable to load Kulkas Virtual. Check your internet connection and try again.</p>
       <button class="primary retry-button" data-action="retry-ai">Try again</button>`:
