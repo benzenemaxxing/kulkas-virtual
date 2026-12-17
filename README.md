@@ -52,7 +52,7 @@ Pengguna dapat mengeluarkan makanan yang sudah digunakan dari kulkas virtual. Ma
 
 Pengguna dapat mengembalikan makanan dari Trash melalui tombol **Restore**.
 
-### 7. Maskot Interaktif
+### 7. Maskot Interaktif (Shimeji)
 
 Kulkas Virtual memiliki maskot makanan yang bergerak di sekitar kulkas. Maskot roti dan jeruk juga dapat menampilkan dialog mengenai makanan yang tersimpan di dalam kulkas.
 
